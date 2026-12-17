@@ -1,0 +1,7 @@
+services:
+  inquira-observatory:
+    build: .
+    container_name: inquira-observatory
+    ports:
+      - "3002:80"
+    restart: unless-stopped
