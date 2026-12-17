@@ -1303,87 +1303,69 @@ html {
 
 
 /*---------------------------------------
-  OBSERVATORY NAVIGATION
+  OBSERVATORY NAVIGATION (v3 hub layout)
 -----------------------------------------*/
 .inq-navbar {
   background-color: var(--secondary-color);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 12px 0;
+  padding: 10px 0 6px;
   position: sticky;
   top: 0;
   z-index: 99;
 }
 
-.inq-brand {
+.bar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.logo {
   align-items: center;
   color: var(--white-color);
   display: flex;
+  font-size: 19px;
+  font-weight: var(--font-weight-bold);
   gap: 10px;
+  text-decoration: none;
 }
 
-.inq-brand:hover {
+.logo:hover {
   color: var(--white-color);
-}
-
-.site-footer .inq-brand {
-  color: var(--dark-color);
-}
-
-.site-footer .inq-brand:hover {
-  color: var(--dark-color);
 }
 
 .inq-brand-dot {
   background: radial-gradient(circle at 35% 35%, #FFB27A, #FF7A29 55%, #B4441A);
   border-radius: 50%;
   flex: none;
-  height: 30px;
-  width: 30px;
+  height: 26px;
+  width: 26px;
 }
 
-.inq-brand-name {
-  font-size: 20px;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.5px;
-}
-
-.inq-brand-tag {
-  color: rgba(255, 255, 255, 0.55);
+.logo small {
+  color: rgba(255, 255, 255, 0.6);
   font-size: 13px;
+  font-weight: var(--font-weight-normal);
 }
 
-.navbar .inq-nav .nav-link {
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 15px;
-  font-weight: var(--font-weight-medium);
-  padding: 8px 12px;
-  white-space: nowrap;
-}
-
-.navbar .inq-nav .nav-link:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--white-color);
-}
-
-.navbar .inq-nav .nav-link.active {
-  background: var(--white-color);
-  color: var(--secondary-color);
-}
-
-.inq-crop {
+.crop {
   align-items: center;
   display: flex;
+  font-size: 14px;
   gap: 8px;
+  margin-left: auto;
 }
 
-.inq-crop label {
+.crop label {
   color: rgba(255, 255, 255, 0.85);
-  font-size: 14px;
   margin: 0;
 }
 
-.inq-crop select {
+.crop select {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 8px;
@@ -1393,43 +1375,91 @@ html {
   padding: 8px 12px;
 }
 
-.inq-crop select option {
+.crop select option {
   color: var(--dark-color);
 }
 
-.navbar .inq-nav .dropdown-menu {
-  background: var(--white-color);
-  border: 0;
-  border-radius: var(--border-radius-small);
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
-  margin-top: 6px;
-  min-width: 13rem;
-  padding: 8px 0;
+nav.brands,
+nav.sub {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.navbar .inq-nav .dropdown-item {
-  color: var(--p-color);
-  font-size: 14px;
-  font-weight: var(--font-weight-medium);
-  padding: 8px 16px;
+nav.brands::-webkit-scrollbar,
+nav.sub::-webkit-scrollbar {
+  display: none;
 }
 
-.navbar .inq-nav .dropdown-item:hover,
-.navbar .inq-nav .dropdown-item.active {
-  background: var(--section-bg-color);
-  color: var(--accent-dark-color);
+nav.brands a,
+nav.sub a {
+  align-items: center;
+  border-radius: 8px;
+  color: #D6E6DE;
+  display: flex;
+  flex: none;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.navbar .inq-nav .dropdown-header {
-  color: var(--p-color);
-  font-size: 11px;
+nav.brands a {
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 
-.navbar .inq-nav .dropdown-divider {
-  border-color: var(--line-color);
+nav.sub {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+
+nav.sub a {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+nav.sub:empty {
+  display: none;
+}
+
+nav.brands a:hover,
+nav.sub a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white-color);
+}
+
+nav.brands a.on,
+nav.sub a.on {
+  background: var(--white-color);
+  color: var(--secondary-color);
+}
+
+@media screen and (min-width: 900px) {
+  nav.brands {
+    flex: 1 1 auto;
+  }
+}
+
+.site-footer .inq-brand {
+  align-items: center;
+  color: var(--dark-color);
+  display: flex;
+  gap: 10px;
+}
+
+.site-footer .inq-brand:hover {
+  color: var(--dark-color);
+}
+
+.site-footer .inq-brand-name {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.5px;
 }
 
 
@@ -1949,48 +1979,168 @@ summary {
 /*---------------------------------------
   OBSERVATORY RESPONSIVE STYLES
 -----------------------------------------*/
-@media screen and (max-width: 1199px) {
-  .inq-brand-tag {
-    display: none;
-  }
+/*---------------------------------------
+  HUB & PRODUCT COMPONENTS
+-----------------------------------------*/
+:root {
+  --palm:  var(--secondary-color);
+  --palm2: var(--sage-dark-color);
+  --fruit: var(--accent-color);
+  --fruit2: var(--accent-dark-color);
+  --card:  var(--section-bg-color);
+  --mute:  var(--p-color);
+  --ink:   var(--dark-color);
+  --line:  var(--line-color);
+}
 
-  .navbar .inq-nav .dropdown-menu {
-    background: transparent;
-    box-shadow: none;
-    margin: 4px 0 10px 12px;
-    min-width: 0;
-    opacity: 1;
-    padding: 0;
-    pointer-events: auto;
-    position: static;
-  }
+.wrap {
+  margin: auto;
+  max-width: 1240px;
+  padding: 28px 16px;
+}
 
-  .navbar .inq-nav .dropdown-menu::before {
-    display: none;
-  }
+.hero-band {
+  background: var(--secondary-color);
+  color: var(--white-color);
+}
 
-  .navbar .inq-nav .dropdown-item {
-    color: rgba(255, 255, 255, 0.75);
-    padding: 6px 12px;
-  }
+.hero-band h1,
+.hero-band h2 {
+  color: var(--white-color);
+}
 
-  .navbar .inq-nav .dropdown-item:hover,
-  .navbar .inq-nav .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--white-color);
-  }
+.hero-band .lead {
+  color: rgba(255, 255, 255, 0.8);
+}
 
-  .navbar .inq-nav .dropdown-header {
-    color: rgba(255, 255, 255, 0.45);
-  }
+.brandc {
+  border-radius: var(--border-radius-medium);
+  color: var(--white-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 220px;
+  padding: 20px;
+  text-decoration: none;
+}
 
-  .navbar .inq-nav .dropdown-divider {
-    border-color: rgba(255, 255, 255, 0.15);
-  }
+.brandc:hover {
+  color: var(--white-color);
+  transform: translateY(-3px);
+  transition: transform 0.3s;
+}
 
-  .inq-crop {
-    padding: 12px 0 16px;
-  }
+.brandc h3 {
+  color: var(--white-color);
+  font-size: 21px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.brandc p {
+  color: var(--white-color);
+  font-size: 15px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.brandc span {
+  font-weight: var(--font-weight-bold);
+  margin-top: auto;
+}
+
+.tierp {
+  background: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-medium);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+}
+
+.tierp.hl {
+  border: 2px solid var(--accent-color);
+}
+
+.tierp ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+}
+
+.art {
+  border-bottom: 1px solid var(--line-color);
+  padding: 14px 0;
+}
+
+.art h3 {
+  margin: 0.2em 0;
+}
+
+.art small {
+  color: var(--p-color);
+}
+
+.nodes {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.node {
+  background: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+  padding: 10px;
+  text-align: left;
+}
+
+.node.sel {
+  border: 2px solid var(--sage-dark-color);
+}
+
+.dot {
+  border-radius: 50%;
+  display: inline-block;
+  height: 10px;
+  margin-right: 6px;
+  width: 10px;
+}
+
+.alert {
+  border-bottom: 1px solid var(--line-color);
+  display: grid;
+  font-size: 15px;
+  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 10px 0;
+}
+
+#estate {
+  background: var(--section-bg-color);
+  border-radius: var(--border-radius-medium);
+  display: block;
+  height: 340px;
+  width: 100%;
+}
+
+#estate .blk {
+  fill: #D5E6DC;
+  stroke: var(--white-color);
+  stroke-width: 3;
+}
+
+.kitlbl text {
+  fill: var(--white-color);
+  font-size: 12px;
 }
 
 @media screen and (max-width: 860px) {
