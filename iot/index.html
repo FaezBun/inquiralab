@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+    <head>
+<!--#include virtual="/partials/head.html" -->
+        <title>inquiraIOT · Inquira Lab</title>
+    </head>
+
+    <body>
+<!--#include virtual="/partials/nav.html" -->
+        <main>
+<section id="v-iot">
+<div class="hero-band" style="background:#0B3B47"><div class="wrap grid g2" style="align-items:center">
+                    <div><h2 style="font-size:clamp(28px,4vw,44px)">inquiraIOT: low-cost monitoring for regenerative plantations</h2>
+                    <p class="lead" style="color:#CDE6EA">One solar core node, add-on modules fitted block by block, and a standard field protocol. Sensors give continuous data; trained people give the biology. Both feed one database and one index.</p>
+                    <div class="btns"><a class="pill p-in" style="font-size:15px;padding:10px 16px;text-decoration:none" href="/iot/dashboard">See the live dashboard</a><a class="pill p-soon" style="font-size:15px;padding:10px 16px;text-decoration:none" href="/iot/kits">Modules and packages</a></div></div>
+                    <svg viewBox="0 0 420 330" role="img" aria-label="Drawing of an Inquira sensor node in an oil palm field" style="width:100%;max-height:360px">
+                    <rect x="0" y="230" width="420" height="100" fill="#5b3a1e"/><rect x="0" y="222" width="420" height="10" fill="#3f8f6b"/>
+                    <path d="M60 222 L60 120" stroke="#6b4a2b" stroke-width="10"/><g fill="#3f8f6b"><path d="M60 120 q-50 -10 -58 30 q30 -25 58 -30"/><path d="M60 120 q50 -10 58 30 q-30 -25 -58 -30"/><path d="M60 120 q-20 -50 -60 -55 q40 15 60 55"/><path d="M60 120 q20 -50 60 -55 q-40 15 -60 55"/></g>
+                    <line x1="230" y1="222" x2="230" y2="60" stroke="#c9d6cf" stroke-width="6"/>
+                    <rect x="190" y="40" width="80" height="34" rx="3" fill="#123" stroke="#7fb8c6" transform="rotate(-12 230 57)"/>
+                    <rect x="208" y="110" width="44" height="54" rx="5" fill="#e8efe9"/><circle cx="230" cy="128" r="5" fill="#ff6a13"/>
+                    <rect x="268" y="100" width="22" height="30" rx="3" fill="#cde6ea"/><line x1="252" y1="120" x2="268" y2="115" stroke="#c9d6cf" stroke-width="3"/>
+                    <g stroke="#ffb27a" stroke-width="3"><line x1="215" y1="164" x2="205" y2="262"/><line x1="245" y1="164" x2="262" y2="300"/></g>
+                    <rect x="198" y="258" width="14" height="10" fill="#ffb27a"/><rect x="255" y="296" width="14" height="10" fill="#ffb27a"/>
+                    <g class="kitlbl"><text x="282" y="52">6 W solar panel</text><text x="296" y="112">Rain gauge</text><text x="96" y="182">ESP32 LoRa node</text><text x="96" y="197">IP65 box, LiFePO4</text><text x="100" y="270">Soil 0–15 cm</text><text x="280" y="305">Soil 15–30 cm</text><text x="300" y="215" fill="#cde6ea">Air T/RH, light</text></g>
+                    </svg>
+                </div></div>
+                <div class="wrap">
+                    <div class="grid g3" id="iotWhat"></div>
+                    <p class="note" style="margin-top:16px">We say <b>indicator</b> or <b>proxy</b>, never "detects microbes" or "detects disease". Ganoderma still needs a trained human census.</p>
+                    <h3 style="margin-top:28px">How data flows</h3>
+                    <div class="rows" id="iotFlow"></div>
+                    <h3 style="margin-top:28px">Security, anti-theft and privacy</h3>
+                    <p>Field theft is opportunistic, so every kit is designed to <b>look worthless, be hard to open, and raise an alarm when touched</b>.</p>
+                    <div class="grid g3" id="iotSec"></div>
+                    <p class="note" style="margin-top:16px">Every node is bench-tested and its soil sensors calibrated against gravimetric samples before it leaves the lab.</p>
+                </div>
+        </section>
+        </main>
+<!--#include virtual="/partials/footer.html" -->
+        <script src="/js/site.js"></script>
+        <script src="/js/iot.js"></script>
+    </body>
+</html>

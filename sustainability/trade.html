@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+    <head>
+<!--#include virtual="/partials/head.html" -->
+        <title>Market & trade · Inquira Lab</title>
+    </head>
+
+    <body>
+<!--#include virtual="/partials/nav.html" -->
+        <main>
+<section id="v-trade">
+<div class="wrap">
+                <h2>Market and trade</h2>
+                <p class="lead">Prices, exports and stocks. The globe on the observatory page shows destination corridors; this page shows the trends behind them.</p>
+                <p class="demo"><span class="pill p-sample">Sample</span>Live sources: World Bank Pink Sheet (monthly, CC BY 4.0), MPOB monthly tables (manual entry, cite MPOB), FAOSTAT (annual).</p>
+                <div class="charts" id="tradeCharts"></div>
+                <h3 style="margin-top:24px">Export corridor table</h3>
+                <div class="table-responsive"><table class="table stack" id="corrTable"></table></div>
+            </div>
+        </section>
+        </main>
+<!--#include virtual="/partials/footer.html" -->
+        <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+        <script src="/js/site.js"></script>
+        <script src="/js/corridors.js"></script>
+        <script src="/js/trade.js"></script>
+    </body>
+</html>

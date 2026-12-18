@@ -1,0 +1,9 @@
+/* ---------- hub ---------- */
+        const BCARD=[['/sustainability','inquiraSustainability','Plantation sustainability observatory: trade flows, weather and water balance, EUDR, market rules and a four-tier metric framework.','#0f3d2e','Open the observatory'],
+         ['/farm','inquiraFarm','Free farm greenhouse gas calculator and net zero planner, with corporate licences for branded reports and EUDR checks.','#1f6b4f','Measure a farm'],
+         ['/iot','inquiraIOT','Low-cost solar sensors, camera and manual protocols for regenerative metrics, rolled into one index, with an estate dashboard and alerts.','#0e7490','See the kits'],
+         ['/farmdoc','inquiraFarmDoc','Weekly data-backed briefs by researchers, an academy for SLR, bibliometrics and MSPO/ESG, and sponsor slots.','#b23a0a','Read the briefs'],
+         ['/journals','inquiraJournals','Open access, peer-reviewed journals on plantation science and sustainability, run on OJS.','#0b4f8a','See the journals']];
+        $('brandCards').innerHTML=BCARD.map(c=>`<a class="brandc" href="${c[0]}" style="background:${c[3]}"><h3>${c[1]}</h3><p>${c[2]}</p><span>${c[4]} →</span></a>`).join('');
+        const HFLOW=[['Field sensors','inquiraIOT kits measure soil, water and climate on the estate',100],['Open data','inquiraSustainability collects and checks public datasets',90],['Farm records','inquiraFarm turns them into footprints and plans',80],['Analysis','inquiraFarmDoc explains what the numbers mean',60],['Peer review','inquiraJournals publishes the evidence',40]];
+        $('flow').innerHTML=HFLOW.map(f=>`<div class="obs-row" style="grid-template-columns:minmax(0,13em) minmax(0,1fr)"><b>${f[0]}</b><span style="background:var(--card);border-left:4px solid var(--fruit);padding:8px 12px;border-radius:0 8px 8px 0;width:${f[2]}%">${f[1]}</span></div>`).join('');

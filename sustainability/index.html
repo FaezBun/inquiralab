@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+    <head>
+<!--#include virtual="/partials/head.html" -->
+        <title>Observatory · Inquira Lab</title>
+    </head>
+
+    <body>
+<!--#include virtual="/partials/nav.html" -->
+        <main>
+<section id="v-sus">
+<div class="hero">
+                    <div class="globebox"><svg id="globe" aria-label="Globe of palm oil export corridors"></svg>
+                    <div class="gctl" id="gctl"></div>
+                    <div class="legend">Line width = export volume. Drag to rotate.</div></div>
+                    <div class="side">
+                        <h1>Where Malaysian palm oil goes, what it emits, and what buyers now demand</h1>
+                        <p class="lead">Independent sustainability analytics for plantation crops: open data, field sensors and expert interpretation in one place.</p>
+                        <div class="kpis" id="homeKpi"></div>
+                        <h3 style="margin-top:6px">Top export corridors</h3>
+                        <div class="rows" id="corr"></div>
+                        <p class="demo"><span class="pill p-sample">Sample</span>Live feed: UN Comtrade HS 1511/1513 and MPOB monthly export tables.</p>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="grid g4" id="tiles"></div>
+                </div>
+        </section>
+        </main>
+<!--#include virtual="/partials/footer.html" -->
+        <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+        <script src="/js/site.js"></script>
+        <script src="/js/corridors.js"></script>
+        <script src="/js/observatory.js"></script>
+    </body>
+</html>

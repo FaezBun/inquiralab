@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+    <head>
+<!--#include virtual="/partials/head.html" -->
+        <title>GHG calculator · inquiraFarm</title>
+    </head>
+
+    <body>
+<!--#include virtual="/partials/nav.html" -->
+        <main>
+<section id="v-ghg">
+<div class="wrap">
+                <h2>Greenhouse gas calculator</h2>
+                <p class="lead">A screening estimate for one estate and its mill, using IPCC default factors. Every factor is shown and editable. Use it to see where emissions come from, not as a certified footprint.</p>
+                <div class="grid g2" style="align-items:start">
+                    <div class="custom-block custom-block-bg"><h3>Estate and mill inputs</h3><div class="form" id="ghgIn"></div>
+                    <details><summary>Emission factors used</summary><div class="form" id="ghgEf" style="margin-top:8px"></div>
+                    <p class="demo">Defaults: IPCC 2019 Refinement (N₂O), IPCC 2013 Wetlands Supplement (drained peat, oil palm), IPCC AR6 GWP (CH₄ 27, N₂O 273). Grid factor must be replaced with the latest Suruhanjaya Tenaga value.</p></details>
+                    <div class="btns" style="margin-top:10px"><button id="ghgReset">Reset to example estate</button></div></div>
+                    <div class="custom-block custom-block-bg"><span class="demo">Total emissions</span><div class="big" id="gTot"></div>
+                    <div class="kpis" id="gInt" style="margin:12px 0"></div>
+                    <h3>Where it comes from</h3><div class="rows" id="gBreak"></div>
+                    <p class="note" style="margin-top:14px" id="gMsg"></p></div>
+                </div>
+                <p class="demo">For certification, use RSPO PalmGHG or ISCC methods. Land use change before 2020 and biomass removals are not counted here.</p>
+            </div>
+        </section>
+        </main>
+<!--#include virtual="/partials/footer.html" -->
+        <script src="/js/site.js"></script>
+        <script src="/js/farm-calc.js"></script>
+        <script src="/js/ghg.js"></script>
+    </body>
+</html>

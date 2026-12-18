@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+    <head>
+<!--#include virtual="/partials/head.html" -->
+        <title>Live dashboard · inquiraIOT</title>
+    </head>
+
+    <body>
+<!--#include virtual="/partials/nav.html" -->
+        <main>
+<section id="v-iotdash">
+<div class="wrap">
+                <h2>Estate dashboard</h2>
+                <p class="demo"><b>Demo data</b> from a simulated four-node estate; no field kit is installed yet.</p>
+                <div class="grid g2" style="align-items:start;margin-top:10px">
+                    <div><svg id="estate" aria-label="Estate block map with sensor nodes"></svg><p class="demo">Tap a node on the map or a card below.</p><div class="nodes" id="nodes"></div></div>
+                    <div class="custom-block custom-block-bg"><h3 id="nodeT"></h3><div class="kpis" id="nodeK"></div><h3 style="margin-top:16px">Alerts</h3><div id="alerts"></div></div>
+                </div>
+                <div class="charts" id="iotCharts" style="margin-top:16px"></div>
+            </div>
+        </section>
+        </main>
+<!--#include virtual="/partials/footer.html" -->
+        <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+        <script src="/js/site.js"></script>
+        <script src="/js/iot-dashboard.js"></script>
+    </body>
+</html>
