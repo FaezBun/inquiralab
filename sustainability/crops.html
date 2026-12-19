@@ -1,23 +1,52 @@
 <!doctype html>
 <html lang="en">
-    <head>
-<!--#include virtual="/partials/head.html" -->
-        <title>Crops · Inquira Lab</title>
-    </head>
+  <head>
+    <!--#include virtual="/partials/head.html" -->
+    <!-- SUS-07 asset version: bump this value AND the three ?v= query strings
+         (crops.css link + crop-state.js and crops.js script tags) whenever any
+         crops asset changes, so browsers never reuse a cached older copy —
+         nginx caches static assets for 7 days under the same URL. -->
+    <script>
+      window.INQ_CROPS_ASSET_V = "20261219-3";
+    </script>
+    <link href="/css/crops.css?v=20261219-3" rel="stylesheet" />
+    <title>Crops · Inquira Lab</title>
+  </head>
 
-    <body>
-<!--#include virtual="/partials/nav.html" -->
-        <main>
-<section id="v-crops">
-<div class="wrap">
-                <h2>Crops covered</h2>
-                <p class="lead">Oil palm first. Other plantation crops follow, then agricultural crops, each with the same data hub, calculator and market pages.</p>
-                <div class="crops" id="cropList"></div>
-            </div>
-        </section>
-        </main>
-<!--#include virtual="/partials/footer.html" -->
-        <script src="/js/site.js"></script>
-        <script src="/js/crops.js"></script>
-    </body>
+  <body>
+    <!--#include virtual="/partials/nav.html" -->
+    <main>
+      <section id="v-crops">
+        <div class="wrap">
+          <h2>Crops covered</h2>
+          <p class="lead">
+            Oil palm is live today. Pick a crop to set your preference — every
+            Sustainability page keeps showing oil-palm data until that crop goes
+            live.
+          </p>
+          <div
+            class="crop-status"
+            id="cropStatus"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <div
+            class="crop-grid"
+            id="cropList"
+            aria-label="Crop catalogue"
+          ></div>
+          <p class="demo" id="cropCatalogueNote"></p>
+          <p class="note" style="margin-top: 14px">
+            Agencies publish the underlying statistics; Inquira republishes
+            figures only with permission and always labels sample data. The EUDR
+            flag marks Annex I commodities — it is not a compliance claim.
+          </p>
+        </div>
+      </section>
+    </main>
+    <!--#include virtual="/partials/footer.html" -->
+    <script src="/js/site.js"></script>
+    <script src="/js/crop-state.js?v=20261219-3"></script>
+    <script src="/js/crops.js?v=20261219-3"></script>
+  </body>
 </html>
