@@ -5,20 +5,6 @@
   Status pills always carry their state word (never colour alone, WCAG 1.4.1)
   and keep >= 4.5:1 text contrast on their tinted backgrounds.
 -----------------------------------------*/
-#v-data .vh,
-#v-data .visually-hidden {
-  border: 0;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  width: 1px;
-  white-space: nowrap;
-}
-
 #v-data .src-banner {
   border-radius: var(--border-radius-small);
   margin-top: 14px;
@@ -28,23 +14,23 @@
 #v-data .src-banner-demo {
   background: rgba(242, 204, 143, 0.45);
   border: 1px solid var(--custom-btn-bg-color);
-  color: #4a3a10;
+  color: var(--accent-dark-color);
   font-size: 15px;
 }
 
 #v-data .src-banner-demo b {
-  color: #43340d;
+  color: var(--accent-dark-color);
 }
 
 #v-data .src-exit {
-  color: #24493a;
+  color: var(--secondary-color);
   font-weight: var(--font-weight-bold);
   text-decoration: underline;
   white-space: nowrap;
 }
 
 #v-data .src-exit:hover {
-  color: #1a3829;
+  color: var(--accent-dark-color);
 }
 
 #v-data .src-notice {
@@ -58,7 +44,7 @@
 }
 
 #v-data .src-notice .note {
-  color: #5f6163;
+  color: var(--p-color);
 }
 
 /* status pills: word + colour, AA contrast */
@@ -70,17 +56,17 @@
 #v-data .pill.st-late,
 #v-data .pill.st-sample {
   background: rgba(242, 204, 143, 0.45);
-  color: #5f4a16;
+  color: var(--accent-dark-color);
 }
 
 #v-data .pill.st-stale {
   background: rgba(224, 122, 95, 0.24);
-  color: #8a3a1d;
+  color: var(--accent-dark-color);
 }
 
 #v-data .pill.st-unknown {
   background: var(--section-bg-color);
-  color: #5f6163;
+  color: var(--p-color);
 }
 
 #v-data .pill.st-manual {
@@ -91,7 +77,7 @@
 
 #v-data .pill.st-planned {
   background: var(--section-bg-color);
-  color: #5f6163;
+  color: var(--p-color);
 }
 
 #v-data .pill.st-reference {
@@ -106,7 +92,7 @@
 }
 
 #v-data .st-detail {
-  color: #5f6163;
+  color: var(--p-color);
   display: block;
   font-size: 13px;
   line-height: 1.5;
@@ -114,14 +100,14 @@
 }
 
 #v-data .st-provider {
-  color: #5f6163;
+  color: var(--p-color);
   display: inline-block;
   font-size: 13px;
   margin-top: 2px;
 }
 
 #v-data .st-meta {
-  color: #5f6163;
+  color: var(--p-color);
   display: inline-block;
   font-size: 12px;
   line-height: 1.45;
@@ -131,7 +117,7 @@
 #v-data .st-tag {
   background: var(--section-bg-color);
   border-radius: var(--border-radius-large);
-  color: #5f6163;
+  color: var(--p-color);
   font-size: 11px;
   font-weight: var(--font-weight-bold);
   margin-left: 6px;
@@ -149,18 +135,18 @@
 }
 
 #v-data .table td a {
-  color: #2f5e4a;
+  color: var(--secondary-color);
   font-weight: var(--font-weight-medium);
   text-decoration: underline;
 }
 
 #v-data .table td a:hover,
 #v-data .table td a:focus-visible {
-  color: #24493a;
+  color: var(--accent-dark-color);
 }
 
 #v-data .st-foot {
-  color: #5f6163;
+  color: var(--p-color);
   font-size: 13px;
   margin-top: 12px;
 }

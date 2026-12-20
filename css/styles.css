@@ -9,7 +9,7 @@
   --custom-btn-bg-color:          #F2CC8F;
   --custom-btn-bg-hover-color:    #E07A5F;
   --dark-color:                   #000000;
-  --p-color:                      #717275;
+  --p-color:                      #5f6163;
   --link-hover-color:             #F2CC8F;
 
   --body-font-family:             'DM Sans', sans-serif;
@@ -146,6 +146,24 @@ strong {
 ::selection {
   background-color: var(--primary-color);
   color: var(--white-color);
+}
+
+
+/*---------------------------------------
+  ACCESSIBILITY HELPERS
+-----------------------------------------*/
+.vh,
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
 }
 
 
@@ -1031,7 +1049,9 @@ strong {
 -----------------------------------------*/
 .site-footer {
   position: relative;
-  padding-bottom: 200px;
+  overflow: hidden;
+  padding-top: 246px;
+  padding-bottom: 50px;
 }
 
 .site-footer .container {
@@ -1044,16 +1064,15 @@ strong {
   bottom: 0;
   right: 0;
   left: 0;
+  width: 100%;
+  max-height: 320px;
   pointer-events: none;
 }
 
-.site-footer-title {
-  color: var(--secondary-color);
-}
-
-.site-footer p span {
-  font-weight: var(--font-weight-medium);
-  margin-right: auto;
+.site-footer p,
+.site-footer a,
+.site-footer a:hover {
+  color: var(--white-color);
 }
 
 
@@ -1241,8 +1260,12 @@ strong {
   }
 
   .site-footer {
-    padding-top: 20px;
-    padding-bottom: 100px;
+    padding-top: 184px;
+    padding-bottom: 4px;
+  }
+
+  .site-footer svg {
+    height: 240px;
   }
 }
 
@@ -1284,7 +1307,7 @@ strong {
   --line-color:                 #E3DFCC;
   --sage-dark-color:            #5E8F78;
   --accent-color:               var(--custom-btn-bg-hover-color);
-  --accent-dark-color:          #B4552F;
+  --accent-dark-color:          #8a3a1d;
   --forest-color:               #1C3C31;
   --forest-dark-color:          #072018;
 }
@@ -1437,22 +1460,7 @@ nav.sub a.on {
   color: var(--secondary-color);
 }
 
-.site-footer .inq-brand {
-  align-items: center;
-  color: var(--dark-color);
-  display: flex;
-  gap: 10px;
-}
 
-.site-footer .inq-brand:hover {
-  color: var(--dark-color);
-}
-
-.site-footer .inq-brand-name {
-  font-size: 20px;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.5px;
-}
 
 
 /*---------------------------------------
