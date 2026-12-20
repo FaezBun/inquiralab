@@ -91,15 +91,16 @@
   display: inline-block;
 }
 
-/* WCAG AA contrast (a11y review 19 Dec): #5f6163 keeps >= 5.4:1 on the
-   selected-card cream background and >= 6:1 on white (was var(--p-color) 4.23:1) */
+/* WCAG AA contrast (a11y review 19 Dec): body/meta ink uses var(--p-color),
+   which is set to #5f6163 in css/styles.css so it keeps >= 5.4:1 on the
+   selected-card cream background and >= 6:1 on white */
 #v-crops .crop-meta,
 #v-crops .crop-agencies,
 #v-crops .crop-eudr,
 #v-crops .crop-eudr-note,
 #v-crops .crop-refs,
 #v-crops .note {
-  color: #5f6163;
+  color: var(--p-color);
 }
 
 #v-crops .crop-meta {
@@ -140,7 +141,7 @@
 }
 
 #v-crops .crop-refs a {
-  color: #2f5e4a;
+  color: var(--secondary-color);
   display: inline-block;
   font-weight: var(--font-weight-medium);
   padding: 6px 8px 6px 0;
@@ -149,17 +150,17 @@
 
 #v-crops .crop-refs a:hover,
 #v-crops .crop-refs a:focus-visible {
-  color: #24493a;
+  color: var(--accent-dark-color);
 }
 
 /* pill contrast overrides within this page (a11y review): darker pill text
    so the small bold labels clear 4.5:1 on their tinted backgrounds */
 #v-crops .pill.p-pend {
-  color: #5f6163;
+  color: var(--p-color);
 }
 
 #v-crops .pill.p-soon {
-  color: #8a3a1d;
+  color: var(--accent-dark-color);
 }
 
 /*---------------------------------------
