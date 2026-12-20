@@ -14,9 +14,10 @@
 
   let prod = 'hub';
   if (path.indexOf('/sustainability') === 0) prod = 'sus';
+  // '/farmdoc' mesti disemak dahulu — ia berkongsi awalan '/farm'
+  else if (path.indexOf('/farmdoc') === 0) prod = 'doc';
   else if (path.indexOf('/farm') === 0) prod = 'farm';
   else if (path.indexOf('/iot') === 0) prod = 'iot';
-  else if (path.indexOf('/farmdoc') === 0) prod = 'doc';
 
   document.querySelectorAll('#brands a').forEach(a => a.classList.toggle('on', a.dataset.b === prod));
 
