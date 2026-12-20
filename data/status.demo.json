@@ -1,0 +1,96 @@
+{
+  "schema": "inq.status/1",
+  "description": "DEMO FIXTURE ONLY - labelled simulation of monitoring output. Never merge into data/status.json. All times are anchored to reference_instant so the demo renders identically at any later date.",
+  "reference_instant": "2026-12-19T02:00:00+08:00",
+  "generated_at": "2026-12-19T01:50:00+08:00",
+  "entries": [
+    {
+      "source_id": "met-forecast",
+      "ok": true,
+      "last_success": "2026-12-19T01:15:00+08:00",
+      "rows": 14,
+      "coverage_end": "2026-12-26",
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "met-warnings",
+      "ok": true,
+      "last_success": "2026-12-19T01:50:00+08:00",
+      "rows": 0,
+      "coverage_end": null,
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "nasa-power-daily",
+      "ok": true,
+      "last_success": "2026-12-18T00:00:00+08:00",
+      "rows": 446,
+      "coverage_end": "2026-12-15",
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "noaa-oni",
+      "ok": false,
+      "last_success": "2026-12-09T02:00:00+08:00",
+      "rows": 36,
+      "coverage_end": null,
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "wb-pink-sheet",
+      "ok": false,
+      "last_success": null,
+      "rows": null,
+      "coverage_end": null,
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "faostat-qcl",
+      "ok": true,
+      "last_success": "2026-11-09T02:00:00+08:00",
+      "rows": 28753,
+      "coverage_end": "2024-12-31",
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "usda-psd",
+      "ok": true,
+      "last_success": "2026-11-14T02:00:00+08:00",
+      "rows": 4221,
+      "coverage_end": "2026-10-31",
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "opendosm-crops-state",
+      "ok": true,
+      "last_success": "2026-12-14T02:00:00+08:00",
+      "rows": 192,
+      "coverage_end": "2024-12-31",
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "opendosm-crops-district",
+      "ok": true,
+      "last_success": "2026-12-16T02:00:00+08:00",
+      "rows": 6418,
+      "coverage_end": null,
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "mspo-certified-area",
+      "ok": true,
+      "last_success": "2026-12-10T10:00:00+08:00",
+      "rows": 1,
+      "coverage_end": "2026-11-30",
+      "data_mode": "sample"
+    },
+    {
+      "source_id": "ghost-dataset",
+      "ok": true,
+      "last_success": "2026-12-19T01:00:00+08:00",
+      "rows": 1,
+      "coverage_end": null,
+      "data_mode": "sample"
+    }
+  ]
+}
