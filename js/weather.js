@@ -53,14 +53,14 @@ function wbMockBySite(si) {
     { d30: 64,   d60: 112,  d90: 90,   rain30: 240 }  // Miri - Normal
   ];
   const p = presets[si] || presets[0];
-  let status = 'Normal', cls = 'p-sample', adv = 'Imbangan air terkawal; teruskan pemantauan hujan ladang dan sensor tanah.';
+  let status = 'Normal', cls = 'p-in', adv = 'Imbangan air terkawal; teruskan pemantauan hujan ladang dan sensor tanah.';
   if (p.d30 < -150 || p.d60 < -150 || p.rain30 < 30) {
     status = 'Dry';
-    cls = 'p-warn';
+    cls = 'p-soon';
     adv = 'Defisit ketara (draf): utamakan penjimatan air, sungkupan pelepah, dan semak blok berisiko tinggi.';
   } else if (p.d30 < 0 || p.d60 < 0 || p.d90 < 0) {
     status = 'Watch';
-    cls = 'p-draft';
+    cls = 'p-pend';
     adv = 'Amaran awal (draf): pantau baki 30/60/90 hari dan selaraskan jadual pemeriksaan saliran.';
   }
   return { ...p, status, cls, adv };
