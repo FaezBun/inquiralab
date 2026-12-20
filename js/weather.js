@@ -112,8 +112,19 @@ function renderWaterBalancePanel(si, mode, currentWx) {
 
   if (meta) {
     const siteName = SITES[si]?.[0] || '-';
-    meta.textContent = `Estate: ${siteName} · Mode: ${mode} · ${WATER_BALANCE_CONFIG.label} (ET ref ~${WATER_BALANCE_CONFIG.etReferenceMmPerDay} mm/day)`;
+    meta.textContent = `Estate: ${siteName} · Mode: ${mode} · ${WATER_BALANCE_CONFIG.label} mock projection (ET ref ~${WATER_BALANCE_CONFIG.etReferenceMmPerDay} mm/day)`;
   }
+}
+
+function syncKindButtons() {
+  [...$('kind').children].forEach(x => {
+    const active = x.dataset.k === kind;
+    x.classList.toggle('on', active);
+    x.setAttribute('aria-pressed', active ? 'true' : 'false');
+    x.style.background = active ? '#14532d' : 'transparent';
+    x.style.color = active ? '#fff' : '#0f172a';
+    x.style.fontWeight = active ? '600' : '500';
+  });
 }
 
 const WDEF = [
@@ -173,11 +184,12 @@ $('kind').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   kind = b.dataset.k;
-  [...$('kind').children].forEach(x => x.classList.toggle('on', x === b));
+  syncKindButtons();
   wRender();
 };
 
 const ENSO = [['JJA 2026', -0.1], ['JAS 2026', 0.1], ['ASO 2026', 0.3], ['SON 2026', 0.5]];
 $('enso').innerHTML = ENSO.map(([s, v]) => `<div class="obs-row"><span>${s}</span><div class="t"><i style="width:${Math.abs(v) / 2 * 100}%;background:${v >= 0.5 ? C.terra2 : v <= -0.5 ? C.dark : C.sage2}"></i></div><em>${v > 0 ? '+' : ''}${v.toFixed(1)}</em></div>`).join('') + '<p style="font-size:14px;margin:.4em 0 0">At or above +0.5 °C for five overlapping seasons is El Niño. Dry El Niño years cut Malaysian FFB yield with a lag of about a year.</p>';
 
+syncKindButtons();
 wRender();

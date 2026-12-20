@@ -13,7 +13,10 @@
                 <h2>Estate weather and water balance</h2>
                 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:end">
                     <label class="demo" style="display:flex;flex-direction:column;gap:4px">Estate<select id="site"></select></label>
-                    <div class="btns" id="kind"><button data-k="daily" class="on">Daily</button><button data-k="hourly">Hourly</button></div>
+                    <div class="btns" id="kind" style="display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;width:fit-content">
+                        <button data-k="daily" class="on" style="appearance:none;border:0;border-right:1px solid #cbd5e1;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;background:#14532d;color:#fff;cursor:pointer">Daily</button>
+                        <button data-k="hourly" style="appearance:none;border:0;padding:7px 14px;font:inherit;font-size:14px;font-weight:500;background:transparent;color:#0f172a;cursor:pointer">Hourly</button>
+                    </div>
                 </div>
                 <p class="note" style="margin-top:12px">Forecast values describe the grid cell around the estate (about 27 km for GFS, about 50 km for NASA POWER), not a point reading. Field sensors fill that gap.</p>
                 <p class="demo"><span class="pill p-sample">Sample</span>Live sources: MET Malaysia forecast via api.data.gov.my (CC BY 4.0), NASA POWER daily (free, no key), IoT nodes.</p>
