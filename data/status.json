@@ -1,0 +1,20 @@
+{
+  "nasa_power": {
+    "status": "ok",
+    "rows": 438,
+    "updated_at": "2026-12-20T23:06:58.552205+08:00",
+    "error": null
+  },
+  "metmy": {
+    "status": "ok",
+    "rows": 3080,
+    "updated_at": "2026-12-20T23:08:13.054023+08:00",
+    "error": null
+  },
+  "noaa_oni": {
+    "status": "ok",
+    "rows": 4,
+    "updated_at": "2026-12-20T23:08:15.993164+08:00",
+    "error": null
+  }
+}
