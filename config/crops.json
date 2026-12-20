@@ -1,0 +1,193 @@
+{
+  "id": "crops",
+  "version": 1,
+  "updated": "2026-12-19",
+  "description": "Inquira Lab crop catalogue. Fields per Build Guide v3.1 section 6.9: id, name, category, status, data agencies, EUDR commodity flag. Agency and dataset links verified 19 Dec 2026 (research B1-B3). The EUDR flag marks an Annex I commodity of Regulation (EU) 2023/1115 - it is not a compliance claim.",
+  "defaultCrop": "palm",
+  "crops": [
+    {
+      "id": "palm",
+      "name": "Oil palm",
+      "category": "plantation",
+      "status": "live",
+      "statusLabel": "Live prototype",
+      "agencies": [
+        {
+          "name": "MPOB",
+          "role": "industry statistics (BEPI)",
+          "url": "https://bepi.mpob.gov.my/"
+        },
+        {
+          "name": "MSPO (formerly MPOCC)",
+          "role": "certification",
+          "url": "https://mspo.org.my/"
+        },
+        {
+          "name": "MPOC",
+          "role": "market commentary",
+          "url": "https://www.mpoc.org.my/"
+        },
+        {
+          "name": "MPOA",
+          "role": "growers' association",
+          "url": "https://mpoa.org.my/"
+        }
+      ],
+      "dataset": {
+        "label": "MPOB BEPI - monthly industry performance",
+        "url": "https://bepi.mpob.gov.my/"
+      },
+      "eudr": {
+        "commodity": true,
+        "note": "Annex I commodity. Palm-based soaps (ex 3401 11 00, ex 3401 20) join scope 30 Dec 2027 - Delegated Regulation (EU) 2026/2102."
+      }
+    },
+    {
+      "id": "rubber",
+      "name": "Rubber",
+      "category": "plantation",
+      "status": "next",
+      "statusLabel": "Next",
+      "agencies": [
+        {
+          "name": "Lembaga Getah Malaysia (MRB)",
+          "role": "regulator",
+          "url": "https://www.lgm.gov.my/"
+        },
+        {
+          "name": "DOSM",
+          "role": "Monthly Rubber Statistics (publisher)",
+          "url": "https://www.dosm.gov.my/"
+        },
+        { "name": "IRSG", "role": "world rubber statistics" },
+        { "name": "ANRPC", "role": "natural rubber statistics" }
+      ],
+      "dataset": {
+        "label": "DOSM - Monthly Rubber Statistics, Malaysia",
+        "url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026"
+      },
+      "eudr": {
+        "commodity": true,
+        "note": "Annex I commodity (natural rubber)."
+      }
+    },
+    {
+      "id": "cocoa",
+      "name": "Cocoa",
+      "category": "plantation",
+      "status": "planned",
+      "statusLabel": "Planned",
+      "agencies": [
+        {
+          "name": "Lembaga Koko Malaysia (MCB)",
+          "role": "production statistics and daily prices",
+          "url": "https://www.koko.gov.my/"
+        },
+        { "name": "ICCO", "role": "world cocoa prices" }
+      ],
+      "dataset": {
+        "label": "MCB - cocoa bean production by region",
+        "url": "https://www.koko.gov.my/doc/en/statistics"
+      },
+      "eudr": { "commodity": true, "note": "Annex I commodity." }
+    },
+    {
+      "id": "coconut",
+      "name": "Coconut",
+      "category": "plantation",
+      "status": "planned",
+      "statusLabel": "Planned",
+      "agencies": [
+        {
+          "name": "Department of Agriculture (DOA)",
+          "role": "planted area and production",
+          "url": "https://www.doa.gov.my/"
+        },
+        { "name": "MARDI", "role": "research" },
+        {
+          "name": "FAOSTAT",
+          "role": "production, area and yield (QCL)",
+          "url": "https://www.fao.org/faostat/en/#data"
+        }
+      ],
+      "dataset": {
+        "label": "data.gov.my - crops_state (coconut, Ha / t)",
+        "url": "https://data.gov.my/data-catalogue/crops_state"
+      },
+      "eudr": {
+        "commodity": false,
+        "note": "Not an Annex I commodity. Coconut (copra) oil, HS 1513.11 and 1513.19, is out of EUDR scope."
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "category": "plantation",
+      "status": "planned",
+      "statusLabel": "Planned",
+      "agencies": [
+        {
+          "name": "Lembaga Lada Malaysia (MPB)",
+          "role": "production and grading statistics",
+          "url": "https://www.mpb.gov.my/"
+        }
+      ],
+      "dataset": {
+        "label": "MPB - pepper statistics (Sarawak holds ~98% of national area)",
+        "url": "https://www.mpb.gov.my/"
+      },
+      "eudr": { "commodity": false, "note": "Not an Annex I commodity." }
+    },
+    {
+      "id": "paddy",
+      "name": "Paddy",
+      "category": "agricultural",
+      "status": "planned",
+      "statusLabel": "Planned",
+      "agencies": [
+        {
+          "name": "Department of Agriculture (DOA)",
+          "role": "planted area and production",
+          "url": "https://www.doa.gov.my/"
+        },
+        { "name": "MADA", "role": "Muda granary data" },
+        {
+          "name": "KPKM",
+          "role": "Agrofood Statistics",
+          "url": "https://www.kpkm.gov.my/"
+        },
+        { "name": "IRRI", "role": "rice research" }
+      ],
+      "dataset": {
+        "label": "data.gov.my - crops_state (paddy, Ha / t)",
+        "url": "https://data.gov.my/data-catalogue/crops_state"
+      },
+      "eudr": { "commodity": false, "note": "Not an Annex I commodity." }
+    },
+    {
+      "id": "durian",
+      "name": "Durian",
+      "category": "agricultural",
+      "status": "planned",
+      "statusLabel": "Planned",
+      "agencies": [
+        {
+          "name": "Department of Agriculture (DOA)",
+          "role": "fruit-crop statistics",
+          "url": "https://www.doa.gov.my/"
+        },
+        { "name": "FAMA", "role": "market and price data" },
+        {
+          "name": "DOSM",
+          "role": "agricultural crops survey",
+          "url": "https://www.dosm.gov.my/"
+        }
+      ],
+      "dataset": {
+        "label": "data.gov.my - crops_district_production (fruit crops by species; verify durian species codes before filtering)",
+        "url": "https://data.gov.my/data-catalogue/crops_district_production"
+      },
+      "eudr": { "commodity": false, "note": "Not an Annex I commodity." }
+    }
+  ]
+}
