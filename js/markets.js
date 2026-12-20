@@ -1,7 +1,52 @@
-/* ---------- Markets ---------- */
-        const MK=[['EU','EUDR deforestation-free and legality','Plot geolocation, due diligence statement, segregated supply','Applies 30 Dec 2026','soon'],['EU','RED III and high ILUC-risk rule','Palm-based biofuel counting toward EU renewable targets phases to zero by 2030; low-ILUC certification route','In force','in'],['EU','Contaminants: 3-MCPD and glycidyl esters','Refinery mitigation; maximum levels under Regulation (EU) 2023/915','In force','in'],['UK','Forest risk commodities (Environment Act 2021)','Legality due diligence; secondary legislation still pending','Pending','pend'],['United States','Forced labour import ban (Tariff Act s.307)','Labour due diligence; Withhold Release Orders have hit Malaysian producers','In force','in'],['China','Overseas food manufacturer registration (GACC)','Registered refinery/exporter; GB food standards','In force','in'],['India','Import duty and FSSAI standards','Duty differential crude vs refined; quality specs','In force','in'],['Japan','FIT/FIP biomass sustainability','Third-party certification (e.g. RSPO) for palm-based biomass power fuel','In force','in'],['Malaysia','MSPO 2.0 (MS 2530:2022)','Mandatory certification for all oil palm growers and mills','In force','in'],['Global buyers','NDPE policies and RSPO/ISCC','No deforestation, no peat, no exploitation; supplier grievance lists','In force','in']];
-        const mk=[...new Set(MK.map(m=>m[0]))];let mf='All';
-        $('mktF').innerHTML=['All',...mk].map(m=>`<button data-m="${m}" class="${m===mf?'on':''}">${m}</button>`).join('');
-        const PL={in:['p-in','In force'],soon:['p-soon',''],pend:['p-pend','']};
-        function mkt(){$('mktT').innerHTML='<thead><tr><th>Market</th><th>Requirement</th><th>What the exporter needs</th><th>Status</th></tr></thead><tbody>'+MK.filter(m=>mf==='All'||m[0]===mf).map(m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td><span class="pill ${PL[m[4]][0]}">${m[3]}</span></td></tr>`).join('')+'</tbody>'}
-        $('mktF').onclick=e=>{const b=e.target.closest('button');if(!b)return;mf=b.dataset.m;[...$('mktF').children].forEach(x=>x.classList.toggle('on',x===b));mkt()};mkt();
+/* Market requirements page. Data: /data/markets.json (edit the JSON, not this file). */
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PILL = {in_force: 'p-in', applies: 'p-soon', pending: 'p-pend'};
+  const fmtDate = iso => new Date(iso + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+
+  fetch('/data/markets.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(init)
+    .catch(() => { $('mktT').innerHTML = '<tbody><tr><td>Market data could not be loaded. Please refresh or try again later.</td></tr></tbody>'; });
+
+  function init(D) {
+    const rows = D.rows;
+    const markets = ['All', ...new Set(rows.map(r => r.market))];
+    let active = 'All';
+
+    $('mktF').innerHTML = markets.map(m => `<button data-m="${esc(m)}" class="${m === active ? 'on' : ''}">${esc(m)}</button>`).join('');
+
+    function draw() {
+      const list = rows.filter(r => active === 'All' || r.market === active);
+      $('mktT').innerHTML =
+        '<thead><tr><th>Market</th><th>Requirement</th><th>What the exporter needs</th><th>Status</th><th>Source</th></tr></thead><tbody>' +
+        list.map(r => `<tr>
+          <td>${esc(r.market)}</td>
+          <td><b>${esc(r.requirement)}</b></td>
+          <td>${esc(r.needs)}</td>
+          <td><span class="pill ${PILL[r.status] || 'p-pend'}">${esc(r.status_label)}</span></td>
+          <td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">Official text</a><br><small>${r.reviewed_on ? 'Reviewed ' + fmtDate(r.reviewed_on) : 'Not yet reviewed'}</small></td>
+        </tr>`).join('') + '</tbody>';
+    }
+
+    $('mktF').onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      active = b.dataset.m;
+      [...$('mktF').children].forEach(x => x.classList.toggle('on', x === b));
+      draw();
+    };
+
+    // last review date = oldest reviewed_on across rows (a row never reviewed means no overall date)
+    const dates = rows.map(r => r.reviewed_on);
+    const note = $('mktNote');
+    if (note) {
+      const base = 'Summary for orientation only. Status as understood in Dec 2026; confirm each rule with the regulator text before client advice.';
+      note.textContent = dates.every(Boolean)
+        ? `${base} All rows last reviewed on or after ${fmtDate(dates.slice().sort()[0])}.`
+        : `${base} ${dates.filter(Boolean).length} of ${rows.length} rows reviewed so far.`;
+    }
+    draw();
+  }
+})();
