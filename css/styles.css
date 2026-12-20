@@ -1031,7 +1031,8 @@ strong {
 -----------------------------------------*/
 .site-footer {
   position: relative;
-  padding-bottom: 200px;
+  padding-top: 246px;
+  padding-bottom: 50px;
 }
 
 .site-footer .container {
@@ -1054,6 +1055,12 @@ strong {
 .site-footer p span {
   font-weight: var(--font-weight-medium);
   margin-right: auto;
+}
+
+.site-footer p,
+.site-footer a,
+.site-footer a:hover {
+  color: var(--white-color);
 }
 
 
@@ -1241,8 +1248,12 @@ strong {
   }
 
   .site-footer {
-    padding-top: 20px;
-    padding-bottom: 100px;
+    padding-top: 184px;
+    padding-bottom: 4px;
+  }
+
+  .site-footer svg {
+    height: 240px;
   }
 }
 
