@@ -1,0 +1,237 @@
+{
+ "id": "cpo_price",
+ "title": "Palm oil price, monthly average",
+ "source": "World Bank Commodity Price Data (Pink Sheet)",
+ "source_url": "https://www.worldbank.org/en/research/commodity-markets",
+ "licence": "CC BY 4.0",
+ "updated_at": "2026-12-19T22:30:27+08:00",
+ "source_note": "Updated on December 02, 2026. Series 'Palm oil (Malaysia)', nominal USD. The World Bank changed the quotation basis in Nov 2024, Feb 2025 and Jan 2026 (see the Description sheet). RM/t = USD/t x BNM monthly average USD/MYR rate (Bank Negara Malaysia via data.gov.my, CC BY 4.0).",
+ "coverage": {
+  "start": "2023-12",
+  "end": "2026-11"
+ },
+ "units": {
+  "usd_t": "USD/tonne",
+  "myr_per_usd": "MYR per USD",
+  "rm_t": "RM/tonne"
+ },
+ "is_sample": false,
+ "series": [
+  {
+   "date": "2023-12",
+   "usd_t": 814.0,
+   "myr_per_usd": 4.659,
+   "rm_t": 3792.43
+  },
+  {
+   "date": "2024-01",
+   "usd_t": 845.0,
+   "myr_per_usd": 4.683,
+   "rm_t": 3957.13
+  },
+  {
+   "date": "2024-02",
+   "usd_t": 857.0,
+   "myr_per_usd": 4.7723,
+   "rm_t": 4089.86
+  },
+  {
+   "date": "2024-03",
+   "usd_t": 943.0,
+   "myr_per_usd": 4.7153,
+   "rm_t": 4446.53
+  },
+  {
+   "date": "2024-04",
+   "usd_t": 936.0,
+   "myr_per_usd": 4.7671,
+   "rm_t": 4462.01
+  },
+  {
+   "date": "2024-05",
+   "usd_t": 859.0,
+   "myr_per_usd": 4.7183,
+   "rm_t": 4053.02
+  },
+  {
+   "date": "2024-06",
+   "usd_t": 874.0,
+   "myr_per_usd": 4.7101,
+   "rm_t": 4116.63
+  },
+  {
+   "date": "2024-07",
+   "usd_t": 896.0,
+   "myr_per_usd": 4.6796,
+   "rm_t": 4192.92
+  },
+  {
+   "date": "2024-08",
+   "usd_t": 933.0,
+   "myr_per_usd": 4.4174,
+   "rm_t": 4121.43
+  },
+  {
+   "date": "2024-09",
+   "usd_t": 983.0,
+   "myr_per_usd": 4.2626,
+   "rm_t": 4190.14
+  },
+  {
+   "date": "2024-10",
+   "usd_t": 1077.0,
+   "myr_per_usd": 4.2954,
+   "rm_t": 4626.15
+  },
+  {
+   "date": "2024-11",
+   "usd_t": 1169.0,
+   "myr_per_usd": 4.4356,
+   "rm_t": 5185.22
+  },
+  {
+   "date": "2024-12",
+   "usd_t": 1190.0,
+   "myr_per_usd": 4.4604,
+   "rm_t": 5307.88
+  },
+  {
+   "date": "2025-01",
+   "usd_t": 1070.0,
+   "myr_per_usd": 4.474,
+   "rm_t": 4787.18
+  },
+  {
+   "date": "2025-02",
+   "usd_t": 1067.0,
+   "myr_per_usd": 4.4418,
+   "rm_t": 4739.4
+  },
+  {
+   "date": "2025-03",
+   "usd_t": 1068.0,
+   "myr_per_usd": 4.4358,
+   "rm_t": 4737.43
+  },
+  {
+   "date": "2025-04",
+   "usd_t": 994.0,
+   "myr_per_usd": 4.4158,
+   "rm_t": 4389.31
+  },
+  {
+   "date": "2025-05",
+   "usd_t": 908.0,
+   "myr_per_usd": 4.2635,
+   "rm_t": 3871.26
+  },
+  {
+   "date": "2025-06",
+   "usd_t": 935.0,
+   "myr_per_usd": 4.2429,
+   "rm_t": 3967.11
+  },
+  {
+   "date": "2025-07",
+   "usd_t": 976.0,
+   "myr_per_usd": 4.2363,
+   "rm_t": 4134.63
+  },
+  {
+   "date": "2025-08",
+   "usd_t": 1026.0,
+   "myr_per_usd": 4.2266,
+   "rm_t": 4336.49
+  },
+  {
+   "date": "2025-09",
+   "usd_t": 1037.0,
+   "myr_per_usd": 4.2126,
+   "rm_t": 4368.47
+  },
+  {
+   "date": "2025-10",
+   "usd_t": 1038.0,
+   "myr_per_usd": 4.216,
+   "rm_t": 4376.21
+  },
+  {
+   "date": "2025-11",
+   "usd_t": 983.0,
+   "myr_per_usd": 4.1559,
+   "rm_t": 4085.25
+  },
+  {
+   "date": "2025-12",
+   "usd_t": 980.0,
+   "myr_per_usd": 4.0919,
+   "rm_t": 4010.06
+  },
+  {
+   "date": "2026-01",
+   "usd_t": 1013.0,
+   "myr_per_usd": 4.0283,
+   "rm_t": 4080.67
+  },
+  {
+   "date": "2026-02",
+   "usd_t": 1064.0,
+   "myr_per_usd": 3.9146,
+   "rm_t": 4165.13
+  },
+  {
+   "date": "2026-03",
+   "usd_t": 1167.0,
+   "myr_per_usd": 3.9515,
+   "rm_t": 4611.4
+  },
+  {
+   "date": "2026-04",
+   "usd_t": 1181.0,
+   "myr_per_usd": 3.9784,
+   "rm_t": 4698.49
+  },
+  {
+   "date": "2026-05",
+   "usd_t": 1168.0,
+   "myr_per_usd": 3.9526,
+   "rm_t": 4616.64
+  },
+  {
+   "date": "2026-06",
+   "usd_t": 1142.0,
+   "myr_per_usd": 4.0778,
+   "rm_t": 4656.85
+  },
+  {
+   "date": "2026-07",
+   "usd_t": 1133.0,
+   "myr_per_usd": 4.0825,
+   "rm_t": 4625.47
+  },
+  {
+   "date": "2026-08",
+   "usd_t": 1132.0,
+   "myr_per_usd": 4.0687,
+   "rm_t": 4605.77
+  },
+  {
+   "date": "2026-09",
+   "usd_t": 1180.0,
+   "myr_per_usd": 4.0687,
+   "rm_t": 4801.07
+  },
+  {
+   "date": "2026-10",
+   "usd_t": 1125.0,
+   "myr_per_usd": 4.0818,
+   "rm_t": 4592.03
+  },
+  {
+   "date": "2026-11",
+   "usd_t": 1086.0,
+   "myr_per_usd": 4.0924,
+   "rm_t": 4444.35
+  }
+ ]
+}

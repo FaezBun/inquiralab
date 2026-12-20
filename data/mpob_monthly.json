@@ -1,0 +1,229 @@
+{
+ "id": "mpob_monthly",
+ "title": "Malaysian palm oil exports and end-month stocks",
+ "source": "MPOB, Summary of the Malaysian Palm Oil Industry (monthly)",
+ "source_url": "https://bepi.mpob.gov.my/index.php/summary-2",
+ "licence": "MPOB: cite and link",
+ "updated_at": "2026-12-19T22:55:19+08:00",
+ "coverage": {
+  "start": "2024-01",
+  "end": "2026-11"
+ },
+ "units": {
+  "exports_t": "tonnes/month",
+  "stock_t": "tonnes (end of month)"
+ },
+ "is_sample": false,
+ "series": [
+  {
+   "date": "2024-01",
+   "exports_t": 1349369,
+   "stock_t": 2020394,
+   "status": "final"
+  },
+  {
+   "date": "2024-02",
+   "exports_t": 1025538,
+   "stock_t": 1920346,
+   "status": "final"
+  },
+  {
+   "date": "2024-03",
+   "exports_t": 1329120,
+   "stock_t": 1712657,
+   "status": "final"
+  },
+  {
+   "date": "2024-04",
+   "exports_t": 1236523,
+   "stock_t": 1744873,
+   "status": "final"
+  },
+  {
+   "date": "2024-05",
+   "exports_t": 1385079,
+   "stock_t": 1753665,
+   "status": "final"
+  },
+  {
+   "date": "2024-06",
+   "exports_t": 1210309,
+   "stock_t": 1831571,
+   "status": "final"
+  },
+  {
+   "date": "2024-07",
+   "exports_t": 1696239,
+   "stock_t": 1754605,
+   "status": "final"
+  },
+  {
+   "date": "2024-08",
+   "exports_t": 1535194,
+   "stock_t": 1883465,
+   "status": "final"
+  },
+  {
+   "date": "2024-09",
+   "exports_t": 1559639,
+   "stock_t": 2012110,
+   "status": "final"
+  },
+  {
+   "date": "2024-10",
+   "exports_t": 1744333,
+   "stock_t": 1885194,
+   "status": "final"
+  },
+  {
+   "date": "2024-11",
+   "exports_t": 1490357,
+   "stock_t": 1835641,
+   "status": "final"
+  },
+  {
+   "date": "2024-12",
+   "exports_t": 1341784,
+   "stock_t": 1708756,
+   "status": "final"
+  },
+  {
+   "date": "2025-01",
+   "exports_t": 1179907,
+   "stock_t": 1580934,
+   "status": "final"
+  },
+  {
+   "date": "2025-02",
+   "exports_t": 996472,
+   "stock_t": 1509942,
+   "status": "final"
+  },
+  {
+   "date": "2025-03",
+   "exports_t": 1005641,
+   "stock_t": 1563831,
+   "status": "final"
+  },
+  {
+   "date": "2025-04",
+   "exports_t": 1104384,
+   "stock_t": 1865536,
+   "status": "final"
+  },
+  {
+   "date": "2025-05",
+   "exports_t": 1407595,
+   "stock_t": 1982895,
+   "status": "final"
+  },
+  {
+   "date": "2025-06",
+   "exports_t": 1260973,
+   "stock_t": 2031249,
+   "status": "final"
+  },
+  {
+   "date": "2025-07",
+   "exports_t": 1328798,
+   "stock_t": 2113881,
+   "status": "final"
+  },
+  {
+   "date": "2025-08",
+   "exports_t": 1326991,
+   "stock_t": 2201618,
+   "status": "final"
+  },
+  {
+   "date": "2025-09",
+   "exports_t": 1429575,
+   "stock_t": 2359572,
+   "status": "final"
+  },
+  {
+   "date": "2025-10",
+   "exports_t": 1696495,
+   "stock_t": 2508396,
+   "status": "final"
+  },
+  {
+   "date": "2025-11",
+   "exports_t": 1204150,
+   "stock_t": 2835578,
+   "status": "final"
+  },
+  {
+   "date": "2025-12",
+   "exports_t": 1331850,
+   "stock_t": 3051147,
+   "status": "final"
+  },
+  {
+   "date": "2026-01",
+   "exports_t": 1453143,
+   "stock_t": 2814199,
+   "status": "final"
+  },
+  {
+   "date": "2026-02",
+   "exports_t": 1075944,
+   "stock_t": 2702296,
+   "status": "final"
+  },
+  {
+   "date": "2026-03",
+   "exports_t": 1509953,
+   "stock_t": 2269173,
+   "status": "final"
+  },
+  {
+   "date": "2026-04",
+   "exports_t": 1292568,
+   "stock_t": 2307480,
+   "status": "final"
+  },
+  {
+   "date": "2026-05",
+   "exports_t": 1133948,
+   "stock_t": 2426093,
+   "status": "final"
+  },
+  {
+   "date": "2026-06",
+   "exports_t": 1215850,
+   "stock_t": 2541642,
+   "status": "final"
+  },
+  {
+   "date": "2026-07",
+   "exports_t": 1399547,
+   "stock_t": 2628213,
+   "status": "final"
+  },
+  {
+   "date": "2026-08",
+   "exports_t": 1275349,
+   "stock_t": 2819061,
+   "status": "final"
+  },
+  {
+   "date": "2026-09",
+   "exports_t": 1097074,
+   "stock_t": 3510555,
+   "status": "final"
+  },
+  {
+   "date": "2026-10",
+   "exports_t": 1712053,
+   "stock_t": 3622689,
+   "status": "revised"
+  },
+  {
+   "date": "2026-11",
+   "exports_t": 1431132,
+   "stock_t": 3701182,
+   "status": "preliminary"
+  }
+ ]
+}

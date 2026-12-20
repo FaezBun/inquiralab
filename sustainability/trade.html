@@ -11,18 +11,22 @@
 <section id="v-trade">
 <div class="wrap">
                 <h2>Market and trade</h2>
-                <p class="lead">Prices, exports and stocks. The globe on the observatory page shows destination corridors; this page shows the trends behind them.</p>
-                <p class="demo"><span class="pill p-sample">Sample</span>Live sources: World Bank Pink Sheet (monthly, CC BY 4.0), MPOB monthly tables (manual entry, cite MPOB), FAOSTAT (annual).</p>
+                <p class="lead" id="tradeLead">Palm oil price, exports and stocks over the latest 24 months.</p>
+                <div class="kpis" id="tradeKpi" style="margin:14px 0"></div>
                 <div class="charts" id="tradeCharts"></div>
+                <h3 style="margin-top:24px">What this shows</h3>
+                <ul id="tradeNotes"></ul>
                 <h3 style="margin-top:24px">Export corridor table</h3>
+                <div class="btns view" id="corrSwitch" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px"></div>
                 <div class="table-responsive"><table class="table stack" id="corrTable"></table></div>
+                <p class="demo" id="corrTableSrc"></p>
             </div>
         </section>
         </main>
 <!--#include virtual="/partials/footer.html" -->
         <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
         <script src="/js/site.js"></script>
-        <script src="/js/corridors.js"></script>
-        <script src="/js/trade.js"></script>
+        <script src="/js/corridors.js?v=4"></script>
+        <script src="/js/trade.js?v=4"></script>
     </body>
 </html>

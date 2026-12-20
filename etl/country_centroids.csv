@@ -1,0 +1,266 @@
+partner_code,name,iso3,lon,lat
+4,Afghanistan,AFG,65.93,33.82
+248,Åland Islands ,ALA,19.94,60.23
+8,Albania,ALB,20.06,41.13
+12,Algeria,DZA,2.67,28.04
+16,American Samoa,ASM,-170.72,-14.3
+20,Andorra,AND,1.56,42.54
+24,Angola,AGO,17.56,-12.31
+660,Anguilla,AIA,-63.06,18.22
+10,Antarctica,ATA,83.04,-84.68
+28,Antigua and Barbuda,ATG,-61.79,17.07
+886,Arab Rep. of Yemen (...1990),YEM,47.52,15.94
+32,Argentina,ARG,-64.75,-34.54
+51,Armenia,ARM,44.94,40.29
+533,Aruba,ABW,-69.97,12.52
+36,Australia,AUS,123.59,-12.43
+40,Austria,AUT,14.11,47.59
+31,Azerbaijan,AZE,47.67,40.34
+44,Bahamas,BHS,-78.04,24.7
+48,Bahrain,BHR,50.55,26.05
+50,Bangladesh,BGD,90.24,23.87
+52,Barbados,BRB,-59.56,13.18
+112,Belarus,BLR,28.02,53.52
+56,Belgium,BEL,4.65,50.64
+58,Belgium-Luxembourg (...1998),BEL,4.65,50.64
+84,Belize,BLZ,-88.7,17.2
+204,Benin,BEN,2.33,9.64
+60,Bermuda,BMU,-64.76,32.31
+64,Bhutan,BTN,90.4,27.42
+68,Bolivia (Plurinational State of),BOL,-64.7,-16.68
+70,Bosnia Herzegovina,BIH,17.78,44.17
+72,Botswana,BWA,23.81,-22.17
+86,Br. Indian Ocean Terr.,IOT,72.43,-7.35
+92,Br. Virgin Isds,VGB,-64.62,18.42
+76,Brazil,BRA,-53.23,-10.69
+96,Brunei Darussalam,BRN,114.6,4.49
+100,Bulgaria,BGR,25.21,42.77
+854,Burkina Faso,BFA,-1.76,12.27
+108,Burundi,BDI,29.88,-3.36
+132,Cabo Verde,CPV,-23.64,15.08
+116,Cambodia,KHM,104.9,12.72
+120,Cameroon,CMR,12.73,5.68
+124,Canada,CAN,-98.99,58.59
+136,Cayman Isds,CYM,-81.25,19.32
+140,Central African Rep.,CAF,20.46,6.57
+148,Chad,TCD,18.64,15.27
+152,Chile,CHL,-70.9,-34.1
+156,China,CHN,103.35,36.76
+344,"China, Hong Kong SAR",HKG,114.16,22.42
+446,"China, Macao SAR",MAC,113.56,22.14
+170,Colombia,COL,-73.08,3.9
+174,Comoros,COM,43.34,-11.65
+178,Congo,COG,15.22,-0.84
+184,Cook Isds,COK,-159.79,-21.22
+188,Costa Rica,CRI,-84.19,9.97
+384,Côte d'Ivoire,CIV,-5.57,7.63
+191,Croatia,HRV,16.42,45.15
+192,Cuba,CUB,-78.93,21.63
+531,Curaçao,CUW,-68.97,12.19
+196,Cyprus,CYP,32.95,34.91
+203,Czechia,CZE,15.32,49.74
+408,Dem. People's Rep. of Korea,PRK,127.15,40.14
+180,Dem. Rep. of the Congo,COD,23.64,-2.87
+208,Denmark,DNK,9.37,56.22
+262,Djibouti,DJI,42.57,11.75
+212,Dominica,DMA,-61.36,15.44
+214,Dominican Rep.,DOM,-70.5,18.9
+588,East and West Pakistan (...1971),PAK,69.17,29.88
+218,Ecuador,ECU,-78.39,-1.45
+818,Egypt,EGY,29.88,26.46
+222,El Salvador,SLV,-88.87,13.74
+226,Equatorial Guinea,GNQ,10.47,1.57
+232,Eritrea,ERI,38.86,15.35
+233,Estonia,EST,25.84,58.68
+748,Eswatini,SWZ,31.48,-26.56
+231,Ethiopia,ETH,39.61,8.61
+230,Ethiopia (...1992),ETH,39.61,8.61
+492,"Europe EU, nes",MCO,7.4,43.74
+234,Faroe Isds,FRO,-6.99,62.14
+238,Falkland Isds (Malvinas),FLK,-58.75,-51.73
+280,Fed. Rep. of Germany (...1990),DEU,10.35,51.03
+242,Fiji,FJI,177.98,-17.82
+246,Finland,FIN,26.21,64.27
+260,Fr. South Antarctic Terr.,ATF,69.5,-49.31
+251,France,FRA,2.46,46.57
+258,French Polynesia,PYF,-149.42,-17.66
+583,FS Micronesia,FSM,158.23,6.88
+266,Gabon,GAB,11.79,-0.59
+270,Gambia,GMB,-15.4,13.45
+268,Georgia,GEO,43.52,42.17
+276,Germany,DEU,10.35,51.03
+288,Ghana,GHA,-1.22,7.95
+292,Gibraltar,GIB,-5.35,36.13
+300,Greece,GRC,22.56,39.46
+304,Greenland,GRL,-41.84,73.15
+308,Grenada,GRD,-61.68,12.12
+316,Guam,GUM,144.77,13.44
+320,Guatemala,GTM,-90.36,15.69
+831,Guernsey,GGY,-2.58,49.46
+324,Guinea,GIN,-10.94,10.44
+624,Guinea-Bissau,GNB,-14.93,12.06
+328,Guyana,GUY,-58.98,4.79
+332,Haiti,HTI,-72.68,18.93
+334,Heard Island and McDonald Islands,HMD,73.5,-53.09
+336,Holy See (Vatican City State),VAT,12.45,41.9
+340,Honduras,HND,-86.63,14.82
+348,Hungary,HUN,19.38,47.17
+352,Iceland,ISL,-18.6,65
+699,India,IND,79.53,22.8
+356,India (...1974),IND,79.53,22.8
+360,Indonesia,IDN,114.02,-0.19
+364,Iran,IRN,54.44,32.53
+368,Iraq,IRQ,43.78,33.01
+372,Ireland,IRL,-8.15,53.16
+833,Isle of Man ,IMN,-4.53,54.23
+376,Israel,ISR,34.99,31.43
+380,Italy,ITA,12.31,43.48
+388,Jamaica,JAM,-77.32,18.16
+392,Japan,JPN,137.87,36.63
+832,Jersey,JEY,-2.13,49.22
+400,Jordan,JOR,36.76,31.24
+398,Kazakhstan,KAZ,67.25,48.37
+404,Kenya,KEN,37.82,0.55
+296,Kiribati,KIR,-157.37,1.85
+414,Kuwait,KWT,47.57,29.32
+417,Kyrgyzstan,KGZ,74.51,41.47
+418,Lao People's Dem. Rep.,LAO,103.78,18.49
+428,Latvia,LVA,24.92,56.86
+422,Lebanon,LBN,35.88,33.92
+426,Lesotho,LSO,28.23,-29.58
+430,Liberia,LBR,-9.32,6.45
+434,Libya,LBY,18.07,27.02
+438,Liechtenstein ,LIE,9.54,47.14
+440,Lithuania,LTU,23.9,55.32
+442,Luxembourg,LUX,6.07,49.77
+450,Madagascar,MDG,46.74,-19.32
+454,Malawi,MWI,34.28,-13.21
+458,Malaysia,MYS,114.71,3.61
+462,Maldives,MDV,73.03,6.22
+466,Mali,MLI,-3.59,17.31
+470,Malta,MLT,14.44,35.89
+584,Marshall Isds,MHL,171.2,7.1
+478,Mauritania,MRT,-10.36,20.22
+480,Mauritius,MUS,57.57,-20.28
+250,Metropolitan France,FRA,2.46,46.57
+484,Mexico,MEX,-102.16,23.92
+496,Mongolia,MNG,103.13,46.96
+499,Montenegro,MNE,19.24,42.78
+500,Montserrat,MSR,-62.19,16.74
+504,Morocco,MAR,-8.66,29.77
+508,Mozambique,MOZ,35.61,-17.19
+104,Myanmar,MMR,96.49,21.14
+580,N. Mariana Isds,MNP,145.74,15.18
+516,Namibia,NAM,17.2,-22.07
+520,Naoero,NRU,166.93,-0.52
+524,Nepal,NPL,83.95,28.26
+528,Netherlands,NLD,5.63,52.28
+540,New Caledonia,NCL,165.48,-21.33
+554,New Zealand,NZL,170.6,-43.96
+558,Nicaragua,NIC,-85.04,12.84
+562,Niger,NER,9.33,17.41
+566,Nigeria,NGA,8.08,9.59
+570,Niue,NIU,-169.87,-19.05
+574,Norfolk Isds,NFK,167.96,-29.03
+807,North Macedonia,MKD,21.68,41.59
+579,Norway,NOR,12.25,63.78
+578,"Norway, excluding Svalbard and Jan Mayen",NOR,12.25,63.78
+512,Oman,OMN,56.06,20.55
+490,"Other Asia, nes",S19,120.96,23.75
+586,Pakistan,PAK,69.17,29.88
+585,Palau,PLW,134.58,7.51
+591,Panama,PAN,-80.11,8.53
+590,"Panama, excl.Canal Zone (...1977)",PAN,-80.11,8.53
+598,Papua New Guinea,PNG,144.24,-6.61
+600,Paraguay,PRY,-58.44,-23.21
+604,Peru,PER,-74.42,-9.11
+608,Philippines,PHL,121.42,15.94
+612,Pitcairn,PCN,-128.32,-24.37
+616,Poland,POL,19.42,52.11
+620,Portugal,PRT,-7.98,39.65
+630,Puerto Rico ,PRI,-66.48,18.23
+634,Qatar,QAT,51.19,25.31
+410,Rep. of Korea,KOR,127.86,36.45
+498,Rep. of Moldova,MDA,28.47,47.19
+868,Rep. of Vietnam (...1974),VNM,106.35,16.56
+642,Romania,ROU,24.98,45.85
+643,Russian Federation,RUS,95.15,65.74
+646,Rwanda,RWA,29.92,-1.99
+652,Saint Barthélemy,BLM,-62.83,17.91
+654,Saint Helena,SHN,-5.72,-15.96
+659,Saint Kitts and Nevis,KNA,-62.76,17.33
+658,"Saint Kitts, Nevis and Anguilla (...1980)",KNA,-62.76,17.33
+662,Saint Lucia,LCA,-60.97,13.9
+534,Saint Maarten,SXM,-63.07,18.04
+663,Saint Martin (French part) ,MAF,-63.05,18.08
+666,Saint Pierre and Miquelon,SPM,-56.32,46.95
+670,Saint Vincent and the Grenadines,VCT,-61.19,13.26
+882,Samoa,WSM,-172.44,-13.63
+674,San Marino,SMR,12.44,43.94
+678,Sao Tome and Principe,STP,6.61,0.24
+682,Saudi Arabia,SAU,44.66,24.09
+686,Senegal,SEN,-14.47,14.37
+688,Serbia,SRB,20.81,44.21
+690,Seychelles,SYC,55.47,-4.68
+694,Sierra Leone,SLE,-11.79,8.57
+702,Singapore,SGP,103.81,1.36
+703,Slovakia,SVK,19.47,48.71
+705,Slovenia,SVN,14.8,46.12
+90,Solomon Isds,SLB,160.17,-9.62
+706,Somalia,SOM,45.68,4.74
+710,South Africa,ZAF,25.19,-28.97
+239,South Georgia and the South Sandwich Islands,SGS,-36.69,-54.37
+728,South Sudan,SSD,30.31,7.28
+711,Southern African Customs Union (...1999),ZA1,25.19,-28.97
+724,Spain,ESP,-3.57,40.36
+144,Sri Lanka,LKA,80.71,7.61
+275,State of Palestine,PSE,35.24,31.94
+729,Sudan,SDN,29.91,15.96
+736,Sudan (...2011),SDN,29.91,15.96
+740,Suriname,SUR,-55.91,4.13
+752,Sweden,SWE,16.26,62.44
+756,Switzerland,CHE,8.21,46.8
+757,Switzerland,CHE,8.21,46.8
+760,Syria,SYR,38.48,35.02
+158,"Taiwan, Province of China",TWN,120.96,23.75
+762,Tajikistan,TJK,71.03,38.53
+764,Thailand,THA,101.01,15.1
+626,Timor-Leste,TLS,125.94,-8.8
+768,Togo,TGO,0.96,8.52
+776,Tonga,TON,-175.2,-21.17
+780,Trinidad and Tobago,TTO,-61.29,10.42
+788,Tunisia,TUN,9.55,34.09
+792,Türkiye,TUR,35.41,39.06
+795,Turkmenistan,TKM,59.45,39.13
+796,Turks and Caicos Isds,TCA,-71.74,21.81
+798,Tuvalu,TUV,179.21,-8.5
+800,Uganda,UGA,32.37,1.28
+804,Ukraine,UKR,31.32,49.2
+784,United Arab Emirates,ARE,54.3,23.9
+826,United Kingdom,GBR,-2.42,53.84
+834,United Rep. of Tanzania,TZA,34.79,-6.27
+581,United States Minor Outlying Islands,UMI,-162.08,5.88
+840,United States of America,USA,-98.82,39.89
+858,Uruguay,URY,-56.02,-32.79
+850,US Virgin Isds (...1980),VIR,-64.76,17.74
+842,USA,USA,-98.82,39.89
+841,USA and Puerto Rico (...1980),USA,-98.82,39.89
+860,Uzbekistan,UZB,63.29,41.78
+548,Vanuatu,VUT,166.85,-15.23
+862,Venezuela,VEN,-66.17,7.12
+704,Viet Nam,VNM,106.35,16.56
+876,Wallis and Futuna Isds,WLF,-176.16,-13.28
+732,Western Sahara,ESH,-12.27,24.21
+887,Yemen,YEM,47.52,15.94
+894,Zambia,ZMB,27.81,-13.46
+716,Zimbabwe,ZWE,29.85,-19
+412,Kosovo,XKX,20.9,42.6
+638,Réunion,REU,55.54,-21.12
+312,Guadeloupe,GLP,-61.55,16.2
+474,Martinique,MTQ,-61.02,14.64
+254,French Guiana,GUF,-53.2,3.95
+175,Mayotte,MYT,45.15,-12.82
+162,Christmas Island,CXR,105.68,-10.48
+166,Cocos (Keeling) Islands,CCK,96.87,-12.16
+535,Bonaire,BES,-68.26,12.18
+830,Channel Islands,,-2.3,49.3
