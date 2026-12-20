@@ -1051,15 +1051,6 @@ strong {
   pointer-events: none;
 }
 
-.site-footer-title {
-  color: var(--secondary-color);
-}
-
-.site-footer p span {
-  font-weight: var(--font-weight-medium);
-  margin-right: auto;
-}
-
 .site-footer p,
 .site-footer a,
 .site-footer a:hover {
@@ -1451,22 +1442,7 @@ nav.sub a.on {
   color: var(--secondary-color);
 }
 
-.site-footer .inq-brand {
-  align-items: center;
-  color: var(--dark-color);
-  display: flex;
-  gap: 10px;
-}
 
-.site-footer .inq-brand:hover {
-  color: var(--dark-color);
-}
-
-.site-footer .inq-brand-name {
-  font-size: 20px;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.5px;
-}
 
 
 /*---------------------------------------
