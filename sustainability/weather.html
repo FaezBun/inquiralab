@@ -23,6 +23,14 @@
                 <div class="charts" id="wCharts" style="margin-top:12px"></div>
                 <h3 style="margin-top:28px">Water deficit for oil palm</h3>
                 <p>Oil palm needs roughly 5 to 6 mm of water a day. When cumulative rainfall falls behind evapotranspiration for weeks, bunch failure appears 19 to 22 months later. The bar shows the running balance.</p>
+                <div id="waterBalancePanel" class="demo" style="margin:12px 0;padding:12px;border:1px solid var(--line,#ddd);border-radius:8px">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px">
+                        <strong>Water balance status (30 / 60 / 90 days)</strong>
+                        <span class="pill p-sample" id="wbProvisionalBadge">provisional</span>
+                    </div>
+                    <div id="wbCards" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px"></div>
+                    <p class="note" id="wbMeta" style="margin-top:8px">Provisional cumulative deficit thresholds (rainfall minus ~4.5 mm/day oil palm ET).</p>
+                </div>
                 <div class="ch"><svg id="wDef"></svg></div>
                 <h3 style="margin-top:28px">ENSO status</h3>
                 <div class="rows" id="enso"></div>
