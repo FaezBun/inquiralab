@@ -287,7 +287,7 @@ function renderEnsoAndMet(si) {
         const label = s.season || s.period || s.date || '-';
         return `<div class="row"><span>${label}</span><b>${v >= 0 ? '+' : ''}${v.toFixed(1)} · ${phase}</b></div>`;
       }).join('')
-    : `<div class="row"><span>NOAA ONI</span><b>Fallback / Sample</b></div>`;
+    : `<div class="row"><span>NOAA ONI</span><b>Fallback</b></div>`;
 
   const metSummaryText = metRows.length
     ? metRows.map((m) => {
@@ -358,7 +358,7 @@ function renderWeatherStep() {
   if (!wLast) return;
   const WX = wLast;
   const i = Math.max(0, Math.min(wStepIdx, WX.lab.length - 1));
-  if ($('wDate')) $('wDate').textContent = `${WX.lab[i]}${WX.isSample ? ' · sample' : ''}`;
+  if ($('wDate')) $('wDate').textContent = WX.lab[i];
   if ($('wKpi')) {
     $('wKpi').innerHTML = WDEF.map(d =>
       `<div class="kpi"><span>${d[1]}</span><b>${fmt(WX.W[d[0]][i], d[0] === 'sol' && kind === 'hourly' ? 0 : 1)}</b><small>${kind === 'daily' ? d[2] : d[3]}</small></div>`

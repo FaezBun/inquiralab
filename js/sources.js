@@ -847,17 +847,18 @@
 
   function accessCell(row) {
     var s = row.src;
-    var lic = s.licence_url
-      ? '<a href="' +
-        esc(safeUrl(s.licence_url) || "#") +
-        '" target="_blank" rel="noopener">' +
-        esc(s.licence) +
-        '<span class="vh">(opens in a new window)</span></a>'
-      : esc(s.licence);
-    var attr = s.attribution
-      ? '<br><small class="st-meta">' + esc(s.attribution) + "</small>"
-      : "";
-    return "<td>" + esc(s.access) + "<br>" + lic + attr + "</td>";
+    var url = safeUrl(s.source_url);
+    var host = ((url || "").match(/^https?:\/\/([^\/]+)/) || [])[1] || "";
+    if (host.indexOf("www.") === 0) host = host.slice(4);
+    var origin = s.provider + (host ? " via " + host : "");
+    if (!url) return "<td>" + esc(origin) + "</td>";
+    return (
+      '<td><a href="' +
+      esc(url) +
+      '" target="_blank" rel="noopener">' +
+      esc(origin) +
+      '<span class="vh">(opens in a new window)</span></a></td>'
+    );
   }
 
   function cadenceCell(row) {
@@ -877,9 +878,9 @@
     var t = $("srcT");
     if (!t) return;
     var html =
-      '<caption class="vh">Data sources: provider, contents, coverage, access, licence and monitoring status</caption>' +
+      '<caption class="vh">Data sources: provider, contents, coverage, origin, cadence and monitoring status</caption>' +
       "<thead><tr>" +
-      '<th scope="col">Source</th><th scope="col">Data &amp; coverage</th><th scope="col">Access &amp; licence</th><th scope="col">Cadence</th><th scope="col">Status</th>' +
+      '<th scope="col">Dataset</th><th scope="col">Data &amp; coverage</th><th scope="col">Source</th><th scope="col">Cadence</th><th scope="col">Status</th>' +
       "</tr></thead><tbody>";
     for (var i = 0; i < res.rows.length; i++) {
       var row = res.rows[i];

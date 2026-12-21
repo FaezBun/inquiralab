@@ -18,7 +18,8 @@ function yearMeta(doc, e, year) {
 }
 const euShare = ym => ym.total_exports_t ? ym.eu_t / ym.total_exports_t * 100 : null;
 
-const SAMPLE_PILL = '<span class="pill p-sample">Sample data</span>';
+/* sample badges removed — live data is shown without a sample tag */
+const SAMPLE_PILL = '';
 
 function sourceBox(doc, extra) {
   const url = safeUrl(doc.source_url);

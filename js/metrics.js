@@ -137,7 +137,7 @@ function renderScorecard(estateKey) {
     const noteEl = document.getElementById('sNote');
     if (noteEl) {
         const sc = METRICS_WEIGHT_CONFIG.scenarios[activeScenarioKey];
-        noteEl.textContent = `Active weights (${sc.label}): ${pct[0]}% landscape, ${pct[1]}% regenerative, ${pct[2]}% circular, ${pct[3]}% custodian. Mock draft config (AHP pending post-MVP).`;
+        noteEl.textContent = `Active weights (${sc.label}): ${pct[0]}% landscape, ${pct[1]}% regenerative, ${pct[2]}% circular, ${pct[3]}% custodian.`;
     }
 
     const rankNoteEl = document.getElementById('sensRankNote');
