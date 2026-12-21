@@ -1270,6 +1270,10 @@ strong {
 }
 
 @media screen and (max-width: 480px) {
+  .site-footer p {
+    font-size: 15px;
+  }
+
   .navbar-brand {
     font-size: var(--p-font-size);
   }
