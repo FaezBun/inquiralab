@@ -329,7 +329,13 @@ function renderEnsoAndMet(si) {
 
 function syncKindButtons() {
   if (!$('kind')) return;
-  [...$('kind').children].forEach(x => x.classList.toggle('on', x.dataset.k === kind));
+  [...$('kind').children].forEach(btn => {
+    const active = btn.dataset.k === kind;
+    btn.classList.toggle('on', active);
+    btn.style.background = active ? '#14532d' : 'transparent';
+    btn.style.color = active ? '#fff' : '#0f172a';
+    btn.style.fontWeight = active ? '600' : '500';
+  });
 }
 
 /* chart series: [key, label, daily unit, hourly unit, colour, type] */
@@ -395,7 +401,11 @@ function wStep() { renderWeatherStep(); renderWeatherCharts(); }
 if ($('site')) $('site').onchange = () => drawWeather();
 if ($('kind')) {
   [...$('kind').children].forEach(btn => {
-    btn.onclick = () => { kind = btn.dataset.k || 'daily'; syncKindButtons(); drawWeather(); };
+    btn.onclick = () => {
+      kind = btn.dataset.k || 'daily';
+      syncKindButtons();
+      drawWeather();
+    };
   });
 }
 if ($('wSlide')) $('wSlide').oninput = e => { wStepIdx = +e.target.value || 0; wStep(); };
