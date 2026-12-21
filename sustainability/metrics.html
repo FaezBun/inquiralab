@@ -29,12 +29,26 @@
                             <option value="miri">Miri</option>
                         </select>
                     </div>
+
+                    <div id="sensitivityBar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+                        <span class="demo" style="margin:0;font-weight:600">Sensitivity (±10%):</span>
+                        <div class="btns" id="sensBtns" style="display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;width:fit-content">
+                            <button type="button" data-s="baseline" class="on">Baseline (25/25/25/25)</button>
+                            <button type="button" data-s="tier0-up">Tier 1 +10%</button>
+                            <button type="button" data-s="tier0-down">Tier 1 -10%</button>
+                            <button type="button" data-s="tier1-up">Tier 2 +10%</button>
+                            <button type="button" data-s="tier2-up">Tier 3 +10%</button>
+                            <button type="button" data-s="tier3-up">Tier 4 +10%</button>
+                        </div>
+                    </div>
+
                     <div class="grid g2" style="align-items:center">
                         <div class="rows" id="score"></div>
                         <div class="custom-block custom-block-bg">
                             <span class="demo">Sustainability index</span>
                             <div class="big" id="sIdx"></div>
-                            <p>Weighted 30% landscape, 25% regenerative, 25% circular, 20% custodian. Weights are a proposal for review with industry partners.</p>
+                            <p id="sNote">Equal weights 25% landscape, 25% regenerative, 25% circular, 25% custodian (OECD-JRC 2008 draft config; AHP weights pending post-MVP).</p>
+                            <p class="note" id="sensRankNote" style="margin-top:8px"></p>
                         </div>
                     </div>
                 </div>
