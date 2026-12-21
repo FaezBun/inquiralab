@@ -332,6 +332,40 @@ function syncKindButtons() {
   [...$('kind').children].forEach(x => x.classList.toggle('on', x.dataset.k === kind));
 }
 
+/* chart series: [key, label, daily unit, hourly unit, colour, type] */
+const WDEF = [
+  ['et', 'ETo', 'mm/day', 'mm/hr', C.sage2, 'line'],
+  ['rain', 'Rainfall', 'mm/day', 'mm', C.dark, 'bar'],
+  ['rh', 'Relative humidity', '%', '%', C.sage, 'line'],
+  ['t', 'Temperature', '°C', '°C', C.terra, 'line'],
+  ['wind', 'Wind speed', 'm/s', 'm/s', C.gray, 'line'],
+  ['sol', 'Solar radiation', 'MJ/m²/day', 'W/m²', C.sand2, 'line']
+];
+let wLast = null;   /* latest bundle, so the step slider can re-read it */
+let wStepIdx = 0;
+
+function renderWeatherCharts() {
+  if (!wLast || !$('wCharts')) return;
+  const WX = wLast;
+  $('wCharts').innerHTML = WDEF.map(d => `<div class="ch"><h4>${d[1]} (${kind === 'daily' ? d[2] : d[3]})</h4><svg id="w_${d[0]}"></svg></div>`).join('');
+  WDEF.forEach(d => {
+    const el = $('w_' + d[0]);
+    if (el && typeof chart === 'function') chart(el, { y: WX.W[d[0]], lab: WX.lab, type: d[5], c: d[4] || C.sage2, cur: wStepIdx });
+  });
+}
+
+function renderWeatherStep() {
+  if (!wLast) return;
+  const WX = wLast;
+  const i = Math.max(0, Math.min(wStepIdx, WX.lab.length - 1));
+  if ($('wDate')) $('wDate').textContent = `${WX.lab[i]}${WX.isSample ? ' · sample' : ''}`;
+  if ($('wKpi')) {
+    $('wKpi').innerHTML = WDEF.map(d =>
+      `<div class="kpi"><span>${d[1]}</span><b>${fmt(WX.W[d[0]][i], d[0] === 'sol' && kind === 'hourly' ? 0 : 1)}</b><small>${kind === 'daily' ? d[2] : d[3]}</small></div>`
+    ).join('');
+  }
+}
+
 async function drawWeather() {
   const reqId = ++weatherReqSeq;
   const si = $('site') ? +$('site').value : 0;
@@ -346,16 +380,17 @@ async function drawWeather() {
   renderWaterBalancePanel(si, kind, WX);
   renderEnsoAndMet(si);
 
-  if ($('wCharts') && Array.isArray(typeof WDEF !== 'undefined' ? WDEF : null)) {
-    $('wCharts').innerHTML = WDEF.map(d => `<div class="ch"><h4>${d[1]} (${kind === 'daily' ? d[2] : d[3]})</h4><svg id="w_${d[0]}"></svg></div>`).join('');
-    WDEF.forEach(d => {
-      const el = $('w_' + d[0]);
-      if (el && typeof chart === 'function') chart(el, { y: WX.W[d[0]], lab: WX.lab, c: d[4] || C.sage2 });
-    });
+  wLast = WX;
+  if ($('wSlide')) {
+    $('wSlide').max = Math.max(0, WX.lab.length - 1);
+    if (wStepIdx > +$('wSlide').max) wStepIdx = +$('wSlide').max;
+    $('wSlide').value = wStepIdx;
   }
+  renderWeatherCharts();
+  renderWeatherStep();
 }
 
-function wStep() { drawWeather(); }
+function wStep() { renderWeatherStep(); renderWeatherCharts(); }
 
 if ($('site')) $('site').onchange = () => drawWeather();
 if ($('kind')) {
@@ -363,7 +398,7 @@ if ($('kind')) {
     btn.onclick = () => { kind = btn.dataset.k || 'daily'; syncKindButtons(); drawWeather(); };
   });
 }
-if ($('wSlide')) $('wSlide').oninput = wStep;
+if ($('wSlide')) $('wSlide').oninput = e => { wStepIdx = +e.target.value || 0; wStep(); };
 
 syncKindButtons();
 drawWeather();
