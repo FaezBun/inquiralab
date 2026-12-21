@@ -1,20 +1,38 @@
 {
-  "nasa_power": {
-    "status": "ok",
-    "rows": 438,
-    "updated_at": "2026-12-20T23:06:58.552205+08:00",
-    "error": null
-  },
-  "metmy": {
-    "status": "ok",
-    "rows": 3080,
-    "updated_at": "2026-12-20T23:08:13.054023+08:00",
-    "error": null
-  },
-  "noaa_oni": {
-    "status": "ok",
-    "rows": 4,
-    "updated_at": "2026-12-20T23:08:15.993164+08:00",
-    "error": null
-  }
+  "schema": "inq.status/1",
+  "generated_at": "2026-12-20T23:08:15+08:00",
+  "entries": [
+    {
+      "source_id": "met-forecast",
+      "ok": true,
+      "last_success": "2026-12-20T23:08:13+08:00",
+      "rows": 3080,
+      "coverage_end": null,
+      "data_mode": "real"
+    },
+    {
+      "source_id": "met-warnings",
+      "ok": true,
+      "last_success": "2026-12-20T23:08:13+08:00",
+      "rows": 5,
+      "coverage_end": null,
+      "data_mode": "real"
+    },
+    {
+      "source_id": "nasa-power-daily",
+      "ok": true,
+      "last_success": "2026-12-20T23:06:58+08:00",
+      "rows": 438,
+      "coverage_end": "2026-12-14",
+      "data_mode": "real"
+    },
+    {
+      "source_id": "noaa-oni",
+      "ok": true,
+      "last_success": "2026-12-20T23:08:15+08:00",
+      "rows": 4,
+      "coverage_end": null,
+      "data_mode": "real"
+    }
+  ]
 }

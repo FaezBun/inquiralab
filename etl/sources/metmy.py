@@ -37,9 +37,11 @@ def run():
             "warnings": warnings,
         }
         write_json("metmy_weather", payload)
-        update_status("metmy", "ok", rows, None)
+        update_status("met-forecast", True, len(forecast))
+        update_status("met-warnings", True, len(warnings))
     except Exception as exc:
-        update_status("metmy", "stale", rows, str(exc))
+        update_status("met-forecast", False, rows, str(exc))
+        update_status("met-warnings", False, len(warnings), str(exc))
         raise
 
 

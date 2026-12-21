@@ -71,9 +71,9 @@ def run():
             write_json(f"nasa_power_daily_{site_key}", payload)
             total_rows += len(series)
 
-        update_status("nasa_power", "ok", total_rows, None)
+        update_status("nasa-power-daily", True, total_rows)
     except Exception as exc:
-        update_status("nasa_power", "stale", total_rows, str(exc))
+        update_status("nasa-power-daily", False, total_rows, str(exc))
         raise
 
 

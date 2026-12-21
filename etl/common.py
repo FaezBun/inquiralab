@@ -61,19 +61,67 @@ def write_json(name: str, payload: dict):
     return out
 
 
-def update_status(source_key: str, status: str, rows: int, error: str | None = None):
+STATUS_SCHEMA = "inq.status/1"
+
+
+def _now_myt() -> str:
+    # js/sources.js parseInstant() rejects fractional seconds
+    return (
+        dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
+        .replace(microsecond=0)
+        .isoformat()
+    )
+
+
+def update_status(
+    source_id: str,
+    ok: bool,
+    rows: int,
+    error: str | None = None,
+    coverage_end: str | None = None,
+    data_mode: str = "real",
+):
+    """Record monitoring status for one catalogue source.
+
+    Writes data/status.json in the inq.status/1 envelope that js/sources.js
+    validates: {"schema", "generated_at", "entries":[{"source_id", "ok",
+    "last_success", "rows", "coverage_end", "data_mode"}]}.
+
+    source_id must match an id in config/sources.json — js/sources.js drops
+    anything else as an unmatched record. Entries merge by source_id so a run
+    touching one stream leaves the others intact. On failure last_success keeps
+    the previous successful timestamp (or null) so freshness maths stay honest,
+    and generated_at always advances so the 48h heartbeat stays live.
+    """
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     status_path = DATA_DIR / "status.json"
-    current = {}
+    entries = []
     if status_path.exists():
         try:
-            current = json.loads(status_path.read_text(encoding="utf-8"))
+            prev = json.loads(status_path.read_text(encoding="utf-8"))
+            if isinstance(prev, dict) and isinstance(prev.get("entries"), list):
+                entries = [e for e in prev["entries"] if isinstance(e, dict)]
         except Exception:
-            current = {}
-    current[source_key] = {
-        "status": status,
-        "rows": rows,
-        "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(),
-        "error": error,
+            entries = []
+    previous = next((e for e in entries if e.get("source_id") == source_id), {})
+    entry = {
+        "source_id": source_id,
+        "ok": bool(ok),
+        "last_success": _now_myt() if ok else previous.get("last_success"),
+        "rows": int(rows),
+        "coverage_end": coverage_end,
+        "data_mode": data_mode,
     }
-    status_path.write_text(json.dumps(current, indent=2), encoding="utf-8")
+    if error:
+        entry["error"] = str(error)
+    entries = [e for e in entries if e.get("source_id") != source_id]
+    entries.append(entry)
+    entries.sort(key=lambda e: str(e.get("source_id", "")))
+    doc = {
+        "schema": STATUS_SCHEMA,
+        "generated_at": _now_myt(),
+        "entries": entries,
+    }
+    status_path.write_text(
+        json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8"
+    )

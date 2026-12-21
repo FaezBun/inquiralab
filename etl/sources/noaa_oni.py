@@ -31,9 +31,9 @@ def run():
             "seasons": latest,
         }
         write_json("noaa_oni", payload)
-        update_status("noaa_oni", "ok", len(latest), None)
+        update_status("noaa-oni", True, len(latest))
     except Exception as exc:
-        update_status("noaa_oni", "stale", len(seasons), str(exc))
+        update_status("noaa-oni", False, len(seasons), str(exc))
         raise
 
 
