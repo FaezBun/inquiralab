@@ -1,28 +1,71 @@
-/* ---------- weather (sample) ---------- */
+/* ---------- weather (real data + fallback) ---------- */
 const SITES = [
-  ['Alor Gajah, Melaka', 2.38, 102.21],
-  ['Kluang, Johor', 2.03, 103.32],
-  ['Kuala Pilah, N. Sembilan', 2.74, 102.25],
-  ['Kuala Selangor, Selangor', 3.34, 101.25],
-  ['Miri, Sarawak', 4.4, 113.99]
+  ['Alor Gajah, Melaka', 2.38, 102.21, 'alor_gajah', 'Melaka'],
+  ['Kluang, Johor', 2.03, 103.32, 'kluang', 'Johor'],
+  ['Kuala Pilah, N. Sembilan', 2.74, 102.25, 'kuala_pilah', 'Negeri Sembilan'],
+  ['Kuala Selangor, Selangor', 3.34, 101.25, 'kuala_selangor', 'Selangor'],
+  ['Miri, Sarawak', 4.4, 113.99, 'miri', 'Sarawak']
 ];
+
+const SITE_MET_LOCATIONS = {
+  Melaka: ['melaka', 'alor gajah', 'ayer keroh', 'jasin'],
+  Johor: ['johor', 'kluang', 'johor bahru', 'batu pahat', 'muar', 'segamat'],
+  'Negeri Sembilan': ['negeri sembilan', 'kuala pilah', 'seremban', 'port dickson', 'jempol'],
+  Selangor: ['selangor', 'kuala selangor', 'shah alam', 'klang', 'petaling', 'sabak bernam'],
+  Sarawak: ['sarawak', 'miri', 'kuching', 'sibu', 'bintulu']
+};
 
 const WATER_BALANCE_CONFIG = {
   etReferenceMmPerDay: 4.5,
   label: 'provisional',
   windows: {
-    30: { normalMax: 50, watchMax: 100 },   // Normal < 50 | Watch 50-100 | Dry > 100
-    60: { normalMax: 75, watchMax: 150 },   // Normal < 75 | Watch 75-150 | Dry > 150
-    90: { normalMax: 100, watchMax: 200 }   // Normal < 100 | Watch 100-200 | Dry > 200
+    30: { normalMax: 50, watchMax: 100 },
+    60: { normalMax: 75, watchMax: 150 },
+    90: { normalMax: 100, watchMax: 200 }
   }
 };
 
-$('site').innerHTML = SITES.map((s, i) => `<option value="${i}">${s[0]} (${s[1]}, ${s[2]})</option>`).join('');
+function dataBasePath() {
+  const p = window.location.pathname || '/';
+  return p.includes('/sustainability/') ? '../data' : 'data';
+}
+
+if ($('site')) {
+  $('site').innerHTML = SITES.map((s, i) => `<option value="${i}">${s[0]} (${s[1]}, ${s[2]})</option>`).join('');
+}
+
 let kind = 'daily';
 const today = new Date();
 let weatherReqSeq = 0;
 
-function wx(si = +$('site').value, mode = kind) {
+const weatherCache = { nasa: new Map(), status: null, metmy: null, oni: null };
+
+async function fetchJsonSafe(url) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadWeatherBundle(siteKey) {
+  const base = dataBasePath();
+  if (!weatherCache.status) weatherCache.status = await fetchJsonSafe(`${base}/status.json`);
+  if (!weatherCache.metmy) weatherCache.metmy = await fetchJsonSafe(`${base}/metmy_weather.json`);
+  if (!weatherCache.oni) weatherCache.oni = await fetchJsonSafe(`${base}/noaa_oni.json`);
+  if (!weatherCache.nasa.has(siteKey)) {
+    weatherCache.nasa.set(siteKey, await fetchJsonSafe(`${base}/nasa_power_daily_${siteKey}.json`));
+  }
+  return {
+    nasa: weatherCache.nasa.get(siteKey),
+    status: weatherCache.status,
+    metmy: weatherCache.metmy,
+    oni: weatherCache.oni
+  };
+}
+
+function wxMock(si = ($('site') ? +$('site').value : 0), mode = kind) {
   const r = rnd(101 + si * 17);
   const n = mode === 'daily' ? 14 : 72;
   const W = { et: [], rain: [], rh: [], t: [], wind: [], sol: [] };
@@ -52,38 +95,79 @@ function wx(si = +$('site').value, mode = kind) {
       W.sol.push(Math.round(day * 850 * (0.6 + r() * 0.4)));
     }
   }
-  return { W, lab, n, si, mode };
+  return { W, lab, n, si, mode, isSample: true, coverage: null, updatedAt: null, series: [] };
+}
+
+function buildWxFromNasa(nasa, si, mode) {
+  const series = Array.isArray(nasa?.series) ? nasa.series : [];
+  if (!series.length) return wxMock(si, mode);
+
+  const slice = mode === 'daily' ? series.slice(-30) : series.slice(-14);
+  const W = { et: [], rain: [], rh: [], t: [], wind: [], sol: [] };
+  const lab = [];
+
+  for (const row of slice) {
+    const p = String(row.date || '').split('-');
+    lab.push(p.length === 3 ? `${+p[2]}/${+p[1]}` : String(row.date));
+    W.rain.push(Number(row.rain ?? 0));
+    W.et.push(Number(row.eto ?? WATER_BALANCE_CONFIG.etReferenceMmPerDay));
+    W.rh.push(Number(row.rh ?? 0));
+    W.t.push(Number(row.t ?? 0));
+    W.wind.push(Number(row.wind ?? 0));
+    W.sol.push(Number(row.sol ?? 0));
+  }
+  return {
+    W,
+    lab,
+    n: slice.length,
+    si,
+    mode,
+    isSample: Boolean(nasa?.is_sample),
+    coverage: nasa?.coverage || null,
+    updatedAt: nasa?.updated_at || null,
+    series
+  };
+}
+
+async function wx(si = ($('site') ? +$('site').value : 0), mode = kind) {
+  const siteKey = SITES[si]?.[3] || 'alor_gajah';
+  const bundle = await loadWeatherBundle(siteKey);
+  return bundle.nasa?.series?.length ? buildWxFromNasa(bundle.nasa, si, mode) : wxMock(si, mode);
 }
 
 function computeWindowDeficits(si, mode, currentWx) {
-  const etRef = WATER_BALANCE_CONFIG.etReferenceMmPerDay;
-  const r = rnd(307 + si * 31);
   const windows = [30, 60, 90];
   const result = {};
 
-  // Gunakan baki kumulatif semasa sebagai asas, kemudian ekstrapolasi tetingkap 30/60/90 hari (provisional)
-  const currentNet = currentWx.W.rain.reduce((acc, rainVal, idx) => {
-    const etVal = mode === 'daily' ? currentWx.W.et[idx] : etRef / 24;
-    return acc + (rainVal - etVal);
-  }, 0);
+  if (Array.isArray(currentWx?.series) && currentWx.series.length && !currentWx.isSample) {
+    for (const days of windows) {
+      const net = currentWx.series.slice(-days).reduce((acc, row) => {
+        const rain = Number(row.rain ?? 0);
+        const et = Number(row.eto ?? WATER_BALANCE_CONFIG.etReferenceMmPerDay);
+        return acc + (rain - et);
+      }, 0);
+      result[days] = +net.toFixed(1);
+    }
+    return result;
+  }
 
+  const etRef = WATER_BALANCE_CONFIG.etReferenceMmPerDay;
+  const r = rnd(307 + si * 31);
+  const currentNet = currentWx.W.rain.reduce(
+    (acc, rainVal, idx) => acc + (rainVal - (mode === 'daily' ? currentWx.W.et[idx] : etRef / 24)),
+    0
+  );
   windows.forEach((days) => {
-    const sampleDailyNet = (r() - 0.55) * 3.2; // variasi mock deterministik ikut estate
-    const projected = currentNet + sampleDailyNet * (days / 14);
-    result[days] = +projected.toFixed(1);
+    result[days] = +(currentNet + (r() - 0.55) * 3.2 * (days / 14)).toFixed(1);
   });
-
   return result;
 }
 
 function classifyWaterBalance(days, balanceMm) {
   const cfg = WATER_BALANCE_CONFIG.windows[days];
   if (!cfg) return 'Unknown';
-  // Defisit kumulatif: nilai negatif bermaksud hujan kurang daripada rujukan ET
-  const deficitMag = balanceMm < 0 ? Math.abs(balanceMm) : 0;
-  if (deficitMag < cfg.normalMax) return 'Normal';
-  if (deficitMag <= cfg.watchMax) return 'Watch';
-  return 'Dry';
+  const def = balanceMm < 0 ? Math.abs(balanceMm) : 0;
+  return def < cfg.normalMax ? 'Normal' : def <= cfg.watchMax ? 'Watch' : 'Dry';
 }
 
 function renderWaterBalancePanel(si, mode, currentWx) {
@@ -92,18 +176,25 @@ function renderWaterBalancePanel(si, mode, currentWx) {
   const meta = document.getElementById('wbMeta');
   if (!wrap) return;
 
-  if (badge) badge.textContent = WATER_BALANCE_CONFIG.label;
+  const isReal = Boolean(currentWx && !currentWx.isSample && currentWx.series?.length);
+  const tagText = isReal ? 'NASA POWER · FAO-56' : WATER_BALANCE_CONFIG.label;
+  if (badge) {
+    badge.textContent = tagText;
+    if (isReal) badge.classList.remove('p-sample');
+  }
 
   const deficits = computeWindowDeficits(si, mode, currentWx);
-  const windows = [30, 60, 90];
-
-  wrap.innerHTML = windows.map((days) => {
+  wrap.innerHTML = [30, 60, 90].map((days) => {
     const val = deficits[days];
     const status = classifyWaterBalance(days, val);
-    const tone = status === 'Dry' ? 'var(--terra2,#b45309)' : status === 'Watch' ? 'var(--sand2,#a16207)' : 'var(--sage2,#15803d)';
+    const tone = status === 'Dry'
+      ? 'var(--terra2,#b45309)'
+      : status === 'Watch'
+        ? 'var(--sand2,#a16207)'
+        : 'var(--sage2,#15803d)';
     return `
       <div class="kpi" style="padding:10px;border:1px solid var(--line,#ddd);border-radius:6px">
-        <span>${days} days (${WATER_BALANCE_CONFIG.label})</span>
+        <span>${days} days (${tagText})</span>
         <b>${val > 0 ? '+' : ''}${val.toFixed(1)} mm</b>
         <small style="color:${tone};font-weight:600">${status}</small>
       </div>
@@ -112,84 +203,167 @@ function renderWaterBalancePanel(si, mode, currentWx) {
 
   if (meta) {
     const siteName = SITES[si]?.[0] || '-';
-    meta.textContent = `Estate: ${siteName} · Mode: ${mode} · ${WATER_BALANCE_CONFIG.label} mock projection (ET ref ~${WATER_BALANCE_CONFIG.etReferenceMmPerDay} mm/day)`;
+    if (isReal) {
+      const cov = currentWx.coverage ? `${currentWx.coverage.start} to ${currentWx.coverage.end}` : 'latest';
+      const st = weatherCache.status?.nasa_power?.status || 'ok';
+      meta.textContent = `Estate: ${siteName} · Coverage: ${cov} · Source: NASA POWER grid cell (${st})`;
+    } else {
+      meta.textContent = `Estate: ${siteName} · Mode: ${mode} · ${WATER_BALANCE_CONFIG.label} mock projection (ET ref ~${WATER_BALANCE_CONFIG.etReferenceMmPerDay} mm/day)`;
+    }
+  }
+}
+
+function getMetmyForSite(si) {
+  const stateName = SITES[si]?.[4] || '';
+  const rawList = Array.isArray(weatherCache.metmy?.forecast) ? weatherCache.metmy.forecast : [];
+  if (!rawList.length) return { rows: [], isExactMatch: false };
+
+  const needles = SITE_MET_LOCATIONS[stateName] || [stateName.toLowerCase()];
+  const matched = rawList.filter((row) => {
+    const locName = String(row?.location?.location_name || row?.location || row?.state || '').toLowerCase();
+    return needles.some((n) => n && locName.includes(n));
+  });
+
+  const pool = matched.length ? matched : rawList;
+  const byLoc = new Map();
+  for (const row of pool) {
+    const key = row?.location?.location_name || row?.location_id || row?.date || Math.random();
+    if (!byLoc.has(key)) byLoc.set(key, row);
+    if (byLoc.size >= 3) break;
+  }
+  return { rows: [...byLoc.values()], isExactMatch: matched.length > 0 };
+}
+
+function getMetmyWarningsForSite(si) {
+  const warnings = Array.isArray(weatherCache.metmy?.warnings) ? weatherCache.metmy.warnings : [];
+  if (!warnings.length) return [];
+  const stateName = (SITES[si]?.[4] || '').toLowerCase();
+  const matched = warnings.filter((w) => {
+    const text = `${w?.heading_en || ''} ${w?.text_en || ''} ${w?.heading_bm || ''} ${w?.text_bm || ''}`.toLowerCase();
+    return stateName && text.includes(stateName);
+  });
+  return matched.length ? matched.slice(0, 2) : warnings.slice(0, 1);
+}
+
+function getOniSeasons() {
+  const oni = weatherCache.oni;
+  if (Array.isArray(oni?.seasons)) return oni.seasons;
+  if (Array.isArray(oni?.series)) return oni.series;
+  if (Array.isArray(oni?.data)) return oni.data;
+  return [];
+}
+
+function translateMetConditionEn(raw) {
+  const s = String(raw || '').trim();
+  if (!s || s === '-') return '-';
+  const low = s.toLowerCase();
+  if (low.includes('tiada hujan')) return 'No rain';
+  if (low.includes('ribut petir di beberapa tempat')) return 'Thunderstorms in a few places';
+  if (low.includes('ribut petir di satu dua tempat')) return 'Isolated thunderstorms';
+  if (low.includes('hujan di beberapa tempat')) return 'Rain in a few places';
+  if (low.includes('hujan di satu dua tempat')) return 'Isolated rain';
+  if (low.includes('hujan lebat')) return 'Heavy rain';
+  if (low.includes('berawan')) return 'Cloudy';
+  if (low.includes('cerah')) return 'Clear';
+  if (low.includes('berjerebu')) return 'Hazy';
+  return s;
+}
+
+function renderEnsoAndMet(si) {
+  const ensoEl = document.getElementById('enso');
+  if (!ensoEl) return;
+
+  const stateName = SITES[si]?.[4] || '-';
+  const oniSeasons = getOniSeasons();
+  const metInfo = getMetmyForSite(si);
+  const metRows = Array.isArray(metInfo) ? metInfo : (metInfo?.rows || []);
+  const isExactMet = Boolean(metInfo && !Array.isArray(metInfo) && metInfo.isExactMatch);
+  const metWarnings = getMetmyWarningsForSite(si);
+
+  const oniHtml = oniSeasons.length
+    ? oniSeasons.slice(-4).map((s) => {
+        const v = Number(s.oni ?? s.value ?? s.anomaly ?? 0);
+        const phase = v >= 0.5 ? 'El Niño' : v <= -0.5 ? 'La Niña' : 'Neutral';
+        const label = s.season || s.period || s.date || '-';
+        return `<div class="row"><span>${label}</span><b>${v >= 0 ? '+' : ''}${v.toFixed(1)} · ${phase}</b></div>`;
+      }).join('')
+    : `<div class="row"><span>NOAA ONI</span><b>Fallback / Sample</b></div>`;
+
+  const metSummaryText = metRows.length
+    ? metRows.map((m) => {
+        const loc = m?.location?.location_name || m?.location || 'Station';
+        const rawCond = m?.summary_forecast || m?.afternoon_forecast || m?.morning_forecast || '-';
+        const cond = translateMetConditionEn(rawCond);
+        const temp = (m?.min_temp != null && m?.max_temp != null) ? ` ${m.min_temp}–${m.max_temp}°C` : '';
+        const dt = m?.date ? ` (${m.date})` : '';
+        return `${loc}${dt}: ${cond}${temp}`;
+      }).join(' · ')
+    : 'no records in cache.';
+
+  const metScope = isExactMet
+    ? `MET Malaysia (${stateName})`
+    : `MET Malaysia (national reference · no ${stateName} station in cache)`;
+  const metHtml = `<div class="note" id="metSiteSummary" style="margin-top:8px">${metScope}: ${metSummaryText}</div>`;
+
+  const warnHtml = metWarnings.length
+    ? `<div class="note" id="metWarnings" style="margin-top:6px">MET warning: ${metWarnings.map((w) => w?.warning_issue?.title_en || w?.heading_en || 'Active warning').join(' · ')}</div>`
+    : '';
+
+  ensoEl.innerHTML = oniHtml + metHtml + warnHtml;
+
+  const demoPills = document.querySelectorAll('.demo .pill');
+  const oniObj = weatherCache.oni;
+  if (oniSeasons.length && oniObj && oniObj.is_sample === false && demoPills.length) {
+    const lastPill = demoPills[demoPills.length - 1];
+    lastPill.textContent = 'Live';
+    lastPill.classList.remove('p-sample');
+  }
+
+  const metObj = weatherCache.metmy;
+  if (metRows.length && metObj && metObj.is_sample === false && demoPills.length) {
+    const firstPill = demoPills[0];
+    firstPill.textContent = 'Live';
+    firstPill.classList.remove('p-sample');
   }
 }
 
 function syncKindButtons() {
-  [...$('kind').children].forEach(x => {
-    const active = x.dataset.k === kind;
-    x.classList.toggle('on', active);
-    x.setAttribute('aria-pressed', active ? 'true' : 'false');
-    x.style.background = active ? '#14532d' : 'transparent';
-    x.style.color = active ? '#fff' : '#0f172a';
-    x.style.fontWeight = active ? '600' : '500';
+  if (!$('kind')) return;
+  [...$('kind').children].forEach(x => x.classList.toggle('on', x.dataset.k === kind));
+}
+
+async function drawWeather() {
+  const reqId = ++weatherReqSeq;
+  const si = $('site') ? +$('site').value : 0;
+  const WX = await wx(si, kind);
+  if (reqId !== weatherReqSeq) return;
+
+  const bal = WX.W.rain.map((r, i) => +(r - WX.W.et[i]).toFixed(2));
+  if ($('wDef')) {
+    $('wDef').innerHTML = '';
+    if (typeof chart === 'function') chart($('wDef'), { y: bal, lab: WX.lab, type: 'bar', c: C.sage2, neg: C.terra2 });
+  }
+  renderWaterBalancePanel(si, kind, WX);
+  renderEnsoAndMet(si);
+
+  if ($('wCharts') && Array.isArray(typeof WDEF !== 'undefined' ? WDEF : null)) {
+    $('wCharts').innerHTML = WDEF.map(d => `<div class="ch"><h4>${d[1]} (${kind === 'daily' ? d[2] : d[3]})</h4><svg id="w_${d[0]}"></svg></div>`).join('');
+    WDEF.forEach(d => {
+      const el = $('w_' + d[0]);
+      if (el && typeof chart === 'function') chart(el, { y: WX.W[d[0]], lab: WX.lab, c: d[4] || C.sage2 });
+    });
+  }
+}
+
+function wStep() { drawWeather(); }
+
+if ($('site')) $('site').onchange = () => drawWeather();
+if ($('kind')) {
+  [...$('kind').children].forEach(btn => {
+    btn.onclick = () => { kind = btn.dataset.k || 'daily'; syncKindButtons(); drawWeather(); };
   });
 }
-
-const WDEF = [
-  ['et', 'ETo', 'mm/day', 'mm/hr', C.sage2, 'line'],
-  ['rain', 'Rainfall', 'mm/day', 'mm', C.dark, 'bar'],
-  ['rh', 'Relative humidity', '%', '%', C.sage, 'line'],
-  ['t', 'Temperature', '°C', '°C', C.terra, 'line'],
-  ['wind', 'Wind speed', 'm/s', 'm/s', C.gray, 'line'],
-  ['sol', 'Solar radiation', 'MJ/m²/day', 'W/m²', C.sand2, 'line']
-];
-
-let WX;
-
-function wRender() {
-  const seq = ++weatherReqSeq;
-  const si = +$('site').value;
-  const mode = kind;
-  const nextWx = wx(si, mode);
-  if (seq !== weatherReqSeq) return;
-
-  WX = nextWx;
-  $('wSlide').max = WX.n - 1;
-  if (+$('wSlide').value > WX.n - 1) $('wSlide').value = 0;
-
-  $('wCharts').innerHTML = WDEF.map(d => `<div class="ch"><h4>${d[1]} (${mode === 'daily' ? d[2] : d[3]})</h4><svg id="w_${d[0]}"></svg></div>`).join('');
-  wStep();
-
-  const bal = [];
-  let c = 0;
-  WX.W.rain.forEach((rainVal, i) => {
-    const etVal = mode === 'daily' ? WX.W.et[i] : WATER_BALANCE_CONFIG.etReferenceMmPerDay / 24;
-    c += rainVal - etVal;
-    bal.push(+c.toFixed(1));
-  });
-  chart($('wDef'), { y: bal, lab: WX.lab, type: 'bar', c: C.sage2, neg: C.terra2 });
-  renderWaterBalancePanel(si, mode, WX);
-}
-
-function wStep() {
-  const i = +$('wSlide').value;
-  $('wKpi').innerHTML = WDEF.map(d => `<div class="kpi"><span>${d[1]}</span><b>${fmt(WX.W[d[0]][i], d[0] === 'sol' && kind === 'hourly' ? 0 : 1)}</b><small>${kind === 'daily' ? d[2] : d[3]}</small></div>`).join('');
-  $('wDate').textContent = WX.lab[i] + (kind === 'daily' ? ' (daily)' : ' (hourly, MYT)');
-  WDEF.forEach(d => chart($('w_' + d[0]), {
-    y: WX.W[d[0]],
-    lab: WX.lab,
-    type: d[5],
-    c: d[4],
-    zero: d[0] === 'rain' || d[0] === 'et',
-    cur: i,
-    refs: d[0] === 'et' ? (kind === 'daily' ? [[5.5, C.terra2], [4.8, C.sand2]] : [[0.55, C.terra2], [0.45, C.sand2]]) : []
-  }));
-}
-
-$('site').onchange = wRender;
-$('wSlide').oninput = wStep;
-$('kind').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  kind = b.dataset.k;
-  syncKindButtons();
-  wRender();
-};
-
-const ENSO = [['JJA 2026', -0.1], ['JAS 2026', 0.1], ['ASO 2026', 0.3], ['SON 2026', 0.5]];
-$('enso').innerHTML = ENSO.map(([s, v]) => `<div class="obs-row"><span>${s}</span><div class="t"><i style="width:${Math.abs(v) / 2 * 100}%;background:${v >= 0.5 ? C.terra2 : v <= -0.5 ? C.dark : C.sage2}"></i></div><em>${v > 0 ? '+' : ''}${v.toFixed(1)}</em></div>`).join('') + '<p style="font-size:14px;margin:.4em 0 0">At or above +0.5 °C for five overlapping seasons is El Niño. Dry El Niño years cut Malaysian FFB yield with a lag of about a year.</p>';
+if ($('wSlide')) $('wSlide').oninput = wStep;
 
 syncKindButtons();
-wRender();
+drawWeather();
