@@ -1,6 +1,3 @@
-/* Market & trade page.
-   Data: /data/cpo_price.json (World Bank Pink Sheet), /data/mpob_monthly.json (MPOB, manual),
-         /data/trade_corridors.json (MPOB destinations, manual). Built by etl/build_trade.py. */
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monLab = d => MON[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4);
 const monLong = d => MON[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4);
@@ -26,7 +23,6 @@ function drawMarket(price, mpob) {
   const exp12 = d3.sum(last(M, 12), d => d.exports_t);
   const exp12prev = d3.sum(M.slice(0, 12), d => d.exports_t);
 
-  /* headline that states the finding */
   const stockChg = pct(mNow.stock_t, mYr.stock_t);
   $('tradeLead').textContent = `Malaysian palm oil stocks stood at ${fmt(mNow.stock_t / 1e6, 2)} million tonnes at the end of ${monLong(mNow.date)}, ` +
     `${stockChg >= 0 ? 'up' : 'down'} ${fmt(Math.abs(stockChg), 0)}% on a year earlier, while the world palm oil price averaged USD ${fmt(pNow.usd_t, 0)}/t in ${monLong(pNow.date)}.`;
@@ -41,31 +37,27 @@ function drawMarket(price, mpob) {
   const prelim = M.filter(d => d.status !== 'final').map(d => `${monLong(d.date)} ${d.status}`).join(', ');
   const PR = P.filter(d => d.rm_t != null);
   const priceCsv = [['month', 'usd_t', 'myr_per_usd', 'rm_t']].concat(P.map(d => [d.date, d.usd_t, d.myr_per_usd ?? '', d.rm_t ?? '']));
-  const mpobCsv = [['month', 'palm_oil_exports_t', 'palm_oil_closing_stock_t', 'status']].concat(M.map(d => [d.date, d.exports_t, d.stock_t, d.status]));
+  const mpobAsOf = `Data to ${monLong(mNow.date)}.`;
   const TC = [
     { t: 'Palm oil price (USD/tonne)', y: P.map(d => d.usd_t), lab: P.map(d => monLab(d.date)), type: 'line', c: C.terra,
       src: sourceBox(price, String(price.source_note).split(' RM/t =')[0]), csv: ['palm_oil_price_monthly.csv', priceCsv] },
     ...(PR.length ? [{ t: 'Palm oil price (RM/tonne)', y: PR.map(d => d.rm_t), lab: PR.map(d => monLab(d.date)), type: 'line', c: C.terra2,
       src: sourceBox(price, 'Converted from USD/t with the BNM monthly average USD/MYR rate (Bank Negara Malaysia via data.gov.my, CC BY 4.0).'), csv: ['palm_oil_price_monthly.csv', priceCsv] }] : []),
     { t: 'Malaysian palm oil exports (million tonnes/month)', y: M.map(d => +(d.exports_t / 1e6).toFixed(3)), lab: M.map(d => monLab(d.date)), type: 'bar', c: C.sage2,
-      src: sourceBox(mpob, prelim ? `Entered by hand. ${prelim}.` : 'Entered by hand.'), csv: ['mpob_exports_stocks_monthly.csv', mpobCsv] },
+      src: sourceBox(mpob, `${mpobAsOf}${prelim ? ` ${prelim}.` : ''}`) },
     { t: 'Malaysian end-month palm oil stocks (million tonnes)', y: M.map(d => +(d.stock_t / 1e6).toFixed(3)), lab: M.map(d => monLab(d.date)), type: 'line', c: C.dark,
-      src: sourceBox(mpob, 'Crude plus processed palm oil, all premises. Entered by hand.'), csv: ['mpob_exports_stocks_monthly.csv', mpobCsv] }
+      src: sourceBox(mpob, `Crude plus processed palm oil, all premises. ${mpobAsOf}`) }
   ];
-  /* stocks vs price: the two series over the months both cover */
   const pm = new Map(P.map(d => [d.date, d.usd_t]));
   const SP = M.filter(d => pm.has(d.date)).map(d => ({ date: d.date, stock: d.stock_t / 1e6, usd: pm.get(d.date) }));
   const r = pearson(SP.map(d => d.stock), SP.map(d => d.usd));
-  const spCsv = [['month', 'palm_oil_closing_stock_t', 'palm_oil_price_usd_t']].concat(SP.map(d => [d.date, Math.round(d.stock * 1e6), d.usd]));
   TC.push({ t: 'Stocks vs price', dual: SP, type: 'dual', lab: SP.map(d => monLab(d.date)),
     src: `<p class="demo srcbox"><span style="color:${C.dark};font-weight:600">━ Stocks (Mt, left)</span> · <span style="color:${C.terra};font-weight:600">━ Price (USD/t, right)</span>. ` +
-      `Correlation over ${SP.length} months: r = ${fmt(r, 2)}. Sources: MPOB (stocks), World Bank Pink Sheet (price). Correlation is not cause and effect.</p>`,
-    csv: ['stocks_vs_price_monthly.csv', spCsv] });
+      `Correlation over ${SP.length} months: r = ${fmt(r, 2)}. Sources: MPOB (BEPI) (stocks, data to ${monLong(mNow.date)}), World Bank Pink Sheet (price). Correlation is not cause and effect.</p>` });
 
-  $('tradeCharts').innerHTML = TC.map((c, i) => `<div class="ch"><h4>${c.t}</h4><svg id="tc${i}" role="img" aria-label="${esc(c.t)}, ${esc(c.lab[0])} to ${esc(c.lab[c.lab.length - 1])}"></svg>${c.src}<p class="demo" style="margin-top:4px">${csvLink(c.csv[0], c.csv[1], '⤓ Download CSV')}</p></div>`).join('');
+  $('tradeCharts').innerHTML = TC.map((c, i) => `<div class="ch"><h4>${c.t}</h4><svg id="tc${i}" role="img" aria-label="${esc(c.t)}, ${esc(c.lab[0])} to ${esc(c.lab[c.lab.length - 1])}"></svg>${c.src}${c.csv ? `<p class="demo" style="margin-top:4px">${csvLink(c.csv[0], c.csv[1], '⤓ Download CSV')}</p>` : ''}</div>`).join('');
   TC.forEach((c, i) => c.type === 'dual' ? dualChart($('tc' + i), c.dual, c.lab) : chart($('tc' + i), { y: c.y, lab: c.lab, type: c.type, c: c.c, zero: c.type === 'bar' }));
 
-  /* three interpretation points */
   const pMax = P.reduce((a, b) => b.usd_t > a.usd_t ? b : a);
   const sMin = M.reduce((a, b) => b.stock_t < a.stock_t ? b : a);
   $('tradeNotes').innerHTML = [
@@ -76,14 +68,12 @@ function drawMarket(price, mpob) {
   ].map(t => `<li>${esc(t)}</li>`).join('');
 }
 
-/* Pearson correlation */
 function pearson(a, b) {
   const ma = d3.mean(a), mb = d3.mean(b);
   const cov = d3.sum(a, (x, i) => (x - ma) * (b[i] - mb));
   return cov / Math.sqrt(d3.sum(a, x => (x - ma) ** 2) * d3.sum(b, x => (x - mb) ** 2));
 }
 
-/* Two lines, two y axes: stocks (left) and price (right). Same look as chart() in site.js. */
 function dualChart(svg, data, lab) {
   const draw = () => {
     const W = svg.clientWidth || 300, H = svg.clientHeight || 170, m = { l: 30, r: 40, t: 8, b: 20 };
@@ -106,7 +96,6 @@ function dualChart(svg, data, lab) {
   if (!svg._ro) { svg._ro = new ResizeObserver(() => svg._draw()); svg._ro.observe(svg); }
 }
 
-/* ---------- export corridor table with exporter switch ---------- */
 function corridorTable(doc) {
   const sw = $('corrSwitch');
   sw.innerHTML = Object.keys(EXN).map(k => `<button type="button" data-e="${k}" aria-pressed="${k === ex}" class="${k === ex ? 'on' : ''}">${EXN[k]}</button>`).join('');
@@ -119,12 +108,13 @@ function corridorTable(doc) {
       f.map(d => `<tr><td>${esc(m.name)}</td><td>${esc(d.destination)}</td><td>${fmt(d.volume_t, 0)}</td><td>${fmt(d.volume_t / tot * 100, 1)}%</td><td>${isEU(d.destination) ? '<span class="pill p-in">Yes</span>' : 'No'}</td></tr>`).join('') +
       `</tbody><tfoot><tr><td>${esc(m.name)}</td><td>Total mapped</td><td>${fmt(tot, 0)}</td><td>100%</td><td>${euShare(m) == null ? fmt(eu / tot * 100, 1) + '% of mapped to the EU' : fmt(euShare(m), 1) + '% of all exports to the EU'}</td></tr></tfoot>`;
     const url = safeUrl(m.source_url);
-    $('corrTableSrc').innerHTML = (m.is_sample ? '<span class="pill p-sample">Sample data</span> ' : '') +
+    $('corrTableSrc').innerHTML = (m.is_sample ? SAMPLE_PILL + ' ' : '') +
       `Source: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" style="display:inline">${esc(m.source)}</a>` : esc(m.source)} · ${esc(String(m.period).includes(String(m.year)) ? m.period : 'Year ' + m.year)}<br>` +
       (euShare(m) == null ? '' : `All ${esc(m.name)} palm oil exports in ${m.year}: ${fmt(m.total_exports_t, 0)} t; the rest went to destinations not listed. `) +
-      'EUDR (Regulation (EU) 2023/1115) applies to palm oil sold in the EU.<br><span style="display:inline-block;margin-top:6px">' +
+      'EUDR (Regulation (EU) 2023/1115) applies to palm oil sold in the EU.' +
+      (ex === 'MY' ? ` Retrieved ${esc(new Date(doc.updated_at).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }))}.` : '<br><span style="display:inline-block;margin-top:6px">' +
       csvLink(`export_corridors_${m.name.toLowerCase()}_${m.year}.csv`, [['exporter', 'destination', 'volume_t', 'share_of_mapped_pct', 'eudr_applies', 'year', 'source', 'source_url']]
-        .concat(f.map(d => [m.name, d.destination, d.volume_t, (d.volume_t / tot * 100).toFixed(1), isEU(d.destination) ? 'Yes' : 'No', d.year, d.source, m.source_url])), '⤓ Download CSV') + '</span>';
+        .concat(f.map(d => [m.name, d.destination, d.volume_t, (d.volume_t / tot * 100).toFixed(1), isEU(d.destination) ? 'Yes' : 'No', d.year, d.source, m.source_url])), '⤓ Download CSV') + '</span>');
   }
   sw.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

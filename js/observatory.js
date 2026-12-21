@@ -1,22 +1,19 @@
-/* Observatory page: exporter switch, KPIs, top corridors, trade-flow globe, tiles.
-   Data: /data/trade_corridors.json (see etl/build_trade.py). */
 let TRADE = null;
 let drawGlobe = null;
-let yr = null; /* selected year of the active exporter */
-let metric = 'volume'; /* 'volume' (tonnes) or 'value' (USD, FOB; Indonesia only) */
+let yr = null;
+let metric = 'volume';
 const hasValue = e => TRADE.series.some(d => d.exporter === e && d.value_usd != null);
 const val = d => metric === 'value' ? d.value_usd : d.volume_t;
-/* ?src=comtrade previews the automatic UN Comtrade file (etl/comtrade.py); MPOB/BPS stays the default */
 const SRC = new URLSearchParams(location.search).get('src') === 'comtrade' ? 'comtrade' : 'default';
 const DATA_URL = SRC === 'comtrade' ? '/data/trade_corridors_comtrade.json' : '/data/trade_corridors.json';
-const GLOBE_MAX = 30; /* lines drawn on the globe; the list, KPIs and CSV keep every destination */
+const GLOBE_MAX = 30;
 const fmtVal = v => metric === 'value' ? `USD ${fmt(v / 1e9, 2)} bn` : `${fmt(v / 1e6, 2)} Mt`;
 
 function corridorSource(m) {
   const url = safeUrl(m.source_url);
   const src = url ? `<a href="${esc(url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline">${esc(m.source)}</a>` : esc(m.source);
   const period = String(m.period).includes(String(m.year)) ? m.period : `Year ${m.year}`;
-  return (m.is_sample ? '<span class="pill p-sample">Sample data</span> ' : '') +
+  return (m.is_sample ? SAMPLE_PILL + ' ' : '') +
     `Source: ${src} · ${esc(period)}`;
 }
 
@@ -37,7 +34,6 @@ function corrRows() {
   ].map(k => `<div class="kpi"><span>${k[0]}${k[0] === 'EUDR exposure' && eu != null ? ' <button type="button" class="kinfo" aria-label="How EUDR exposure is worked out" style="background:none;border:0;padding:0 2px;color:inherit;cursor:pointer;font:inherit;opacity:.8">ⓘ</button>' : ''}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
   $('corr').innerHTML = f.slice(0, 8).map(d =>
     `<div class="obs-row" role="button" tabindex="0" data-d="${esc(d.destination)}" aria-label="${esc(d.destination)}: details" style="cursor:pointer"><span>${esc(d.destination)}</span><div class="t"><i style="width:${val(d) / mx * 100}%"></i></div><em>${fmtVal(val(d))}</em></div>`).join('');
-  /* the EUDR explanation lives behind the ⓘ on the KPI card, not in the footnote */
   infoHtml = eu == null ? '' : '<b>EUDR exposure</b><br>' + (usd
     ? `FOB value to EU-27 countries (USD ${fmt(m.eu_usd / 1e9, 2)} bn) as a share of all ${esc(m.name)} palm oil export value (USD ${fmt(m.total_exports_usd / 1e9, 2)} bn).`
     : `Exports to EU-27 countries (${fmt(m.eu_t / 1e6, 2)} Mt) as a share of all ${esc(m.name)} palm oil exports (${fmt(m.total_exports_t / 1e6, 2)} Mt).`) +
@@ -47,6 +43,7 @@ function corrRows() {
   const head = ['exporter', 'destination', 'volume_t'].concat(hasValue(ex) ? ['value_usd_fob'] : [], ['year', 'period', 'source', 'source_url']);
   const vurl = safeUrl(m.value_source_url);
   const lnk = 'style="color:inherit;text-decoration:underline"';
+  const mpobData = SRC === 'default' && ex === 'MY';
   const valNote = usd && m.value_source && SRC === 'default' && ex === 'MY'
     ? ` · Values: ${vurl ? `<a href="${esc(vurl)}" target="_blank" rel="noopener" ${lnk} title="Volumes come from MPOB and values from UN Comtrade (HS 1511), so the two can differ slightly">UN Comtrade</a>` : 'UN Comtrade'}` : '';
   const beta = SRC === 'comtrade' ? `<br><span class="pill p-sample">Beta</span> All ${f.length} destinations; the globe draws the top ${Math.min(GLOBE_MAX, f.length)}.` : '';
@@ -54,15 +51,15 @@ function corrRows() {
     ? `<a href="${location.pathname}" ${lnk}>Back to MPOB/BPS data</a>`
     : `<a href="${location.pathname}?src=comtrade" style="color:inherit;text-decoration:underline;opacity:.75">Try UN Comtrade data (beta)</a>`;
   $('corrSrc').innerHTML = corridorSource(m) + valNote + beta +
+    (mpobData ? ` · Retrieved ${esc(new Date(TRADE.updated_at).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }))}` : '') +
     '<span style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px">' +
-    csvLink(`trade_corridors_${SRC === 'comtrade' ? 'comtrade_' : ''}${m.name.toLowerCase()}_${m.year}.csv`,
-      [head].concat(f.map(d => [m.name, d.destination, d.volume_t].concat(hasValue(ex) ? [d.value_usd] : [], [d.year, m.period, d.source, m.source_url]))), '⤓ Download CSV') +
+    (mpobData ? '' : csvLink(`trade_corridors_${SRC === 'comtrade' ? 'comtrade_' : ''}${m.name.toLowerCase()}_${m.year}.csv`,
+      [head].concat(f.map(d => [m.name, d.destination, d.volume_t].concat(hasValue(ex) ? [d.value_usd] : [], [d.year, m.period, d.source, m.source_url]))), '⤓ Download CSV')) +
     srcSwitch + '</span>';
   $('globeTitle').textContent = `${m.name}: palm oil exports by destination, ${SRC === 'comtrade' ? m.period : m.year}, ${usd ? 'FOB value in USD' : 'tonnes'}`;
   $('yearVal').textContent = m.year;
 }
 
-/* Tonnes / USD switch. USD needs FOB values, which only the BPS data (Indonesia) has. */
 function setupMetric() {
   const ok = hasValue(ex);
   if (!ok) metric = 'volume';
@@ -78,10 +75,8 @@ function setupMetric() {
   });
 }
 
-/* ---------- corridor tooltip (hover, tap or keyboard) ---------- */
 let tipFor = null, infoOpen = false, infoHtml = '';
 function hideTip() { const t = $('gtip'); if (t) t.hidden = true; tipFor = null; infoOpen = false; drawGlobe && drawGlobe(false); }
-/* show html in the shared tooltip box, kept on screen; the visual viewport is what a phone actually shows */
 function placeTip(html, x, y) {
   const t = $('gtip');
   t.innerHTML = html;
@@ -112,9 +107,7 @@ function showTip(dest, x, y) {
   drawGlobe && drawGlobe(false);
 }
 
-/* Year slider: the years the active exporter has data for */
 function setupYears() {
-  /* the Comtrade preview is one rolling 12-month window, so no year slider */
   const panel = $('yearRange').closest('.gyear');
   if (panel) panel.style.display = SRC === 'comtrade' ? 'none' : 'flex';
   const ys = Object.keys(TRADE.exporters[ex].years).map(Number).sort((a, b) => a - b);
@@ -147,11 +140,9 @@ $('mctl').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled || !TRADE) return;
   metric = b.dataset.m; setupMetric(); corrRows(); drawGlobe && drawGlobe(true);
 });
-/* list rows: tap or Enter opens the tooltip beside the row */
 const rowTip = row => { const r = row.getBoundingClientRect(); showTip(row.dataset.d, r.left + 40, r.top + r.height / 2); };
 $('corr').addEventListener('click', e => { const row = e.target.closest('.obs-row'); if (row) { e.stopPropagation(); tipFor === row.dataset.d ? hideTip() : rowTip(row); } });
 $('corr').addEventListener('keydown', e => { const row = e.target.closest('.obs-row'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rowTip(row); } });
-/* ⓘ on the EUDR KPI: tap or click toggles the explanation */
 $('homeKpi').addEventListener('click', e => {
   const b = e.target.closest('.kinfo'); if (!b || !infoHtml) return;
   e.stopPropagation();
@@ -183,7 +174,6 @@ loadJSON(DATA_URL).then(doc => {
   $('corr').innerHTML = '<p>Corridor data could not load.</p>';
 });
 
-/* ---------- globe ---------- */
 function initGlobe() {
   fetch('/land.json').then(r => r.json()).then(topo => {
     const land = topojson.feature(topo, topo.objects.land);
@@ -198,16 +188,13 @@ function initGlobe() {
     const gDot = svg.append('g');
     let flows, hits, dots, labels, origin;
 
-    /* (re)bind data when the exporter changes */
     function bind() {
       const o = TRADE.exporters[ex].origin;
       const f = corridorsOf(TRADE, ex, yr).sort((a, b) => val(b) - val(a)).slice(0, GLOBE_MAX).map(d => ({ ...d, line: { type: 'LineString', coordinates: [o, [d.lon, d.lat]] } }));
-      /* same scale for every year of this exporter, so the slider shows growth and decline */
       const mx = d3.max(TRADE.series.filter(d => d.exporter === ex), val);
       flows = gFlow.selectAll('path').data(f, d => d.destination).join('path')
         .attr('fill', 'none').attr('stroke', C.terra).attr('stroke-linecap', 'round')
         .attr('stroke-width', d => 1 + val(d) / mx * 7);
-      /* wide invisible lines so a thin corridor is easy to hover or tap */
       hits = gHit.selectAll('path').data(f, d => d.destination).join('path').attr('class', 'hit')
         .attr('fill', 'none').attr('stroke', 'transparent').attr('stroke-width', 16).style('pointer-events', 'stroke').style('cursor', 'pointer');
       gDot.selectAll('*').remove();
@@ -250,14 +237,12 @@ function initGlobe() {
     resize();
     new ResizeObserver(resize).observe($('globe'));
 
-    /* Auto-rotate unless the visitor prefers reduced motion; stop for good once they drag. */
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let spin = !reduce.matches;
     reduce.addEventListener?.('change', e => { if (e.matches) spin = false; });
     let onScreen = true;
     new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe($('globe'));
 
-    /* d3.drag handles mouse and touch; #globe has touch-action:none so a phone drags the globe, not the page. */
     svg.call(d3.drag()
       .on('start', () => { spin = false; svg.style('cursor', 'grabbing'); })
       .on('drag', e => {
@@ -281,6 +266,5 @@ function initGlobe() {
   });
 }
 
-/* ---------- home tiles ---------- */
 const TILES=[['/sustainability/weather','Weather & water balance','Estate forecasts, evapotranspiration and the water deficit that drives yield two years later.'],['/farm/ghg','GHG calculator','Screen an estate and mill footprint by source, with every IPCC factor visible.'],['/sustainability/eudr','EUDR readiness','Key dates, Malaysia\'s standard-risk status and a supplier self-check.'],['/sustainability/metrics','Metric framework','Landscape, regenerative, circular and custodian indicators traced to their data.']];
         $('tiles').innerHTML=TILES.map(t=>`<a class="custom-block custom-block-bg" href="${t[0]}"><h3>${t[1]}</h3><p style="margin:0">${t[2]}</p></a>`).join('');

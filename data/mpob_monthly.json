@@ -1,9 +1,9 @@
 {
  "id": "mpob_monthly",
  "title": "Malaysian palm oil exports and end-month stocks",
- "source": "MPOB, Summary of the Malaysian Palm Oil Industry (monthly)",
+ "source": "MPOB (BEPI), Summary of the Malaysian Palm Oil Industry (monthly)",
  "source_url": "https://bepi.mpob.gov.my/index.php/summary-2",
- "licence": "MPOB: cite and link",
+ "licence": "MPOB: cite and link; aggregate figures only, no raw data download",
  "updated_at": "2026-12-19T22:55:19+08:00",
  "coverage": {
   "start": "2024-01",

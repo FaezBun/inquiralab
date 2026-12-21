@@ -1,25 +1,3 @@
-"""Build the trade and market JSON files for the Observatory (6.1) and Market & trade (6.2) pages.
-
-Inputs
-  data/manual/trade_corridors.csv   Malaysia corridors by destination, entered by hand (MPOB Overview)
-  data/manual/exporter_totals.csv   Malaysia total palm oil exports per year (MPOB Overview)
-  data/manual/bps_palm_oil_exports_by_destination_2012-2025.csv   Indonesia, BPS table 1026 as downloaded
-  data/manual/mpob_monthly.csv      monthly palm oil exports and closing stocks (MPOB, manual)
-  data/manual/bnm_usdmyr_monthly.csv  BNM monthly average USD/MYR (refreshed from data.gov.my)
-  data/manual/comtrade_my_hs1511.csv  Malaysia HS 1511 export value by partner (refreshed from UN Comtrade)
-  World Bank Pink Sheet             CMO-Historical-Data-Monthly.xlsx (downloaded, or --pink FILE)
-
-Outputs (data contract, guide section 7.1)
-  data/trade_corridors.json
-  data/mpob_monthly.json
-  data/cpo_price.json
-
-Run from the repo root:
-  pip install openpyxl
-  python etl/build_trade.py            # downloads the Pink Sheet
-  python etl/build_trade.py --pink CMO-Historical-Data-Monthly.xlsx
-  python etl/build_trade.py --check    # only checks that the JSON totals match the CSVs
-"""
 import argparse
 import csv
 import datetime as dt
@@ -33,25 +11,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANUAL = ROOT / "data" / "manual"
 OUT = ROOT / "data"
 
-# The World Bank changes this link every month. Copy the new one from
-# https://www.worldbank.org/en/research/commodity-markets ("Monthly prices").
 PINK_URL = ("https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/"
             "related/CMO-Historical-Data-Monthly.xlsx")
-# BNM monthly exchange rates (mid-day 1200 rates), published by data.gov.my, CC BY 4.0
 FX_URL = "https://storage.data.gov.my/finsector/exr/monthly.csv"
-# UN Comtrade public preview API (no key): Malaysia as reporter, HS 1511 (palm oil), exports, by partner
 COMTRADE_URL = ("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=458&period={year}&cmdCode=1511"
                 "&flowCode=X&partner2Code=0&customsCode=C00&motCode=0")
 COMTRADE_SOURCE = "UN Comtrade, HS 1511 exports reported by Malaysia (FOB, USD)"
 COMTRADE_URL_PUBLIC = "https://comtradeplus.un.org/"
-# Comtrade partner codes for the MPOB destinations; the EU is the sum of the 27 members
 CT_PARTNER = {"India": [699], "Kenya": [404], "China": [156], "Türkiye": [792], "Philippines": [608], "Japan": [392],
               "Pakistan": [586],
               "European Union": [40, 56, 100, 191, 196, 203, 208, 233, 246, 250, 251, 276, 300, 348, 372, 380, 381, 428,
                                  440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752]}
 MONTHS_NEEDED = 24
 EXPORTERS = {"MY": "Malaysia", "ID": "Indonesia"}
-ORIGIN = {"MY": [101.4, 3.0], "ID": [101.4, 1.7]}  # Port Klang, Dumai
+ORIGIN = {"MY": [101.4, 3.0], "ID": [101.4, 1.7]}
 
 
 def now():
@@ -73,7 +46,6 @@ EU27 = {"European Union", "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus",
         "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg",
         "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden"}
 
-# BPS table 1026, downloaded by hand from bps.go.id (the site blocks scripts)
 BPS_FILE = "bps_palm_oil_exports_by_destination_2012-2025.csv"
 BPS_SOURCE = "BPS Statistics Indonesia: Exports of Palm Oil by Major Countries of Destination (table 1026)"
 BPS_URL = "https://www.bps.go.id/en/statistics-table/1/MTAyNiMx/ekspor-minyak-kelapa-sawit-menurut-negara-tujuan-utama--2012-2022"
@@ -84,8 +56,6 @@ BPS_GEO = {"India": ("India", 72.8, 19.0), "China": ("China", 121.5, 31.2), "Pak
 
 
 def read_bps(block="Net weight", scale=1000):
-    """One block of the BPS CSV -> {year: {country: value}} including Others and Total.
-    Net weight is in 000 ton (scale 1000 -> tonnes); FOB value is in million US$ (scale 1e6 -> USD)."""
     with open(MANUAL / BPS_FILE, newline="", encoding="utf-8-sig") as f:
         raw = list(csv.reader(f))
     hdr = next(r for r in raw if r and r[0].startswith("Country"))
@@ -99,13 +69,12 @@ def read_bps(block="Net weight", scale=1000):
             out[y][r[0].strip()] = round(float(v.replace(",", "")) * scale)
     for y, d in out.items():
         named = sum(v for k, v in d.items() if k not in ("Others", "Total"))
-        if abs(named + d["Others"] - d["Total"]) > scale * 1.2:  # rounding of 0.1 unit per row
+        if abs(named + d["Others"] - d["Total"]) > scale * 1.2:
             sys.exit(f"BPS {y} {block}: countries + Others != Total")
     return out
 
 
 def update_comtrade(years):
-    """Refresh data/manual/comtrade_my_hs1511.csv for the given years (one API call per year)."""
     import time
     out = []
     for y in sorted(years):
@@ -124,7 +93,7 @@ def update_comtrade(years):
             sys.exit(f"Comtrade {y}: {doc['error']}")
         for x in doc["data"]:
             out.append((y, x["partnerCode"], x["primaryValue"], x.get("netWgt") or ""))
-        time.sleep(2)  # the public API allows only a few calls a minute
+        time.sleep(2)
     with open(MANUAL / "comtrade_my_hs1511.csv", "w", newline="", encoding="utf-8") as f:
         f.write("year,partner_code,value_usd,net_weight_kg\n")
         for row in out:
@@ -204,7 +173,7 @@ def build_corridors():
     write("trade_corridors", {
         "id": "trade_corridors",
         "title": "Palm oil export corridors by destination",
-        "source": "MPOB (Malaysia); BPS Statistics Indonesia (Indonesia)",
+        "source": "MPOB (BEPI) (Malaysia); BPS Statistics Indonesia (Indonesia)",
         "source_url": "https://bepi.mpob.gov.my/",
         "licence": "MPOB and BPS: cite and link; no bulk re-publication",
         "updated_at": now(),
@@ -226,9 +195,9 @@ def build_mpob():
     write("mpob_monthly", {
         "id": "mpob_monthly",
         "title": "Malaysian palm oil exports and end-month stocks",
-        "source": "MPOB, Summary of the Malaysian Palm Oil Industry (monthly)",
+        "source": "MPOB (BEPI), Summary of the Malaysian Palm Oil Industry (monthly)",
         "source_url": "https://bepi.mpob.gov.my/index.php/summary-2",
-        "licence": "MPOB: cite and link",
+        "licence": "MPOB: cite and link; aggregate figures only, no raw data download",
         "updated_at": now(),
         "coverage": {"start": series[0]["date"], "end": series[-1]["date"]},
         "units": {"exports_t": "tonnes/month", "stock_t": "tonnes (end of month)"},
@@ -238,7 +207,6 @@ def build_mpob():
 
 
 def update_fx():
-    """Refresh data/manual/bnm_usdmyr_monthly.csv (MYR per 1 USD, monthly average)."""
     print("downloading BNM monthly rates ...")
     with urllib.request.urlopen(FX_URL, timeout=60) as r:
         rows = list(csv.DictReader(r.read().decode("utf-8-sig").splitlines()))
@@ -303,7 +271,6 @@ def build_pink(path):
 
 
 def check():
-    """Definition of done 6.1: the volume totals on the page match the source CSVs."""
     ok = True
     doc = json.loads((OUT / "trade_corridors.json").read_text(encoding="utf-8"))
     def line(label, a, b, unit="t"):

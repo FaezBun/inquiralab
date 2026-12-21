@@ -1,7 +1,7 @@
 {
  "id": "trade_corridors",
  "title": "Palm oil export corridors by destination",
- "source": "MPOB (Malaysia); BPS Statistics Indonesia (Indonesia)",
+ "source": "MPOB (BEPI) (Malaysia); BPS Statistics Indonesia (Indonesia)",
  "source_url": "https://bepi.mpob.gov.my/",
  "licence": "MPOB and BPS: cite and link; no bulk re-publication",
  "updated_at": "2026-12-19T22:55:19+08:00",
@@ -27,7 +27,7 @@
    "years": {
     "2023": {
      "period": "Jan-Dec 2023",
-     "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+     "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
      "source_url": "https://bepi.mpob.gov.my/images/overview/Overview2023.pdf",
      "is_sample": false,
      "total_t": 8230000,
@@ -41,7 +41,7 @@
     },
     "2024": {
      "period": "Jan-Dec 2024",
-     "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+     "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
      "source_url": "https://bepi.mpob.gov.my/images/overview/Overview2024.pdf",
      "is_sample": false,
      "total_t": 9170000,
@@ -55,7 +55,7 @@
     },
     "2025": {
      "period": "Jan-Dec 2025",
-     "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+     "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
      "source_url": "https://bepi.mpob.gov.my/images/overview/Overview2025.pdf",
      "is_sample": false,
      "total_t": 7860000,
@@ -285,7 +285,7 @@
    "lat": 19.0,
    "volume_t": 2840000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "Published as 2.84 million tonnes (18.8%)",
    "value_usd": 2323819585
   },
@@ -296,7 +296,7 @@
    "lat": 31.2,
    "volume_t": 1470000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "Published as 1.47 million tonnes (9.7%)",
    "value_usd": 659037355
   },
@@ -307,7 +307,7 @@
    "lat": 51.9,
    "volume_t": 1070000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "EU-27 total; drawn to Rotterdam. Published as 1.07 million tonnes (7.1%)",
    "value_usd": 773902772
   },
@@ -318,7 +318,7 @@
    "lat": -4.0,
    "volume_t": 920000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "Published as 0.92 million tonnes (6.1%)",
    "value_usd": 719685371
   },
@@ -329,7 +329,7 @@
    "lat": 36.8,
    "volume_t": 880000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "Published as 0.88 million tonnes (5.8%)",
    "value_usd": 609660751
   },
@@ -340,7 +340,7 @@
    "lat": 35.6,
    "volume_t": 550000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "Published as 0.55 million tonnes (3.6%)",
    "value_usd": 497467954
   },
@@ -351,7 +351,7 @@
    "lat": 24.8,
    "volume_t": 500000,
    "year": 2023,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2023",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2023",
    "note": "Published as 0.50 million tonnes (3.3%)",
    "value_usd": 439210876
   },
@@ -362,7 +362,7 @@
    "lat": 19.0,
    "volume_t": 3030000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "Published as 3.03 million tonnes (17.9%)",
    "value_usd": 2575438854
   },
@@ -373,7 +373,7 @@
    "lat": 31.2,
    "volume_t": 1390000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "Published as 1.39 million tonnes (8.2%)",
    "value_usd": 935253377
   },
@@ -384,7 +384,7 @@
    "lat": 51.9,
    "volume_t": 1290000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "EU-27 total; drawn to Rotterdam. Published as 1.29 million tonnes (7.7%)",
    "value_usd": 974992116
   },
@@ -395,7 +395,7 @@
    "lat": -4.0,
    "volume_t": 1260000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "Published as 1.26 million tonnes (7.5%)",
    "value_usd": 1033404394
   },
@@ -406,7 +406,7 @@
    "lat": 36.8,
    "volume_t": 910000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "Published as 0.91 million tonnes (5.4%)",
    "value_usd": 528264454
   },
@@ -417,7 +417,7 @@
    "lat": 14.6,
    "volume_t": 690000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "Published as 0.69 million tonnes (4.1%)",
    "value_usd": 615326796
   },
@@ -428,7 +428,7 @@
    "lat": 35.6,
    "volume_t": 600000,
    "year": 2024,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2024",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2024",
    "note": "Published as 0.60 million tonnes (3.6%)",
    "value_usd": 501415953
   },
@@ -439,7 +439,7 @@
    "lat": 19.0,
    "volume_t": 2660000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "Published as 2.66 million tonnes (17.4%)",
    "value_usd": 2577478529
   },
@@ -450,7 +450,7 @@
    "lat": -4.0,
    "volume_t": 1210000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "Published as 1.21 million tonnes (7.9%)",
    "value_usd": 1158915829
   },
@@ -461,7 +461,7 @@
    "lat": 51.9,
    "volume_t": 1030000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "EU-27 total; drawn to Rotterdam. Published as 1.03 million tonnes (6.8%)",
    "value_usd": 931134046
   },
@@ -472,7 +472,7 @@
    "lat": 31.2,
    "volume_t": 900000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "Published as 0.90 million tonnes (5.9%)",
    "value_usd": 705133172
   },
@@ -483,7 +483,7 @@
    "lat": 36.8,
    "volume_t": 750000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "Published as 0.75 million tonnes (4.9%)",
    "value_usd": 611276500
   },
@@ -494,7 +494,7 @@
    "lat": 14.6,
    "volume_t": 720000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "Published as 0.72 million tonnes (4.7%)",
    "value_usd": 747791997
   },
@@ -505,7 +505,7 @@
    "lat": 35.6,
    "volume_t": 590000,
    "year": 2025,
-   "source": "MPOB Overview of the Malaysian Oil Palm Industry 2025",
+   "source": "MPOB (BEPI) Overview of the Malaysian Oil Palm Industry 2025",
    "note": "Published as 0.59 million tonnes (3.9%)",
    "value_usd": 599692417
   },

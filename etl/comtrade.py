@@ -1,21 +1,3 @@
-"""Phase 2: palm oil export corridors from UN Comtrade, fetched automatically.
-
-Reporters: Malaysia (458) and Indonesia (360). Goods: HS 1511 (palm oil) and
-HS 1513 (palm kernel oil). All destinations, the latest 12 months that both
-reporters have published (monthly data).
-
-    python etl/comtrade.py            # fetch missing months, then build the JSON
-    python etl/comtrade.py --offline  # build from the cache only
-    python etl/comtrade.py --check    # totals in the JSON = sums in the cache
-
-Output: data/trade_corridors_comtrade.json, the same shape as
-data/trade_corridors.json (data contract). The MPOB/BPS file stays the default
-on the site; the globe shows this file only with ?src=comtrade.
-
-Without a key the script uses the public preview API (500 records a call, a
-few calls a minute). With a free Comtrade key in the COMTRADE_KEY environment
-variable it uses the full API instead. Never write the key into a file.
-"""
 import argparse
 import csv
 import json
@@ -36,9 +18,8 @@ CENTROIDS = Path(__file__).resolve().parent / "country_centroids.csv"
 PREVIEW_URL = "https://comtradeapi.un.org/public/v1/preview/C/M/HS"
 FULL_URL = "https://comtradeapi.un.org/data/v1/get/C/M/HS"
 SITE_URL = "https://comtradeplus.un.org/"
-HS = "1511,1513"
+HS = "1511,151321,151329"
 REPORTERS = {"MY": (458, "Malaysia", [101.4, 3.0]), "ID": (360, "Indonesia", [101.4, 1.7])}
-# EU-27 as Comtrade partner codes (France = 251, Italy = 381 in Comtrade).
 EU27 = {40, 56, 100, 191, 196, 203, 208, 233, 246, 250, 251, 276, 300, 348, 372,
         380, 381, 428, 440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752}
 FIELDS = ["reporter", "period", "cmd_code", "partner_code", "net_weight_kg", "value_usd"]
@@ -55,7 +36,6 @@ def months_back(end, n):
 
 
 def fetch(reporter, period):
-    """One month, one reporter, both HS codes, every partner. Returns API records."""
     key = os.environ.get("COMTRADE_KEY", "").strip()
     q = {"reporterCode": reporter, "period": period, "cmdCode": HS, "flowCode": "X",
          "partner2Code": 0, "customsCode": "C00", "motCode": 0}
@@ -84,8 +64,11 @@ def fetch(reporter, period):
 def read_cache():
     if not CACHE.exists():
         return []
+    codes = set(HS.split(","))
     with CACHE.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    stale = {(r["reporter"], r["period"]) for r in rows if r["cmd_code"] not in codes}
+    return [r for r in rows if (r["reporter"], r["period"]) not in stale]
 
 
 def write_cache(rows):
@@ -100,7 +83,7 @@ def to_rows(reporter, period, recs):
     out = []
     for r in recs:
         kg = r.get("netWgt") or 0
-        if not kg and r.get("qtyUnitCode") == 8:  # quantity already in kg
+        if not kg and r.get("qtyUnitCode") == 8:
             kg = r.get("qty") or 0
         out.append({"reporter": reporter, "period": period, "cmd_code": r["cmdCode"],
                     "partner_code": r["partnerCode"], "net_weight_kg": round(kg, 1),
@@ -109,7 +92,6 @@ def to_rows(reporter, period, recs):
 
 
 def latest_period(reporter, have):
-    """Newest month this reporter has published, looking back up to 8 months."""
     now = datetime.now(MYT)
     start = f"{now.year}{now.month:02d}"
     for p in months_back(start, 9)[::-1][1:]:
@@ -130,7 +112,7 @@ def update():
     for ex, (code, name, _) in REPORTERS.items():
         ends[code] = latest_period(code, have.get(code, set()))
         print(f"{name}: latest month {ends[code]}")
-    end = min(ends.values())  # same 12 months for both, so they compare
+    end = min(ends.values())
     for code in ends:
         for p in months_back(end, 12):
             if p in have.get(code, set()):
@@ -141,7 +123,7 @@ def update():
             rows += to_rows(code, p, recs)
             have.setdefault(code, set()).add(p)
             print(f"  {code} {p}: {len(recs)} records")
-            write_cache(rows)  # save as we go, so a 429 later loses nothing
+            write_cache(rows)
     write_cache(rows)
     return end
 
@@ -152,8 +134,6 @@ def centroids():
 
 
 def world_total(mine):
-    """Partner World per HS code and month. Where the World row has no weight
-    (e.g. Malaysia HS 1513, Mar 2026), use the sum of the partners instead."""
     w, parts = {}, {}
     for r in mine:
         k = (r["cmd_code"], r["period"])
@@ -181,7 +161,7 @@ def build(end=None):
     if not rows:
         raise SystemExit("Cache is empty: run without --offline first.")
     geo = centroids()
-    if end is None:  # newest month both reporters have in the cache
+    if end is None:
         end = min(max(r["period"] for r in rows if int(r["reporter"]) == c) for c, _, _ in REPORTERS.values())
     window = months_back(end, 12)
     series, exporters = [], {}
@@ -199,10 +179,10 @@ def build(end=None):
             pc = int(r["partner_code"])
             if pc == 0:
                 continue
-            b = by.setdefault(pc, {"t": 0.0, "usd": 0.0, "t1511": 0.0, "t1513": 0.0})
+            b = by.setdefault(pc, {"t": 0.0, "usd": 0.0, "palm": 0.0, "kernel": 0.0})
             b["t"] += t
             b["usd"] += usd
-            b["t" + r["cmd_code"]] = b.get("t" + r["cmd_code"], 0.0) + t
+            b["palm" if r["cmd_code"] == "1511" else "kernel"] += t
         mapped = {"t": 0.0, "usd": 0.0}
         unmapped = {"t": 0.0, "usd": 0.0}
         eu = {"t": 0.0, "usd": 0.0}
@@ -219,23 +199,23 @@ def build(end=None):
             mapped["usd"] += b["usd"]
             series.append({"exporter": ex, "destination": dname, "partner_code": pc, "lon": lon, "lat": lat,
                            "volume_t": round(b["t"]), "value_usd": round(b["usd"]), "year": int(end[:4]),
-                           "source": "UN Comtrade", "note": f"HS 1511: {b['t1511']:,.0f} t; HS 1513: {b['t1513']:,.0f} t"})
+                           "source": "UN Comtrade", "note": f"Palm oil (HS 1511): {b['palm']:,.0f} t; palm kernel oil (HS 151321/29): {b['kernel']:,.0f} t"})
         exporters[ex] = {"name": name, "origin": origin, "latest": int(end[:4]), "years": {end[:4]: {
             "period": f"{label(window[0])} to {label(window[-1])} (12 months)",
             "months": got,
-            "source": f"UN Comtrade, HS 1511 + 1513 exports reported by {name}",
+            "source": f"UN Comtrade, HS 1511 + palm kernel oil 151321/29 exports reported by {name}",
             "source_url": SITE_URL, "is_sample": False,
             "total_t": round(mapped["t"]), "eu_t": round(eu["t"]),
             "total_exports_t": round(wt), "unmapped_t": round(unmapped["t"]),
             "total_usd": round(mapped["usd"]), "eu_usd": round(eu["usd"]),
             "total_exports_usd": round(wusd),
             "world_filled_from_partners": [f"HS {c} {p}" for c, p in fixed],
-            "value_source": f"UN Comtrade, HS 1511 + 1513 exports reported by {name} (FOB, USD)",
+            "value_source": f"UN Comtrade, HS 1511 + palm kernel oil 151321/29 exports reported by {name} (FOB, USD)",
             "value_source_url": SITE_URL}}}
     doc = {
         "id": "trade_corridors_comtrade",
         "title": "Palm oil export corridors by destination, latest 12 months (UN Comtrade)",
-        "source": "UN Comtrade (reported by Malaysia and Indonesia), HS 1511 and 1513",
+        "source": "UN Comtrade (reported by Malaysia and Indonesia), HS 1511, 151321 and 151329",
         "source_url": SITE_URL,
         "licence": "UN Comtrade terms of use: cite the source; no bulk re-distribution",
         "updated_at": datetime.now(MYT).isoformat(timespec="seconds"),
@@ -257,7 +237,6 @@ def build(end=None):
 
 
 def check():
-    """Totals in the JSON must equal the sums in the cache for the same months."""
     doc = json.loads(OUT.read_text(encoding="utf-8"))
     rows = read_cache()
     win = set(doc["coverage"]["months"])
@@ -272,7 +251,7 @@ def check():
         s = sum(d["volume_t"] for d in doc["series"] if d["exporter"] == ex)
         for lab, a, b in [("all destinations t", w, y["total_exports_t"]), ("mapped t", m, y["total_t"]),
                           ("rows on globe t", m, s), ("mapped USD", mu, y["total_usd"])]:
-            good = abs(a - b) <= max(2, 1e-6 * a) + len(mine)  # rounding per row
+            good = abs(a - b) <= max(2, 1e-6 * a) + len(mine)
             ok &= good
             print(f"{'OK  ' if good else 'FAIL'} {name} {lab}: cache {a:,.0f} vs JSON {b:,.0f}")
         parts = sum(float(r["net_weight_kg"]) for r in mine if int(r["partner_code"]) != 0) / 1000
@@ -281,7 +260,7 @@ def check():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description="Palm oil export corridors from UN Comtrade (HS 1511, 151321, 151329). Optional COMTRADE_KEY environment variable for the full API.")
     ap.add_argument("--offline", action="store_true", help="build from the cache, no network")
     ap.add_argument("--check", action="store_true", help="compare the JSON with the cache")
     a = ap.parse_args()
