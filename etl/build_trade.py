@@ -24,7 +24,7 @@ CT_PARTNER = {"India": [699], "Kenya": [404], "China": [156], "Türkiye": [792],
                                  440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752]}
 MONTHS_NEEDED = 24
 EXPORTERS = {"MY": "Malaysia", "ID": "Indonesia"}
-ORIGIN = {"MY": [101.4, 3.0], "ID": [101.4, 1.7]}
+ORIGIN = {"MY": [101.4, 3.0], "ID": [106.85, -6.21]}  # ID = Jakarta (bukan centroid negara, terlalu hampir dgn MY)
 
 
 def now():
