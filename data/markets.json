@@ -1,0 +1,15 @@
+{
+  "last_reviewed": "",
+  "rows": [
+    {"market":"EU","requirement":"EUDR deforestation-free and legality","needs":"Plot geolocation, due diligence statement, segregated supply","status":"applies","status_label":"Applies 30 Dec 2026","source_url":"https://eur-lex.europa.eu/eli/reg/2023/1115/oj","reviewed_on":"2026-12-20"},
+    {"market":"EU","requirement":"RED III and high ILUC-risk rule","needs":"Palm-based biofuel counting toward EU renewable targets phases to zero by 2030; low-ILUC certification route","status":"in_force","status_label":"In force","source_url":"https://eur-lex.europa.eu/eli/dir/2023/2413/oj","reviewed_on":""},
+    {"market":"EU","requirement":"Contaminants: 3-MCPD and glycidyl esters","needs":"Refinery mitigation; maximum levels under Regulation (EU) 2023/915","status":"in_force","status_label":"In force","source_url":"https://eur-lex.europa.eu/eli/reg/2023/915/oj","reviewed_on":""},
+    {"market":"UK","requirement":"Forest risk commodities (Environment Act 2021)","needs":"Legality due diligence; secondary legislation still pending","status":"pending","status_label":"Pending","source_url":"https://www.legislation.gov.uk/ukpga/2021/30/contents","reviewed_on":""},
+    {"market":"United States","requirement":"Forced labour import ban (Tariff Act s.307)","needs":"Labour due diligence; Withhold Release Orders have hit Malaysian producers","status":"in_force","status_label":"In force","source_url":"https://www.cbp.gov/trade/forced-labor","reviewed_on":""},
+    {"market":"China","requirement":"Overseas food manufacturer registration (GACC)","needs":"Registered refinery/exporter; GB food standards","status":"in_force","status_label":"In force","source_url":"https://www.gacc.gov.cn/","reviewed_on":""},
+    {"market":"India","requirement":"Import duty and FSSAI standards","needs":"Duty differential crude vs refined; quality specs","status":"in_force","status_label":"In force","source_url":"https://www.fssai.gov.in/","reviewed_on":""},
+    {"market":"Japan","requirement":"FIT/FIP biomass sustainability","needs":"Third-party certification (e.g. RSPO) for palm-based biomass power fuel","status":"in_force","status_label":"In force","source_url":"https://www.enecho.meti.go.jp/en/","reviewed_on":""},
+    {"market":"Malaysia","requirement":"MSPO 2.0 (MS 2530:2022)","needs":"Mandatory certification for all oil palm growers and mills","status":"in_force","status_label":"In force","source_url":"https://www.mspo.org.my/","reviewed_on":""},
+    {"market":"Global buyers","requirement":"NDPE policies and RSPO/ISCC","needs":"No deforestation, no peat, no exploitation; supplier grievance lists","status":"in_force","status_label":"In force","source_url":"https://rspo.org/","reviewed_on":""}
+  ]
+}

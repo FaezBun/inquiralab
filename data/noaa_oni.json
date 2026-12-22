@@ -1,0 +1,31 @@
+{
+  "id": "noaa_oni",
+  "title": "NOAA CPC Oceanic Nino Index (ONI)",
+  "source": "NOAA CPC",
+  "source_url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+  "licence": "Public domain",
+  "updated_at": "2026-12-20T23:08:15.982037+08:00",
+  "is_sample": false,
+  "seasons": [
+    {
+      "season": "JJA",
+      "year": 2026,
+      "oni": 1.8
+    },
+    {
+      "season": "JAS",
+      "year": 2026,
+      "oni": 2.16
+    },
+    {
+      "season": "ASO",
+      "year": 2026,
+      "oni": 2.51
+    },
+    {
+      "season": "SON",
+      "year": 2026,
+      "oni": 2.73
+    }
+  ]
+}

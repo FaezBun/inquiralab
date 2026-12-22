@@ -1,0 +1,7 @@
+[
+  { "id": "alor-gajah", "name": "Alor Gajah", "state": "Melaka", "lat": 2.38, "lon": 102.21, "elev": 45 },
+  { "id": "kluang", "name": "Kluang", "state": "Johor", "lat": 2.03, "lon": 103.32, "elev": 60 },
+  { "id": "kuala-pilah", "name": "Kuala Pilah", "state": "Negeri Sembilan", "lat": 2.74, "lon": 102.25, "elev": 110 },
+  { "id": "kuala-selangor", "name": "Kuala Selangor", "state": "Selangor", "lat": 3.35, "lon": 101.25, "elev": 15 },
+  { "id": "miri", "name": "Miri", "state": "Sarawak", "lat": 4.41, "lon": 114.01, "elev": 25 }
+]

@@ -10,16 +10,24 @@
         <main>
 <section id="v-sus">
 <div class="hero">
-                    <div class="globebox"><svg id="globe" aria-label="Globe of palm oil export corridors"></svg>
+                    <div class="globebox"><svg id="globe" role="img" aria-labelledby="globeTitle"><title id="globeTitle">Globe of palm oil export corridors</title></svg>
                     <div class="gctl" id="gctl"></div>
-                    <div class="legend">Line width = export volume. Drag to rotate.</div></div>
+                    <div class="gyear" style="position:absolute;left:14px;top:66px;display:flex;align-items:center;gap:8px;padding:2px 12px;border-radius:12px;background:rgba(7,32,24,.8);color:#fff;font-size:13px">
+                        <label for="yearRange">Year <b id="yearVal"></b></label>
+                        <input type="range" id="yearRange" class="slider" style="width:150px;min-height:44px">
+                        <span id="yearSpan" style="opacity:.72"></span>
+                    </div>
+                    <div class="gctl" id="mctl" role="group" aria-label="Measure" style="top:auto;bottom:62px"></div>
+                    <div class="legend">Line width = volume or value. Drag to rotate, tap a line.</div>
+                    <div id="gtip" role="status" hidden style="position:fixed;z-index:20;max-width:260px;padding:10px 12px;border-radius:10px;background:#0A2B20;color:#fff;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none"></div></div>
                     <div class="side">
                         <h1>Where Malaysian palm oil goes, what it emits, and what buyers now demand</h1>
                         <p class="lead">Independent sustainability analytics for plantation crops: open data, field sensors and expert interpretation in one place.</p>
                         <div class="kpis" id="homeKpi"></div>
                         <h3 style="margin-top:6px">Top export corridors</h3>
                         <div class="rows" id="corr"></div>
-                        <p class="demo"><span class="pill p-sample">Sample</span>Live feed: UN Comtrade HS 1511/1513 and MPOB monthly export tables.</p>
+                        <p class="demo" id="corrSrc"></p>
+                        <p class="demo"><a href="/sustainability/trade">Monthly exports, stocks and the EUDR corridor table</a></p>
                     </div>
                 </div>
                 <div class="wrap">
@@ -31,7 +39,7 @@
         <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
         <script src="/js/site.js"></script>
-        <script src="/js/corridors.js"></script>
-        <script src="/js/observatory.js"></script>
+        <script src="/js/corridors.js?v=7"></script>
+        <script src="/js/observatory.js?v=11"></script>
     </body>
 </html>
