@@ -354,7 +354,7 @@ function renderEnsoAndMet(si) {
     : `
       <div class="enso-card" style="grid-column:1 / -1">
         <span>NOAA ONI</span>
-        <b>Fallback / Sample</b>
+        <b>Fallback</b>
       </div>
     `;
 
