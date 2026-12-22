@@ -3,6 +3,10 @@
     <head>
 <!--#include virtual="/partials/head.html" -->
         <title>Market requirements · Inquira Lab</title>
+        <!-- §6.7 (SUS-05) asset version: bump this value AND the ?v= query string on the
+             script tag at the bottom together whenever js/markets.js or config/markets.json
+             changes (nginx caches statics for 7 days under the same URL). -->
+        <script>window.INQ_MARKETS_ASSET_V = "20261222-4";</script>
     </head>
 
     <body>
@@ -20,6 +24,6 @@
         </main>
 <!--#include virtual="/partials/footer.html" -->
         <script src="/js/site.js"></script>
-        <script src="/js/markets.js"></script>
+        <script src="/js/markets.js?v=20261222-4"></script>
     </body>
 </html>
