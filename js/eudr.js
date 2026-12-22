@@ -1,11 +1,11 @@
-/* EUDR readiness page. Data: /data/eudr.json (edit the JSON, not this file). */
+/* EUDR readiness page. Data: /config/eudr.json (edit the JSON, not this file). */
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
   const fmtDate = iso => new Date(iso + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
 
-  fetch('/data/eudr.json')
+  fetch('/config/eudr.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(() => { $('eudrLead').textContent = 'EUDR data could not be loaded. Please refresh or try again later.'; });
