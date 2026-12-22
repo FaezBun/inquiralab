@@ -1,11 +1,11 @@
-/* Market requirements page. Data: /data/markets.json (edit the JSON, not this file). */
+/* Market requirements page. Data: /config/markets.json (edit the JSON, not this file). */
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const PILL = {in_force: 'p-in', applies: 'p-soon', pending: 'p-pend'};
   const fmtDate = iso => new Date(iso + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
 
-  fetch('/data/markets.json')
+  fetch('/config/markets.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(() => { $('mktT').innerHTML = '<tbody><tr><td>Market data could not be loaded. Please refresh or try again later.</td></tr></tbody>'; });
@@ -26,7 +26,7 @@
           <td><b>${esc(r.requirement)}</b></td>
           <td>${esc(r.needs)}</td>
           <td><span class="pill ${PILL[r.status] || 'p-pend'}">${esc(r.status_label)}</span></td>
-          <td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">Official text</a><br><small>${r.reviewed_on ? 'Reviewed ' + fmtDate(r.reviewed_on) : 'Not yet reviewed'}</small></td>
+          <td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_label || 'Official text')}</a><br><small>${r.reviewed_on ? 'Reviewed ' + fmtDate(r.reviewed_on) + (r.basis ? '. ' + esc(r.basis) : '') : 'Not yet reviewed'}</small></td>
         </tr>`).join('') + '</tbody>';
     }
 
