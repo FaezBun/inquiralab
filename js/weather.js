@@ -242,7 +242,18 @@ function getMetmyWarningsForSite(si) {
     const text = `${w?.heading_en || ''} ${w?.text_en || ''} ${w?.heading_bm || ''} ${w?.text_bm || ''}`.toLowerCase();
     return stateName && text.includes(stateName);
   });
-  return matched.length ? matched.slice(0, 2) : warnings.slice(0, 1);
+  const pool = matched.length ? matched : warnings.slice(0, 2);
+  const seen = new Set();
+  const unique = [];
+  for (const w of pool) {
+    const title = String(w?.warning_issue?.title_en || w?.heading_en || w?.text_en || 'Active warning').trim();
+    const key = title.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(w);
+    if (unique.length >= 2) break;
+  }
+  return unique;
 }
 
 function getOniSeasons() {
@@ -269,9 +280,54 @@ function translateMetConditionEn(raw) {
   return s;
 }
 
+function getEnsoPhaseStyle(val) {
+  if (val >= 0.5) {
+    return { phase: 'El Niño', bg: '#fef2f2', border: '#fecaca', text: '#991b1b' };
+  }
+  if (val <= -0.5) {
+    return { phase: 'La Niña', bg: '#eff6ff', border: '#bfdbfe', text: '#1e40af' };
+  }
+  return { phase: 'Neutral', bg: '#f1f5f9', border: '#cbd5e1', text: '#334155' };
+}
+
+function ensureEnsoStyleTag() {
+  if (document.getElementById('enso-grid-style')) return;
+  const style = document.createElement('style');
+  style.id = 'enso-grid-style';
+  style.textContent = `
+    #enso { display: block !important; }
+    #enso .enso-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      margin-bottom: 14px !important;
+    }
+    @media (max-width: 560px) {
+      #enso .enso-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    #enso .enso-card {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 10px 12px !important;
+      border: 1px solid var(--line, #e2e8f0) !important;
+      border-radius: 8px !important;
+      background: #fff !important;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 function renderEnsoAndMet(si) {
   const ensoEl = document.getElementById('enso');
   if (!ensoEl) return;
+
+  ensureEnsoStyleTag();
+  ensoEl.classList.remove('rows');
 
   const stateName = SITES[si]?.[4] || '-';
   const oniSeasons = getOniSeasons();
@@ -280,14 +336,29 @@ function renderEnsoAndMet(si) {
   const isExactMet = Boolean(metInfo && !Array.isArray(metInfo) && metInfo.isExactMatch);
   const metWarnings = getMetmyWarningsForSite(si);
 
-  const oniHtml = oniSeasons.length
+  const oniCardsHtml = oniSeasons.length
     ? oniSeasons.slice(-4).map((s) => {
         const v = Number(s.oni ?? s.value ?? s.anomaly ?? 0);
-        const phase = v >= 0.5 ? 'El Niño' : v <= -0.5 ? 'La Niña' : 'Neutral';
+        const st = getEnsoPhaseStyle(v);
         const label = s.season || s.period || s.date || '-';
-        return `<div class="row"><span>${label}</span><b>${v >= 0 ? '+' : ''}${v.toFixed(1)} · ${phase}</b></div>`;
+        return `
+          <div class="enso-card">
+            <div>
+              <div style="font-size:12px;color:#64748b;font-weight:600;letter-spacing:0.02em">${label}</div>
+              <div style="font-size:16px;font-weight:700;color:#0f172a;margin-top:2px">${v >= 0 ? '+' : ''}${v.toFixed(1)}°C</div>
+            </div>
+            <span style="padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:${st.bg};border:1px solid ${st.border};color:${st.text};white-space:nowrap">${st.phase}</span>
+          </div>
+        `;
       }).join('')
-    : `<div class="row"><span>NOAA ONI</span><b>Fallback</b></div>`;
+    : `
+      <div class="enso-card" style="grid-column:1 / -1">
+        <span>NOAA ONI</span>
+        <b>Fallback / Sample</b>
+      </div>
+    `;
+
+  const oniGridHtml = `<div class="enso-grid">${oniCardsHtml}</div>`;
 
   const metSummaryText = metRows.length
     ? metRows.map((m) => {
@@ -303,13 +374,16 @@ function renderEnsoAndMet(si) {
   const metScope = isExactMet
     ? `MET Malaysia (${stateName})`
     : `MET Malaysia (national reference · no ${stateName} station in cache)`;
-  const metHtml = `<div class="note" id="metSiteSummary" style="margin-top:8px">${metScope}: ${metSummaryText}</div>`;
+  const metHtml = `<div class="note" id="metSiteSummary" style="margin-top:0">${metScope}: ${metSummaryText}</div>`;
 
-  const warnHtml = metWarnings.length
-    ? `<div class="note" id="metWarnings" style="margin-top:6px">MET warning: ${metWarnings.map((w) => w?.warning_issue?.title_en || w?.heading_en || 'Active warning').join(' · ')}</div>`
+  const warningTitles = metWarnings
+    .map((w) => w?.warning_issue?.title_en || w?.heading_en || 'Active warning')
+    .filter(Boolean);
+  const warnHtml = warningTitles.length
+    ? `<div class="note" id="metWarnings" style="margin-top:8px">MET warning: ${warningTitles.join(' · ')}</div>`
     : '';
 
-  ensoEl.innerHTML = oniHtml + metHtml + warnHtml;
+  ensoEl.innerHTML = oniGridHtml + metHtml + warnHtml;
 
   const demoPills = document.querySelectorAll('.demo .pill');
   const oniObj = weatherCache.oni;
@@ -329,7 +403,13 @@ function renderEnsoAndMet(si) {
 
 function syncKindButtons() {
   if (!$('kind')) return;
-  [...$('kind').children].forEach(x => x.classList.toggle('on', x.dataset.k === kind));
+  [...$('kind').children].forEach(btn => {
+    const active = btn.dataset.k === kind;
+    btn.classList.toggle('on', active);
+    btn.style.background = active ? '#14532d' : 'transparent';
+    btn.style.color = active ? '#fff' : '#0f172a';
+    btn.style.fontWeight = active ? '600' : '500';
+  });
 }
 
 /* chart series: [key, label, daily unit, hourly unit, colour, type] */
@@ -395,7 +475,11 @@ function wStep() { renderWeatherStep(); renderWeatherCharts(); }
 if ($('site')) $('site').onchange = () => drawWeather();
 if ($('kind')) {
   [...$('kind').children].forEach(btn => {
-    btn.onclick = () => { kind = btn.dataset.k || 'daily'; syncKindButtons(); drawWeather(); };
+    btn.onclick = () => {
+      kind = btn.dataset.k || 'daily';
+      syncKindButtons();
+      drawWeather();
+    };
   });
 }
 if ($('wSlide')) $('wSlide').oninput = e => { wStepIdx = +e.target.value || 0; wStep(); };
