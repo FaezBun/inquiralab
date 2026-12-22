@@ -5,7 +5,9 @@
   const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
   const fmtDate = iso => new Date(iso + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
 
-  fetch('/config/eudr.json')
+  const ASSET_V = window.INQ_EUDR_ASSET_V || '';
+  const CONFIG_URL = '/config/eudr.json' + (ASSET_V ? '?v=' + ASSET_V : '');
+  fetch(CONFIG_URL)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(() => { $('eudrLead').textContent = 'EUDR data could not be loaded. Please refresh or try again later.'; });

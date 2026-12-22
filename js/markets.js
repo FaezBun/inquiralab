@@ -5,7 +5,9 @@
   const PILL = {in_force: 'p-in', applies: 'p-soon', pending: 'p-pend'};
   const fmtDate = iso => new Date(iso + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
 
-  fetch('/config/markets.json')
+  const ASSET_V = window.INQ_MARKETS_ASSET_V || '';
+  const CONFIG_URL = '/config/markets.json' + (ASSET_V ? '?v=' + ASSET_V : '');
+  fetch(CONFIG_URL)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(() => { $('mktT').innerHTML = '<tbody><tr><td>Market data could not be loaded. Please refresh or try again later.</td></tr></tbody>'; });
@@ -15,7 +17,7 @@
     const markets = ['All', ...new Set(rows.map(r => r.market))];
     let active = 'All';
 
-    $('mktF').innerHTML = markets.map(m => `<button data-m="${esc(m)}" class="${m === active ? 'on' : ''}">${esc(m)}</button>`).join('');
+    $('mktF').innerHTML = markets.map(m => `<button data-m="${esc(m)}" class="${m === active ? 'on' : ''}" aria-pressed="${m === active}">${esc(m)}</button>`).join('');
 
     function draw() {
       const list = rows.filter(r => active === 'All' || r.market === active);
@@ -34,7 +36,7 @@
       const b = e.target.closest('button');
       if (!b) return;
       active = b.dataset.m;
-      [...$('mktF').children].forEach(x => x.classList.toggle('on', x === b));
+      [...$('mktF').children].forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
       draw();
     };
 
