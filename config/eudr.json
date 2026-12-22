@@ -6,7 +6,7 @@
   {
    "date": "2020-12-31",
    "title": "Deforestation cut-off date",
-   "detail": "Land deforested or degraded after this date cannot supply the EU.",
+   "detail": "Land deforested after this date cannot supply the EU; forest degradation after this date applies to wood products only (Art 2(13)).",
    "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj"
   },
   {
@@ -14,6 +14,12 @@
    "title": "Regulation (EU) 2023/1115 enters into force",
    "detail": "",
    "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj"
+  },
+  {
+   "date": "2024-12-19",
+   "title": "Regulation (EU) 2024/3234 adopted (first postponement)",
+   "detail": "Postponed the EUDR application dates by one year.",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/3234/oj"
   },
   {
    "date": "2025-05-22",
@@ -30,20 +36,20 @@
   {
    "date": "2026-12-30",
    "title": "Applies to large and medium operators and traders",
-   "detail": "After two postponements. Micro and small operators already covered by the EU Timber Regulation also start on this date. The Commission's 4 May 2026 simplification report proposed no further delay.",
+   "detail": "After two postponements. Micro and small operators already covered by the EU Timber Regulation also start on this date. The Commission's 4 May 2026 simplification review supports application from end-2026; no further postponement has been adopted.",
    "source_url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   },
   {
    "date": "2027-06-30",
    "title": "Applies to other micro and small enterprises",
-   "detail": "Those not already covered by the EU Timber Regulation.",
+   "detail": "Natural persons and micro and small enterprises established by 31 Dec 2024, other than those already covered by the EU Timber Regulation.",
    "source_url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   },
   {
    "date": "2027-12-30",
    "title": "Added products start to apply",
    "detail": "Annex I update adopted by the Commission on 13 July 2026 (Delegated Regulation (EU) 2026/2102). It adds certain palm oil derivatives, among other products.",
-   "source_url": "https://green-forum.ec.europa.eu/deforestation-regulation-implementation_en"
+   "source_url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
   }
  ],
  "checklist": [
@@ -65,12 +71,12 @@
   {
    "id": "trace",
    "title": "Traceability from plot to shipment",
-   "detail": "Segregated supply; mass balance with uncertified oil does not meet EUDR."
+   "detail": "Segregated supply; mass balance with uncertified oil does not provide plot-level evidence (Inquira reading of Art 9(1)(d))."
   },
   {
    "id": "dds",
    "title": "Due diligence statement data ready",
-   "detail": "Reference number from the EU Information System passed to the buyer."
+   "detail": "Reference number from the EU Information System passed to the next operator or trader in the chain, where required."
   },
   {
    "id": "risk",
@@ -85,7 +91,7 @@
   {
    "id": "mspo",
    "title": "MSPO 2.0 certified",
-   "detail": "Not a substitute for EUDR, but covers much of the legality evidence."
+   "detail": "Not a substitute for EUDR; supports much of the legality evidence (Inquira reading, not an EU determination)."
   }
  ],
  "sources": [
@@ -102,8 +108,8 @@
    "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj"
   },
   {
-   "label": "EU FAQ on the EUDR (version 5)",
-   "url": "https://transition-pathways.europa.eu/system/files/media/document/2026-08/FAQ-UPDATE-5th-Iteration-EN.pdf"
+   "label": "European Commission EUDR implementation pages (incl. FAQ v5)",
+   "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
   },
   {
    "label": "European Commission EUDR page",
