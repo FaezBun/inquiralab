@@ -10,7 +10,6 @@
     iot:  [['/iot', 'Overview'], ['/iot/metrics', 'Regenerative metrics'], ['/iot/dashboard', 'Live dashboard'], ['/iot/kits', 'Modules & packages'], ['/iot/roadmap', 'Roadmap']],
     doc:  [['/farmdoc', 'Briefs'], ['/farmdoc/academy', 'Academy'], ['/farmdoc/sponsors', 'Sponsors']]
   };
-  const NAMES = { hub: '', sus: 'inquiraSustainability', farm: 'inquiraFarm', iot: 'inquiraIOT', doc: 'inquiraFarmDoc' };
 
   let prod = 'hub';
   if (path.indexOf('/sustainability') === 0) prod = 'sus';
@@ -20,9 +19,6 @@
   else if (path.indexOf('/iot') === 0) prod = 'iot';
 
   document.querySelectorAll('#brands a').forEach(a => a.classList.toggle('on', a.dataset.b === prod));
-
-  const tag = document.getElementById('brandName');
-  if (tag) tag.textContent = NAMES[prod] ? '· ' + NAMES[prod] : '';
 
   const nav = document.getElementById('nav');
   if (nav) {
