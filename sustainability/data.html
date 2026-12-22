@@ -1,24 +1,48 @@
 <!doctype html>
 <html lang="en">
-    <head>
-<!--#include virtual="/partials/head.html" -->
-        <title>Data sources · Inquira Lab</title>
-    </head>
+  <head>
+    <!--#include virtual="/partials/head.html" -->
+    <!-- SUS-08 asset version: bump this value whenever any SUS-08 asset
+             changes (sources.css link, sources.js script tag, and the versioned
+             config and demo URLs built in js/sources.js), so browsers never
+             reuse a cached older copy — nginx caches static assets for 7 days
+             under the same URL. -->
+    <script>
+      window.INQ_SOURCES_ASSET_V = "20261219-2";
+    </script>
+    <link href="/css/sources.css?v=20261219-2" rel="stylesheet" />
+    <title>Data sources · Inquira Lab</title>
+  </head>
 
-    <body>
-<!--#include virtual="/partials/nav.html" -->
-        <main>
-<section id="v-data">
-<div class="wrap">
-                <h2>Data sources and licences</h2>
-                <p class="lead">Only sources that are free, stable and allowed for commercial reuse feed the site automatically. Everything else is cited and entered by hand.</p>
-                <div class="table-responsive"><table class="table stack" id="srcT"></table></div>
-                <p class="note" style="margin-top:14px">Avoid Open-Meteo's free tier (non-commercial only) and bulk re-publishing of UN Comtrade or MPOB tables. Request written permission from MPOB before selling reports built on its data.</p>
-            </div>
-        </section>
-        </main>
-<!--#include virtual="/partials/footer.html" -->
-        <script src="/js/site.js"></script>
-        <script src="/js/sources.js"></script>
-    </body>
+  <body>
+    <!--#include virtual="/partials/nav.html" -->
+    <main>
+      <section id="v-data">
+        <div class="wrap">
+          <h2>Data sources</h2>
+          <p class="lead">
+            Where the numbers on this site come from: who publishes each
+            dataset, what it contains and covers, and how recently our
+            monitoring last retrieved it. Free, stable sources that
+            allow reuse feed the site automatically; everything else is cited
+            and entered by hand.
+          </p>
+          <div id="srcBanner" class="src-banner" hidden></div>
+          <div id="srcNotice" class="src-notice"></div>
+          <div class="table-responsive">
+            <table class="table stack" id="srcT"></table>
+          </div>
+          <p class="st-foot" id="srcFoot"></p>
+          <p class="note" style="margin-top: 14px">
+            Inquira does not republish MPOB figures, bulk re-publish UN Comtrade
+            data, or automate sources whose terms forbid commercial reuse.
+            Figures marked sample are for layout only.
+          </p>
+        </div>
+      </section>
+    </main>
+    <!--#include virtual="/partials/footer.html" -->
+    <script src="/js/site.js"></script>
+    <script src="/js/sources.js?v=20261219-2"></script>
+  </body>
 </html>

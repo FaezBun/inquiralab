@@ -4,3 +4,5 @@ docker-compose.yml
 .git
 .gitignore
 Pasted image.png
+etl
+data/manual

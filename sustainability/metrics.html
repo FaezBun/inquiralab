@@ -8,16 +8,47 @@
     <body>
 <!--#include virtual="/partials/nav.html" -->
         <main>
-<section id="v-metrics">
-<div class="wrap">
-                <h2>Sustainability metric framework</h2>
-                <p class="lead">Four nested tiers, from the landscape an estate sits in down to how it acts as a custodian. Each indicator names its data source so a score can always be traced. Themes follow current sector priorities: nature recovery and net zero, nature-based resilience, and social equity and livelihoods.</p>
-                <div class="tiers" id="tiers"></div>
-                <h3 style="margin-top:28px">Example estate scorecard</h3>
-                <p class="demo"><span class="pill p-sample">Sample</span>Hypothetical 2,000 ha estate in Johor.</p>
-                <div class="grid g2" style="align-items:center"><div class="rows" id="score"></div><div class="custom-block custom-block-bg"><span class="demo">Sustainability index</span><div class="big" id="sIdx"></div><p>Weighted 30% landscape, 25% regenerative, 25% circular, 20% custodian. Weights are a proposal for review with industry partners.</p></div></div>
-            </div>
-        </section>
+            <section id="v-metrics">
+                <div class="wrap">
+                    <h2>Sustainability metric framework</h2>
+                    <p class="lead">Four nested tiers, from the landscape an estate sits in down to how it acts as a custodian. Each indicator names its data source so a score can always be traced. Themes follow current sector priorities: nature recovery and net zero, nature-based resilience, and social equity and livelihoods.</p>
+                    <div class="tiers" id="tiers"></div>
+
+                    <h3 style="margin-top:28px">Example estate scorecard</h3>
+                    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+                        <label for="estateSelect" class="demo" style="margin:0">Estate:</label>
+                        <select id="estateSelect" name="estate">
+                            <option value="alor-gajah">Alor Gajah</option>
+                            <option value="kluang">Kluang</option>
+                            <option value="kuala-pilah">Kuala Pilah</option>
+                            <option value="kuala-selangor">Kuala Selangor</option>
+                            <option value="miri">Miri</option>
+                        </select>
+                    </div>
+
+                    <div id="sensitivityBar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+                        <span class="demo" style="margin:0;font-weight:600">Sensitivity (±10%):</span>
+                        <div class="btns" id="sensBtns" style="display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;width:fit-content">
+                            <button type="button" data-s="baseline" class="on">Baseline (25/25/25/25)</button>
+                            <button type="button" data-s="tier0-up">Tier 1 +10%</button>
+                            <button type="button" data-s="tier0-down">Tier 1 -10%</button>
+                            <button type="button" data-s="tier1-up">Tier 2 +10%</button>
+                            <button type="button" data-s="tier2-up">Tier 3 +10%</button>
+                            <button type="button" data-s="tier3-up">Tier 4 +10%</button>
+                        </div>
+                    </div>
+
+                    <div class="grid g2" style="align-items:center">
+                        <div class="rows" id="score"></div>
+                        <div class="custom-block custom-block-bg">
+                            <span class="demo">Sustainability index</span>
+                            <div class="big" id="sIdx"></div>
+                            <p id="sNote">Equal weights 25% landscape, 25% regenerative, 25% circular, 25% custodian (OECD-JRC 2008 draft config; AHP weights pending post-MVP).</p>
+                            <p class="note" id="sensRankNote" style="margin-top:8px"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
 <!--#include virtual="/partials/footer.html" -->
         <script src="/js/site.js"></script>
