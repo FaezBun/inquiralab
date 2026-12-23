@@ -3,6 +3,10 @@
     <head>
 <!--#include virtual="/partials/head.html" -->
         <title>EUDR · Inquira Lab</title>
+        <!-- §6.6 (SUS-04) asset version: bump this value AND the ?v= query string on the
+             script tag at the bottom together whenever js/eudr.js or config/eudr.json
+             changes (nginx caches statics for 7 days under the same URL). -->
+        <script>window.INQ_EUDR_ASSET_V = "20261222-3";</script>
     </head>
 
     <body>
@@ -17,13 +21,14 @@
                     <p class="note" style="margin-top:14px">Malaysia is benchmarked <b>standard risk</b> (May 2025). The EU checks 3% of operators placing products from standard-risk countries each year, against 1% for low risk.</p>
                     <p class="demo" id="eudrSrc"></p></div>
                     <div class="custom-block custom-block-bg"><h3>Self-check for a supplier</h3><div class="check" id="eudrChk"></div>
-                    <div style="margin-top:12px"><span class="demo">Readiness</span><div class="big" id="eudrScore"></div><div class="rows" id="eudrGap"></div></div></div>
+                    <div style="margin-top:12px"><span class="demo">Readiness</span><div class="big" id="eudrScore"></div><div class="rows" id="eudrGap"></div>
+                    <p class="note" style="margin-top:10px">Self-assessment only — not a legal determination, certification or proof of compliance.</p></div></div>
                 </div>
             </div>
         </section>
         </main>
 <!--#include virtual="/partials/footer.html" -->
         <script src="/js/site.js"></script>
-        <script src="/js/eudr.js"></script>
+        <script src="/js/eudr.js?v=20261222-3"></script>
     </body>
 </html>

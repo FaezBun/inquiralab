@@ -1,0 +1,115 @@
+{
+ "last_reviewed": "2026-12-22",
+ "rows": [
+  {
+   "market": "EU",
+   "requirement": "EUDR deforestation-free and legality",
+   "needs": "Plot geolocation, due diligence statement, segregated supply",
+   "status": "applies",
+   "status_label": "Applies 30 Dec 2026",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj",
+   "source_label": "Regulation (EU) 2023/1115",
+   "reviewed_on": "2026-12-22",
+   "basis": "European Commission EUDR and implementation pages"
+  },
+  {
+   "market": "EU",
+   "requirement": "RED III and high ILUC-risk rule",
+   "needs": "Palm-based biofuel counts toward EU renewable targets only up to a limit that falls to zero by 2030. A low-ILUC certification route exists. The Commission published a draft revision of the ILUC rules on 20 Jan 2026; the European Parliament rejected the resulting delegated act (C(2026)2306) on 8 Jul 2026, so the amendments will not enter into force — the RED III framework and its palm oil limits are unchanged",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "https://eur-lex.europa.eu/eli/dir/2023/2413/oj",
+   "source_label": "Directive (EU) 2023/2413",
+   "reviewed_on": "2026-12-22",
+   "basis": "European Commission biofuels page (updated 9 Feb 2026): limit falls to zero by 2030, low-ILUC exemption; Directive (EU) 2023/2413 Art 26(2); Commission report COM(2026) 36 final (20 Jan 2026). C(2026)2306 rejected by the European Parliament on 8 Jul 2026 (resolution TA-10-2026-0252; OEIL 2026/2680(DEA) status: delegated act rejected; EU statements at the WTO DSB meeting 24 Jul 2026, agenda items 1.7-1.8) — the delegated amendments do not enter into force; Delegated Regulation (EU) 2019/807 and the RED III high-ILUC rules remain in force"
+  },
+  {
+   "market": "EU",
+   "requirement": "Contaminants: 3-MCPD and glycidyl esters",
+   "needs": "Refinery mitigation. Regulation (EU) 2023/915 sets maximum levels for vegetable oils and fats: for palm oil, 3-MCPD 2,500 µg/kg (palm kernel oil 1,250 µg/kg) and glycidyl esters 1,000 µg/kg. Regulation (EU) 2026/1825 tightens and adds limits for oils and fats destined for infant and young-child foods from 1 Jan 2027, and adds compound-food limits (in force 19 Aug 2026); the general palm-oil levels are unchanged",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj",
+   "source_label": "Regulation (EU) 2023/915, Annex I 5.3.1-5.4",
+   "reviewed_on": "2026-12-22",
+   "basis": "Regulation (EU) 2023/915 Annex I 5.3.1.1/5.3.1.2/5.4.1 (consolidated 19.08.2026, EUR-Lex) read directly; Regulation (EU) 2026/1825 (OJ 30.07.2026, in force 19 Aug 2026) replaces Annex I sections 5.3 and 5.4: 5.3.2/5.4.2 tighten from 1 Jan 2027, new 5.3.4/5.4.4 baby-food and 5.3.5/5.4.5 compound-food entries; general palm-oil entries unchanged"
+  },
+  {
+   "market": "UK",
+   "requirement": "Forest risk commodities (Environment Act 2021, Schedule 17)",
+   "needs": "Legality due diligence for six forest-risk commodities (cattle, cocoa, coffee, oil palm, rubber, soy) plus timber under the separate UK Timber Regulation framework. Regulations not yet made; Defra consultation open to 17 Jan 2027",
+   "status": "pending",
+   "status_label": "Pending",
+   "source_url": "https://www.gov.uk/government/consultations/implementing-due-diligence-regulations-on-the-use-of-timber-and-forest-risk-commodities-in-great-britain",
+   "source_label": "Defra consultation (GOV.UK)",
+   "reviewed_on": "2026-12-22",
+   "basis": "GOV.UK consultation page (published 11 Nov 2026, closes 17 Jan 2027) fetched directly; Environment Act 2021 Sch 17 is the enabling power (legislation.gov.uk)"
+  },
+  {
+   "market": "United States",
+   "requirement": "Forced labour import ban (Tariff Act s.307)",
+   "needs": "Labour due diligence. CBP lifted the FGV withhold release order on 15 Jan 2026 and the Sime Darby finding (issued 28 Jan 2022) on 3 Feb 2023; no Malaysian palm-oil entries are on the current active list. New palm-oil WROs issued 29 Sep 2026 concern Indonesian producers — check CBP's current list",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "https://www.cbp.gov/trade/forced-labor/withhold-release-orders-and-findings",
+   "source_label": "CBP withhold release orders and findings",
+   "reviewed_on": "2026-12-22",
+   "basis": "CBP news release 15 Jan 2026 (FGV modification) and CBP WRO/findings dataset (FY26 Dec CSV, FGV inactive) during the 22 Dec research pass; Federal Register notices 28 Jan 2022 (finding) and 3 Feb 2023 (modification); Indonesian WRO releases 29 Sep 2026. Statute: 19 U.S.C. 1307"
+  },
+  {
+   "market": "China",
+   "requirement": "Overseas food manufacturer registration (GACC Decree 280, replacing Decree 248)",
+   "needs": "Registered refinery/exporter; edible fats and oils need the home competent authority's recommendation; GB food standards",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "http://www.customs.gov.cn/customs/2025-10/15/article_2026010416440590133.html",
+   "source_label": "GACC Order No. 280 (customs.gov.cn)",
+   "reviewed_on": "2026-12-22",
+   "basis": "GACC Order No. 280 (published Oct 2025, effective 1 Jun 2026, repealing Decree 248) read on customs.gov.cn during the 22 Dec research pass; GACC Announcement 2026 No. 27 lists edible fats and oils among the categories needing the home authority's recommendation; Hong Kong CFS page retained as corroboration"
+  },
+  {
+   "market": "India",
+   "requirement": "Import duty (Notification 31/2026-Customs) and FSSAI standards",
+   "needs": "From 24 Sep 2026 crude palm oil pays 5% basic customs duty and refined palm oil 27.5% (Notification 31/2026-Customs, amending Notification 45/2025); the crude-refined gap is kept. Effective all-in rates including cess are pending confirmation. FSSAI quality specs apply",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1010758/ENG/Notifications",
+   "source_label": "Notification 31/2026-Customs (CBIC portal)",
+   "reviewed_on": "2026-12-22",
+   "basis": "Notification 31/2026-Customs dated 23 Sep 2026 (S.Nos 46-47 of Notification 45/2025: crude palm oil BCD 10% to 5%, refined 32.5% to 27.5%, effective 24 Sep 2026) cross-checked on a gazette reproduction and two independent copies; the CBIC portal link could not be fetched directly from this machine. FSSAI reg 2.2.1(19) and the 10 Jul 2025 amendment (effective 1 Feb 2026) verified on fssai.gov.in. All-in totals with cess unverified — pending confirmation"
+  },
+  {
+   "market": "Japan",
+   "requirement": "FIT/FIP biomass sustainability",
+   "needs": "Third-party sustainability certification for palm-based biomass fuel. METI's FIT/FIP guideline accepts RSPO, RSB Japan FIT, GGL, ISCC Japan FIT and MSPO Part 4 (4-1/4-2/4-3, MS2751), among others; a shorter list applies to lifecycle-GHG confirmation",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/biomass_sus_wg/pdf/037_02_00.pdf",
+   "source_label": "METI biomass sustainability working-group material",
+   "reviewed_on": "2026-12-22",
+   "basis": "METI's FIT/FIP biomass guideline lists RSPO first among accepted sustainability and legality certifications, with RSB Japan FIT, GGL, ISCC Japan FIT, MSPO Part 4 and PKS; RSPO is absent only from the lifecycle-GHG list. The guideline PDF could not be fetched directly from this machine — confirmed via the METI Biomass Sustainability WG material (22 Oct 2026) and the METI FY2024 commissioned report; direct guideline verification pending"
+  },
+  {
+   "market": "Malaysia",
+   "requirement": "MSPO 2.0 (MS 2530:2022)",
+   "needs": "MSPO certification across the palm oil supply chain. MS 2530:2022 (MSPO 2.0) took effect on 1 Jan 2025 and makes dealer certification mandatory",
+   "status": "in_force",
+   "status_label": "In force",
+   "source_url": "https://mspo.org.my/2fjomgqtbxdyclld3vx0mvafuos5d5/",
+   "source_label": "MSPO 2.0 announcement (MSPO)",
+   "reviewed_on": "2026-12-22",
+   "basis": "MSPO announcement (29 Apr 2025) fetched directly: MSPO 2.0 (MS 2530:2022) implemented 1 Jan 2025 with mandatory dealer certification across the supply chain; corroborated by the MSPO Certification Scheme Document v2 (Part 4.3, dealers)"
+  },
+  {
+   "market": "Global buyers",
+   "requirement": "NDPE policies and RSPO/ISCC",
+   "needs": "No deforestation, no peat, no exploitation; supplier grievance lists. Buyer policies, not law. RSPO 2024 Principles and Criteria (v4.2) is the current RSPO standard",
+   "status": "in_force",
+   "status_label": "Buyer requirement",
+   "source_url": "https://rspo.org/as-an-organisation/our-standards/",
+   "source_label": "RSPO standards",
+   "reviewed_on": "2026-12-22",
+   "basis": "RSPO standards page and the 2024 RSPO Principles and Criteria v4.2 booklet (update 16 Feb 2026, effective 1 Jun 2026) fetched directly; NDPE is a buyer-policy framework, not defined on RSPO's standards page"
+  }
+ ]
+}
