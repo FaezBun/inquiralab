@@ -98,6 +98,12 @@
 .formapp summary{cursor:pointer;color:var(--link);min-height:44px;display:flex;align-items:center;font-weight:500}
 .formapp details p{max-width:70ch;margin-bottom:8px;font-size:15px}
 .formapp .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.formapp .cap{position:fixed;inset:0;background:rgba(10,43,32,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.formapp .cap[hidden]{display:none!important}
+.formapp .capbox{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:420px;width:100%;display:grid;gap:14px}
+.formapp .capbox p{margin:0;font-weight:600}
+.formapp .capbox .note{font-weight:400;font-size:14px;color:var(--mute)}
+.formapp .capbox .row{display:flex;gap:10px;justify-content:flex-end}
 .formapp button:disabled{opacity:.4;cursor:not-allowed}
 .formapp button:disabled:hover{filter:none}
 .formapp .sec{padding-block:28px;border-top:1px solid var(--line)}
@@ -134,10 +140,22 @@
                 <header><div class="w"><div class="top"><div><h1 id="h1"></h1><p id="tag"></p></div><div class="seg" role="group" aria-label="Bahasa / Language"><button id="lms">BM</button><button id="len">EN</button></div></div><nav id="fnav" role="tablist"></nav></div></header>
 
                 <div class="formbody" id="formbody">
-                    <div class="sample" id="sample"><div class="w"><span id="sampleT"></span><button id="start"></button></div></div>
                     <div class="w lay"><div id="view"></div><aside class="side" id="side" aria-live="off"></aside></div>
                     <div id="say" role="status" hidden></div>
                     <input type="file" id="file" accept=".json" hidden>
+                </div>
+
+                <div class="cap" id="cap" hidden>
+                    <div class="capbox" role="dialog" aria-modal="true" aria-labelledby="capT">
+                        <p id="capT">Verify you are human to download.</p>
+                        <div class="g-recaptcha"
+                             data-sitekey="6LfiP00uAAAAANs7V8d2Y2VnUFXGSeRGetAkAslQ"
+                             data-callback="inqCapOk"
+                             data-error-callback="inqCapErr"
+                             data-expired-callback="inqCapExp"></div>
+                        <p class="note" id="capNote"></p>
+                        <div class="row"><button type="button" id="capX">Cancel</button></div>
+                    </div>
                 </div>
             </div>
         </main>
@@ -147,6 +165,60 @@
         <script src="/js/help.js"></script>
         <script src="/js/score.js"></script>
         <script src="/js/app.js"></script>
+        <script>
+/* Gerbang captcha untuk muat turun sahaja (PDF + CSV).
+   reCAPTCHA dimuat hanya apabila butang muat turun ditekan — jadi tiada
+   kelipan semasa masuk page. Fail-open jika reCAPTCHA gagal dimuat. */
+(function () {
+  var cap = document.getElementById('cap');
+  var note = document.getElementById('capNote');
+  var pending = null, ok = false, loading = false;
+  function isEn() { return (document.documentElement.lang || 'en').indexOf('ms') !== 0; }
+  function hide() { if (cap) cap.hidden = true; }
+  function done() {
+    ok = true; hide();
+    var f = pending; pending = null;
+    if (f) f();
+  }
+  function failOpen(msg) {
+    ok = true; hide();
+    var f = pending; pending = null;
+    if (msg && note) note.textContent = msg;
+    if (f) f();
+  }
+  function show() {
+    if (!cap) return done();
+    var t = document.getElementById('capT'), x = document.getElementById('capX');
+    if (t) t.textContent = isEn() ? 'Verify you are human to download.' : 'Sahkan anda bukan robot untuk memuat turun.';
+    if (x) x.textContent = isEn() ? 'Cancel' : 'Batal';
+    if (note) note.textContent = '';
+    cap.hidden = false;
+    loadRecaptcha();
+  }
+  function loadRecaptcha() {
+    if (typeof window.grecaptcha !== 'undefined') return;
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = 'https://www.google.com/recaptcha/api.js';
+    s.async = true; s.defer = true;
+    s.onerror = function () { failOpen('Captcha could not be loaded.'); };
+    document.head.appendChild(s);
+  }
+  window.inqCapOk = done;
+  window.inqCapErr = function () { failOpen('Captcha could not be verified.'); };
+  window.inqCapExp = function () {
+    if (note) note.textContent = isEn() ? 'Verification expired. Please verify again.' : 'Pengesahan tamat masa. Sila sahkan semula.';
+  };
+  var xb = document.getElementById('capX');
+  if (xb) xb.onclick = function () { pending = null; hide(); };
+  window.inqGate = function (fn) {
+    if (ok) return fn();
+    pending = fn;
+    show();
+  };
+})();
+        </script>
 
     </body>
 </html>

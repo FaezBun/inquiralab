@@ -277,13 +277,14 @@ function draw(top) {
     const dis = (k === 'res' || k === 'wts') && locked;
     return `<button role="tab" id="n_${k}" data-tab="${k}" aria-selected="${S.tab === k}" ${dis ? 'disabled' : ''} title="${dis ? t('introLocked') : ''}">${t(k)}</button>`;
   }).join('');
-  $('sample').hidden = !S.sample || !S.started; $('sampleT').textContent = t('smp'); $('start').textContent = t('start');
-  if (!S.started) { $('view').innerHTML = ''; intro(); if ($('side')) $('side').hidden = true; store(); if (top) scrollTo(0, 0); return; }
+  if ($('sample')) { $('sample').hidden = !S.sample || !S.started; $('sampleT').textContent = t('smp'); }
+  if ($('start')) $('start').textContent = t('start');
+  if (!S.started && S.tab !== 'how') { $('view').innerHTML = ''; intro(); if ($('side')) $('side').hidden = true; store(); if (top) scrollTo(0, 0); return; }
   if ($('side')) $('side').hidden = false;
   ({ form, res: results, wts: weights, how: method })[S.tab](); side(); store(); if (top) scrollTo(0, 0);
 }
 const setLang = l => { S.lang = l; draw(); }; $('lms').onclick = () => setLang('ms'); $('len').onclick = () => setLang('en');
-$('start').onclick = () => { S = { ...S, ...fresh(), sample: false, started: true, done: false, reached: 0, tab: 'form', step: 0, plan: [] }; draw(true); $('f_name').focus(); };
+if ($('start')) $('start').onclick = () => { S = { ...S, ...fresh(), sample: false, started: true, done: false, reached: 0, tab: 'form', step: 0, plan: [] }; draw(true); const f = $('f_name'); if (f) f.focus(); };
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeInfo(true); });
 document.addEventListener('input', ev => { const d = ev.target.dataset;
   if (d.k && ev.target.tagName !== 'SELECT') { S.v[d.k] = ev.target.value; live(); store(); }
@@ -303,9 +304,10 @@ document.addEventListener('click', ev => { const b = ev.target.closest('button')
   else if (d.open) { const r = structuredClone(S.saved[+d.open]), old = structuredClone({ v: S.v, e: S.e, sample: S.sample }); Object.assign(S, r, { sample: false, tab: 'form', step: 0, plan: [] }); draw(true); tell(`${r.v.name} ${r.v.year}`, () => { Object.assign(S, old); draw(); }); }
   else if (d.del) { const i = +d.del, r = S.saved[i]; S.saved.splice(i, 1); draw(); tell(`${r.v.name} ${r.v.year}`, () => { S.saved.splice(i, 0, r); draw(); }); }
   else if (d.do) DO[d.do](); });
+const gate = fn => (typeof window.inqGate === 'function' ? window.inqGate(fn) : fn());
 const DO = {
-  report: () => savePdf(DOC(`${S.v.name || ''} ${S.v.year || ''}`, reportBody()), slug() + '-laporan.pdf'),
-  csv: () => save(slug() + '.csv', csv(), 'text/csv'),
+  report: () => gate(() => savePdf(DOC(`${S.v.name || ''} ${S.v.year || ''}`, reportBody()), slug() + '-laporan.pdf')),
+  csv: () => gate(() => save(slug() + '.csv', csv(), 'text/csv')),
   addE: () => { S.experts.push([...S.judge]); S.judge = [0, 0, 0, 0, 0, 0]; S.mode = 'ahp'; draw(true); }, rmE: () => { S.experts.pop(); if (!S.experts.length) S.mode = 'eq'; draw(); }
 };
 $('file').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; let o; try { o = JSON.parse(await f.text()); } catch {} const c = o?.app === KEY && tidy(o); if (!c) return tell('badF'); const old = S; S = { ...c, lang: S.lang, tab: 'form', step: 0 }; draw(true); tell(f.name, () => { S = old; draw(); }); };
