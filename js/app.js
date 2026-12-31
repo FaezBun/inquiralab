@@ -132,7 +132,7 @@ function results() {
   <div class="sec"><h2>${t('all')}</h2><div class="two">${TIERS.map(x => `<div><h3>${L(x.name)}: ${fmt(R.T[x.id].s)}</h3><div class="list">${IND.filter(d => d.tier === x.id).map(d => { const a = R.r[d.id]; return `<div class="row"><span>${esc(L(d.name))}</span><span class="bar"><i style="width:${a.s ?? 0}%"></i></span><em>${a.st === 'ok' ? fmt(a.s) : a.st === 'na' ? 'N/A' : '–'}</em></div>`; }).join('')}</div></div>`).join('')}</div></div>
   <div class="sec"><h2>${t('ghgT')}</h2>${G ? `<p class="sub">${fmt(G.tot)} t CO₂e ${S.lang === 'en' ? 'a year' : 'setahun'}, ${fmt(G.int, 2)} t CO₂e/t CPO</p><div class="list">${gt.map(([k, x]) => `<div class="row"><span>${L(X.gs[k])}</span><span class="bar"><i style="width:${x / gt[0][1] * 100}%"></i></span><em>${fmt(x / G.tot * 100)}%</em></div>`).join('')}</div>` : `<p class="sub">${t('ghgN')}</p>`}</div>
   <div class="sec"><h2>${t('recs')}</h2><p class="sub">${t('recsS')}</p>${S.saved.length ? `<table><tbody>${S.saved.map((r, i) => `<tr><td>${esc(r.v.name)} ${esc(r.v.year)}</td><td><b>${fmt(evaluate(r, W()).idx)}</b></td><td style="text-align:right"><button data-open="${i}">${t('open')}</button> <button data-del="${i}">${t('del')}</button></td></tr>`).join('')}</tbody></table>` : `<p style="margin-top:10px">${t('none')}</p>`}
-  <div class="acts"><button class="go" data-do="report">${t('rep')}</button><button data-do="keep">${t('keep')}</button><button data-do="csv">${t('csv')}</button><button data-do="blank">${t('blankF')}</button><button data-do="backup">${t('bak')}</button><button data-do="load">${t('load')}</button></div></div>`;
+  <div class="acts"><button class="go" data-do="report">${t('rep')}</button><button data-do="csv">${t('csv')}</button></div></div>`;
 }
 
 /* ---------- weights ---------- */
@@ -183,15 +183,65 @@ function csv() {
   return '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
 }
 const DOC = (title, b) => `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:13px/1.4 "Hanken Grotesk",Arial,sans-serif;color:#10201a;max-width:182mm;margin:20px auto;padding:0 12px}h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 6px;break-after:avoid}table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9c6bf;padding:4px 7px;text-align:left;vertical-align:top}th{background:#e7eeea}tr{break-inside:avoid}.k{font-size:44px;font-weight:700}.r{background:#ffe3cf;padding:8px 10px}p{margin:5px 0}.x{height:26px;min-width:90px}.g{font-size:11.5px}tr:has(th):not(:last-child){break-after:avoid}.g td:first-child{width:24%}ol{overflow-wrap:anywhere}</style></head><body>${b}</body></html>`;
-function report() {
+const LOGO = () => `<img src="${location.origin}/img/Inquira_Solutions_logo_warna.png" alt="Inquira Solutions" style="height:46px;width:auto;display:block;margin:0 0 12px">`;
+function reportBody() {
   const en = S.lang === 'en', R = evaluate(S, W()), b = bandOf(R), g = gains(R).slice(0, 5), sen = R.idx == null ? [] : sensitivity(S, W()).map(x => x.i).concat(R.idx);
   const H = en ? ['Indicator', 'Value', 'Score', 'Evidence', 'Reference and date'] : ['Petunjuk', 'Nilai', 'Skor', 'Bukti', 'Rujukan dan tarikh'];
-  return DOC(`${S.v.name || ''} ${S.v.year || ''}`, `<h1>${en ? 'Estate sustainability report' : 'Laporan kelestarian ladang'}</h1><p>${esc(S.v.name)} · ${esc(S.v.year)} · ${esc(S.v.area)} ha${S.v.by ? ' · ' + t2(PROFILE.find(p => p.k === 'by').l) + ': ' + esc(S.v.by) : ''}</p>${S.sample ? `<p class="r">${t('smp')}</p>` : ''}
+  return LOGO() + `<h1>${en ? 'Estate sustainability report' : 'Laporan kelestarian ladang'}</h1><p>${esc(S.v.name)} · ${esc(S.v.year)} · ${esc(S.v.area)} ha${S.v.by ? ' · ' + t2(PROFILE.find(p => p.k === 'by').l) + ': ' + esc(S.v.by) : ''}</p>${S.sample ? `<p class="r">${t('smp')}</p>` : ''}
   <p class="k">${R.idx == null ? '–' : fmt(R.idx)}/100</p><p><b>${b == null ? t('wait') : L(X.bands[b])}</b></p><p>${R.n}/${R.app} ${t('filled')}. ${t('conf')}: ${fmt(R.conf)}%. ${sen.length ? t('range') + ': ' + fmt(Math.min(...sen), 1) + '–' + fmt(Math.max(...sen), 1) + '.' : ''} ${t('wts')}: ${TIERS.map(x => L(x.name) + ' ' + fmt(W()[x.id] * 100) + '%').join(', ')}.</p>
   ${R.flags.map(f => `<p class="r">${t('f_' + f)}</p>`).join('')}${R.idx != null ? `<h2>${t('todo')}</h2><ol>${g.map(x => `<li><b>${esc(L(x.d.name))} (+${fmt(x.g, 1)})</b>. ${esc(L(x.d.act))}</li>`).join('')}</ol>` : ''}
   ${TIERS.map(x => `<h2>${L(x.name)}: ${fmt(R.T[x.id].s)}</h2><table><tr>${H.map(h => `<th>${h}</th>`).join('')}</tr>${IND.filter(d => d.tier === x.id).map(d => { const a = R.r[d.id], e = S.e[d.id] || {}; return `<tr><td>${esc(L(d.name))}</td><td>${a.st === 'ok' ? fmt(a.x, d.dp) + ' ' + esc(unit(d)) : a.st === 'na' ? 'N/A: ' + esc(L(a.why)) : '–'}</td><td>${a.st === 'ok' ? fmt(a.s) : '–'}</td><td>${e.t ? L(EVID.find(z => z[0] === e.t)?.[2] || ['', '']) : '–'}</td><td>${esc([e.ref, e.date].filter(Boolean).join(', ')) || '–'}</td></tr>`; }).join('')}</table>`).join('')}
-  <p style="margin-top:18px">${en ? 'Self-assessment with the Inquira Lab estate metrics form. Not an MSPO, RSPO or EUDR certificate. Some thresholds are provisional.' : 'Penilaian kendiri menggunakan borang metrik ladang Inquira Lab. Bukan sijil MSPO, RSPO atau EUDR. Sebahagian ambang masih sementara.'}</p>`);
+  <p style="margin-top:18px">${en ? 'Self-assessment with the Inquira Lab estate metrics form. Not an MSPO, RSPO or EUDR certificate. Some thresholds are provisional.' : 'Penilaian kendiri menggunakan borang metrik ladang Inquira Lab. Bukan sijil MSPO, RSPO atau EUDR. Sebahagian ambang masih sementara.'}</p>`;
 }
+function report() { return DOC(`${S.v.name || ''} ${S.v.year || ''}`, reportBody()); }
+
+/* ---------- PDF ---------- */
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+
+async function savePdf(html, filename) {
+  let lib = window.html2pdf;
+  if (!lib) {
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
+      lib = window.html2pdf;
+    } catch (e) { lib = null; }
+  }
+  if (!lib) {
+    // sandaran: buka tetingkap baharu dan guna cetakan pelayar (Simpan sebagai PDF)
+    const w = window.open('', '_blank');
+    if (!w) return tell('dlNo');
+    w.document.write(html); w.document.close(); w.focus();
+    setTimeout(() => { try { w.print(); } catch (e) {} }, 500);
+    tell('dl');
+    return;
+  }
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:absolute;left:-12000px;top:0;width:794px;background:#fff';
+  holder.innerHTML = html;
+  document.body.appendChild(holder);
+  try {
+    await lib().set({
+      margin: [10, 10, 10, 10],
+      filename: filename,
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    }).from(holder).save();
+    tell('dl');
+  } catch (e) {
+    tell('dlNo');
+  } finally {
+    holder.remove();
+  }
+}
+
 const t2 = a => L(a);
 function annex() { // meaning, how to fill in, example and sources for every box, numbered references
   const ids = [], no = r => { if (!ids.includes(r)) ids.push(r); return ids.indexOf(r) + 1; }, H = ['record', 'mean', 'fill', 'eg'].map(k => k === 'record' ? (S.lang === 'en' ? 'Record' : 'Rekod') : t(k));
@@ -232,9 +282,8 @@ document.addEventListener('click', ev => { const b = ev.target.closest('button')
   else if (d.del) { const i = +d.del, r = S.saved[i]; S.saved.splice(i, 1); draw(); tell(`${r.v.name} ${r.v.year}`, () => { S.saved.splice(i, 0, r); draw(); }); }
   else if (d.do) DO[d.do](); });
 const DO = {
-  report: () => save(slug() + '-laporan.html', report(), 'text/html'), csv: () => save(slug() + '.csv', csv(), 'text/csv'), blank: () => save(S.lang === 'en' ? 'blank-field-form.html' : 'borang-kosong.html', blank(), 'text/html'),
-  backup: () => save(slug() + '-sandaran.json', JSON.stringify({ app: KEY, ...S }, null, 1), 'application/json'), load: () => $('file').click(),
-  keep: () => { if (S.sample || !S.v.name?.trim() || !S.v.year) return tell('nameF'); const r = structuredClone({ v: S.v, e: S.e }), i = S.saved.findIndex(x => x.v.name === r.v.name && x.v.year === r.v.year); i < 0 ? S.saved.push(r) : S.saved[i] = r; draw(); tell(store() ? 'saved' : 'notSaved'); },
+  report: () => savePdf(DOC(`${S.v.name || ''} ${S.v.year || ''}`, reportBody()), slug() + '-laporan.pdf'),
+  csv: () => save(slug() + '.csv', csv(), 'text/csv'),
   addE: () => { S.experts.push([...S.judge]); S.judge = [0, 0, 0, 0, 0, 0]; S.mode = 'ahp'; draw(true); }, rmE: () => { S.experts.pop(); if (!S.experts.length) S.mode = 'eq'; draw(); }
 };
 $('file').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; let o; try { o = JSON.parse(await f.text()); } catch {} const c = o?.app === KEY && tidy(o); if (!c) return tell('badF'); const old = S; S = { ...c, lang: S.lang, tab: 'form', step: 0 }; draw(true); tell(f.name, () => { S = old; draw(); }); };
