@@ -91,6 +91,8 @@
 .formapp summary{cursor:pointer;color:var(--link);min-height:44px;display:flex;align-items:center;font-weight:500}
 .formapp details p{max-width:70ch;margin-bottom:8px;font-size:15px}
 .formapp .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.formapp button:disabled{opacity:.4;cursor:not-allowed}
+.formapp button:disabled:hover{filter:none}
 .formapp .sec{padding-block:28px;border-top:1px solid var(--line)}
 .formapp .sec:first-child{border:0;padding-top:0}
 .formapp .sec>p{max-width:70ch}
@@ -111,11 +113,6 @@
 .formapp .refs{padding-left:20px;font-size:15px;overflow-wrap:anywhere}
 .formapp .refs li{margin-bottom:8px}
 .formapp #say{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:520px;background:#10201a;color:#fff;padding:12px 16px;border-radius:10px;z-index:9;border:1px solid #ffffff44}
-.formapp .gate{background:#FDF3D9;border-bottom:2px solid #D9A85C}
-.formapp .gate .w{padding-block:14px}
-.formapp .gate p{margin:0 0 8px;font-weight:600}
-.formapp .gate .note{margin:8px 0 0;font-weight:400;font-size:14px;color:var(--mute)}
-body.formapp-locked .formapp main,body.formapp-locked .formapp .sample{opacity:.35;pointer-events:none;user-select:none}
 @media(max-width:560px){.formapp .info dl{grid-template-columns:minmax(0,1fr);gap:2px}.formapp .info dd{margin-bottom:8px}}
 @media(max-width:900px){.formapp .lay{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}.formapp .side{order:-1;top:0;z-index:5;border-radius:0;margin-inline:-16px;padding:10px 16px;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.formapp .side .big{font-size:36px}.formapp .side .more{display:none}}
 @media(max-width:600px){.formapp table{font-size:14px}.formapp .stack thead{display:none}.formapp .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.formapp .stack td{border:0;padding:3px 0}.formapp .stack td::before{content:attr(data-l) ": ";color:var(--mute)}}
@@ -129,23 +126,12 @@ body.formapp-locked .formapp main,body.formapp-locked .formapp .sample{opacity:.
             <div class="formapp">
                 <header><div class="w"><div class="top"><div><h1 id="h1"></h1><p id="tag"></p></div><div class="seg" role="group" aria-label="Bahasa / Language"><button id="lms">BM</button><button id="len">EN</button></div></div><nav id="fnav" role="tablist"></nav></div></header>
 
-                <div class="sample" id="sample"><div class="w"><span id="sampleT"></span><button id="start"></button></div></div>
-
-                <div class="gate" id="gate">
-                    <div class="w">
-                        <p id="gateT">Verify you are human to use this form.</p>
-                        <div class="g-recaptcha"
-                             data-sitekey="6LfiP00uAAAAANs7V8d2Y2VnUFXGSeRGetAkAslQ"
-                             data-callback="inqCaptchaOk"
-                             data-expired-callback="inqCaptchaExp"
-                             data-error-callback="inqCaptchaErr"></div>
-                        <p class="note" id="gateNote"></p>
-                    </div>
+                <div class="formbody" id="formbody">
+                    <div class="sample" id="sample"><div class="w"><span id="sampleT"></span><button id="start"></button></div></div>
+                    <div class="w lay"><div id="view"></div><aside class="side" id="side" aria-live="off"></aside></div>
+                    <div id="say" role="status" hidden></div>
+                    <input type="file" id="file" accept=".json" hidden>
                 </div>
-
-                <div class="w lay"><div id="view"></div><aside class="side" id="side" aria-live="off"></aside></div>
-                <div id="say" role="status" hidden></div>
-                <input type="file" id="file" accept=".json" hidden>
             </div>
         </main>
 <!--#include virtual="/partials/footer.html" -->
@@ -155,38 +141,5 @@ body.formapp-locked .formapp main,body.formapp-locked .formapp .sample{opacity:.
         <script src="/js/score.js"></script>
         <script src="/js/app.js"></script>
 
-        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-        <script>
-/* Captcha gate — sama seperti OJS (Google reCAPTCHA).
-   Fail-open: jika reCAPTCHA gagal dimuat atau domain tidak disokong, borang dibuka
-   supaya pelawat tidak terkunci. */
-(function () {
-  var body = document.body, gate = document.getElementById('gate');
-  var note = document.getElementById('gateNote');
-  function lock(on) {
-    body.classList.toggle('formapp-locked', on);
-    if (gate) gate.hidden = !on;
-  }
-  window.inqCaptchaOk = function () { lock(false); };
-  window.inqCaptchaErr = function () {
-    lock(false);
-    if (note) note.textContent = 'Captcha could not be verified — the form has been opened without verification.';
-  };
-  window.inqCaptchaExp = function () {
-    lock(true);
-    if (note) note.textContent = 'Verification expired. Please verify again.';
-  };
-  lock(true);
-  setTimeout(function () {
-    var box = gate ? gate.querySelector('.g-recaptcha') : null;
-    var failed = !box || !box.querySelector('iframe');
-    if (typeof window.grecaptcha === 'undefined' || failed) {
-      lock(false);
-      var t = document.getElementById('gateT');
-      if (t) t.textContent = 'Captcha could not be loaded — the form has been opened without verification.';
-    }
-  }, 4000);
-})();
-        </script>
     </body>
 </html>
