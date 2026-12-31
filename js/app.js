@@ -3,7 +3,7 @@ const $ = i => document.getElementById(i), KEY = 'inquira-metrics-v1';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fresh = () => { const v = { year: String(new Date().getFullYear()), region: 'pen', mill: 'y' }; IND.forEach(d => Object.assign(v, d.def || {})); return { v, e: {} }; };
 const sample = () => ({ v: { ...SAMPLE.v }, e: Object.fromEntries(Object.entries(SAMPLE.e).map(([k, x]) => [k, { t: x[0] }])) });
-let S = { ...sample(), sample: true, lang: 'ms', tab: 'form', step: 0, mode: 'eq', experts: [], judge: [0, 0, 0, 0, 0, 0], plan: [], saved: [] };
+let S = { ...sample(), sample: true, lang: 'en', tab: 'form', step: 0, mode: 'eq', experts: [], judge: [0, 0, 0, 0, 0, 0], plan: [], saved: [] };
 
 /* ---------- words ---------- */
 const X = {
@@ -54,7 +54,7 @@ function tidy(o) {
     IND.forEach(d => { const x = r?.e?.[d.id]; if (x && typeof x === 'object') { const c = {}; ['t', 'ref', 'date', 'why'].forEach(k => { if (typeof x[k] === 'string') c[k] = x[k].slice(0, 300); }); if (x.na && d.naQ) c.na = true; e[d.id] = c; } }); return { v, e }; };
   if (!o || typeof o !== 'object' || !o.v) return null;
   const j = a => Array.isArray(a) && a.length === 6 && a.every(n => Number.isInteger(n) && n >= -8 && n <= 8);
-  return { ...one(o), sample: !!o.sample, lang: o.lang === 'en' ? 'en' : 'ms', tab: ['form', 'res', 'wts', 'how'].includes(o.tab) ? o.tab : 'form', step: [0, 1, 2, 3, 4].includes(o.step) ? o.step : 0, mode: o.mode === 'ahp' ? 'ahp' : 'eq', experts: (Array.isArray(o.experts) ? o.experts : []).filter(j).slice(0, 100), judge: j(o.judge) ? o.judge : [0, 0, 0, 0, 0, 0], plan: (Array.isArray(o.plan) ? o.plan : []).filter(p => IND.some(d => d.id === p)), saved: (Array.isArray(o.saved) ? o.saved : []).slice(0, 200).map(one) };
+  return { ...one(o), sample: !!o.sample, lang: o.lang === 'ms' ? 'ms' : 'en', tab: ['form', 'res', 'wts', 'how'].includes(o.tab) ? o.tab : 'form', step: [0, 1, 2, 3, 4].includes(o.step) ? o.step : 0, mode: o.mode === 'ahp' ? 'ahp' : 'eq', experts: (Array.isArray(o.experts) ? o.experts : []).filter(j).slice(0, 100), judge: j(o.judge) ? o.judge : [0, 0, 0, 0, 0, 0], plan: (Array.isArray(o.plan) ? o.plan : []).filter(p => IND.some(d => d.id === p)), saved: (Array.isArray(o.saved) ? o.saved : []).slice(0, 200).map(one) };
 }
 
 /* ---------- side panel ---------- */
@@ -208,7 +208,7 @@ function blank() {
 /* ---------- wiring ---------- */
 function draw(top) {
   document.documentElement.lang = S.lang; $('h1').textContent = t('h1'); $('tag').textContent = t('tag'); $('lms').setAttribute('aria-pressed', S.lang === 'ms'); $('len').setAttribute('aria-pressed', S.lang === 'en');
-  $('nav').innerHTML = ['form', 'res', 'wts', 'how'].map(k => `<button role="tab" id="n_${k}" data-tab="${k}" aria-selected="${S.tab === k}">${t(k)}</button>`).join('');
+  $('fnav').innerHTML = ['form', 'res', 'wts', 'how'].map(k => `<button role="tab" id="n_${k}" data-tab="${k}" aria-selected="${S.tab === k}">${t(k)}</button>`).join('');
   $('sample').hidden = !S.sample; $('sampleT').textContent = t('smp'); $('start').textContent = t('start');
   ({ form, res: results, wts: weights, how: method })[S.tab](); side(); store(); if (top) scrollTo(0, 0);
 }
