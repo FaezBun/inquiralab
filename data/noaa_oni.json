@@ -4,7 +4,7 @@
   "source": "NOAA CPC",
   "source_url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
   "licence": "Public domain",
-  "updated_at": "2026-12-20T23:08:15.982037+08:00",
+  "updated_at": "2027-01-01T00:38:37.014458+08:00",
   "is_sample": false,
   "seasons": [
     {

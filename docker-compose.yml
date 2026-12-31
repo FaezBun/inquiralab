@@ -4,4 +4,8 @@ services:
     container_name: inquira-observatory
     ports:
       - "3002:80"
+    # Data yang dijana ETL dibaca terus dari host supaya cron harian
+    # tidak memerlukan binaan semula container.
+    volumes:
+      - ./data:/usr/share/nginx/html/data:ro
     restart: unless-stopped
