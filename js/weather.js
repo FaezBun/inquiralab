@@ -562,7 +562,7 @@ function renderEnsoAndMet(si) {
           </div>
         `;
       }).join('')
-    : `<div class="enso-card" style="grid-column:1 / -1"><span>NOAA ONI</span><b>Fallback / Sample</b></div>`;
+    : `<div class="enso-card" style="grid-column:1 / -1"><span>NOAA ONI</span><b>Fallback</b></div>`;
 
   const metSummaryText = metRows.length
     ? metRows.map((m) => {
