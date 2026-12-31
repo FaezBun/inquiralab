@@ -11,18 +11,31 @@
 <section id="v-climate">
 <div class="wrap">
                 <h2>Estate weather and water balance</h2>
-                <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:end">
+                <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:end;gap:12px">
                     <label class="demo" style="display:flex;flex-direction:column;gap:4px">Estate<select id="site"></select></label>
-                    <div class="btns" id="kind" style="display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;width:fit-content">
-                        <button data-k="daily" class="on" style="appearance:none;border:0;border-right:1px solid #cbd5e1;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;background:#14532d;color:#fff;cursor:pointer">Daily</button>
-                        <button data-k="hourly" style="appearance:none;border:0;padding:7px 14px;font:inherit;font-size:14px;font-weight:500;background:transparent;color:#0f172a;cursor:pointer">Hourly</button>
+                    <div class="demo" style="display:flex;flex-direction:column;gap:4px">
+                        <span>Data mode</span>
+                        <div class="btns" id="dataMode" style="display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;width:fit-content">
+                            <button type="button" data-m="observed" class="on" style="appearance:none;border:0;border-right:1px solid #cbd5e1;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;background:#14532d;color:#fff;cursor:pointer">Observed</button>
+                            <button type="button" data-m="forecast" style="appearance:none;border:0;padding:7px 12px;font:inherit;font-size:14px;font-weight:500;background:transparent;color:#0f172a;cursor:pointer">Forecast</button>
+                        </div>
+                    </div>
+                    <div class="demo" style="display:flex;flex-direction:column;gap:4px">
+                        <span>Granularity</span>
+                        <div class="btns" id="kind" style="display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;width:fit-content">
+                            <button type="button" data-k="daily" class="on" style="appearance:none;border:0;border-right:1px solid #cbd5e1;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;background:#14532d;color:#fff;cursor:pointer">Daily</button>
+                            <button type="button" data-k="hourly" style="appearance:none;border:0;padding:7px 14px;font:inherit;font-size:14px;font-weight:500;background:transparent;color:#0f172a;cursor:pointer">Hourly</button>
+                        </div>
                     </div>
                 </div>
                 <p class="note" style="margin-top:12px">Forecast values describe the grid cell around the estate (about 27 km for GFS, about 50 km for NASA POWER), not a point reading. Field sensors fill that gap.</p>
                 <p class="demo">Live sources: MET Malaysia forecast via api.data.gov.my (CC BY 4.0), NASA POWER daily (free, no key), IoT nodes.</p>
                 <div class="kpis" id="wKpi" style="margin:12px 0"></div>
-                <div id="wDate" style="text-align:center;font-weight:600"></div>
-                <input type="range" class="slider" id="wSlide" min="0" max="13" value="0" aria-label="Forecast step">
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:4px">
+                    <span id="wDate" style="font-weight:600"></span>
+                    <span id="wModeBadge" class="pill" style="font-size:12px;padding:2px 8px;border-radius:999px"></span>
+                </div>
+                <input type="range" class="slider" id="wSlide" min="0" max="13" value="0" aria-label="Weather timeline step">
                 <div class="charts" id="wCharts" style="margin-top:12px"></div>
                 <h3 style="margin-top:28px">Water deficit for oil palm</h3>
                 <p>Oil palm needs roughly 5 to 6 mm of water a day. When cumulative rainfall falls behind evapotranspiration for weeks, bunch failure appears 19 to 22 months later. The bar shows the running balance.</p>
