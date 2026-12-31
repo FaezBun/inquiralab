@@ -5,7 +5,7 @@
 
   const SUBS = {
     hub:  [],
-    sus:  [['/sustainability', 'Observatory'], ['/sustainability/trade', 'Market & trade'], ['/sustainability/weather', 'Weather'], ['/sustainability/eudr', 'EUDR'], ['/sustainability/markets', 'Market requirements'], ['/sustainability/metrics', 'Metrics'], ['/sustainability/crops', 'Crops'], ['/sustainability/data', 'Data sources']],
+    sus:  [['/sustainability', 'Observatory'], ['/sustainability/trade', 'Market & trade'], ['/sustainability/weather', 'Weather'], ['/sustainability/eudr', 'EUDR'], ['/sustainability/markets', 'Market requirements'], ['/sustainability/metrics', 'Metrics'], ['/sustainability/indexform.html', 'Borang metrik'], ['/sustainability/crops', 'Crops'], ['/sustainability/data', 'Data sources']],
     farm: [['/farm', 'Overview'], ['/farm/ghg', 'GHG calculator'], ['/farm/netzero', 'Net zero']],
     iot:  [['/iot', 'Overview'], ['/iot/metrics', 'Regenerative metrics'], ['/iot/dashboard', 'Live dashboard'], ['/iot/kits', 'Modules & packages'], ['/iot/roadmap', 'Roadmap']],
     doc:  [['/farmdoc', 'Briefs'], ['/farmdoc/academy', 'Academy'], ['/farmdoc/sponsors', 'Sponsors']]

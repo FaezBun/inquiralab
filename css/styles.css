@@ -236,6 +236,14 @@ strong {
   .site-footer p {
     font-size: 15px;
   }
+
+  .logo span {
+    display: none;
+  }
+
+  .logo-img {
+    height: 26px;
+  }
 }
 
 /*---------------------------------------
@@ -297,6 +305,18 @@ html {
 
 .logo:hover {
   color: var(--white-color);
+}
+
+.logo-img {
+  display: block;
+  flex: none;
+  height: 30px;
+  width: auto;
+}
+
+.logo-img-foot {
+  height: 38px;
+  margin-bottom: 14px;
 }
 
 .logo small {

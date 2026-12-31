@@ -66,11 +66,29 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}th,td{t
 @media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}.side{order:-1;top:0;z-index:5;border-radius:0;margin-inline:-16px;padding:10px 16px;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.side .big{font-size:36px}.side .more{display:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mute)}}
 @media print{header nav,.side,.acts,.seg,.sample{display:none}}
+
+/* captcha gate (sama seperti OJS: Google reCAPTCHA) */
+.gate{background:#FDF3D9;border-bottom:2px solid #D9A85C}
+.gate .w{padding-block:14px}
+.gate p{margin:0 0 8px;font-weight:600}
+.gate .note{margin:8px 0 0;font-weight:400;font-size:14px;color:var(--mute)}
+body.locked main,body.locked .sample{opacity:.35;pointer-events:none;user-select:none}
 </style>
 </head>
 <body>
 <header><div class="w"><div class="top"><div><h1 id="h1"></h1><p id="tag"></p></div><div class="seg" role="group" aria-label="Bahasa / Language"><button id="lms">BM</button><button id="len">EN</button></div></div><nav id="nav" role="tablist"></nav></div></header>
 <div class="sample" id="sample"><div class="w"><span id="sampleT"></span><button id="start"></button></div></div>
+<div class="gate" id="gate">
+  <div class="w">
+    <p id="gateT">Sahkan anda bukan robot untuk menggunakan borang ini.</p>
+    <div class="g-recaptcha"
+         data-sitekey="6LfiP00uAAAAANs7V8d2Y2VnUFXGSeRGetAkAslQ"
+         data-callback="inqCaptchaOk"
+         data-expired-callback="inqCaptchaExp"
+         data-error-callback="inqCaptchaErr"></div>
+    <p class="note" id="gateNote"></p>
+  </div>
+</div>
 <main class="w lay"><div id="view"></div><aside class="side" id="side" aria-live="off"></aside></main>
 <div id="say" role="status" hidden></div>
 <input type="file" id="file" accept=".json" hidden>
@@ -78,5 +96,38 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}th,td{t
 <script src="/js/help.js"></script>
 <script src="/js/score.js"></script>
 <script src="/js/app.js"></script>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+/* Captcha gate — sama seperti OJS (Google reCAPTCHA).
+   Fail-open: jika reCAPTCHA gagal dimuat, borang dibuka supaya pelawat tidak terkunci. */
+(function () {
+  var body = document.body, gate = document.getElementById('gate');
+  var note = document.getElementById('gateNote');
+  function lock(on) {
+    body.classList.toggle('locked', on);
+    if (gate) gate.hidden = !on;
+  }
+  window.inqCaptchaOk = function () { lock(false); };
+  window.inqCaptchaErr = function () {
+    lock(false);
+    if (note) note.textContent = 'Captcha tidak dapat disahkan — borang dibuka tanpa pengesahan.';
+  };
+  window.inqCaptchaExp = function () {
+    lock(true);
+    if (note) note.textContent = 'Pengesahan tamat masa. Sila sahkan semula.';
+  };
+  lock(true);
+  setTimeout(function () {
+    var box = gate ? gate.querySelector('.g-recaptcha') : null;
+    var failed = !box || !box.querySelector('iframe');
+    if (typeof window.grecaptcha === 'undefined' || failed) {
+      lock(false);
+      var t = document.getElementById('gateT');
+      if (t) t.textContent = 'Captcha tidak dapat dimuat — borang dibuka tanpa pengesahan.';
+    }
+  }, 4000);
+})();
+</script>
 </body>
 </html>
