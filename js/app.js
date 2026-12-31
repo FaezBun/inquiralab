@@ -3,7 +3,7 @@ const $ = i => document.getElementById(i), KEY = 'inquira-metrics-v1';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fresh = () => { const v = { year: String(new Date().getFullYear()), region: 'pen', mill: 'y' }; IND.forEach(d => Object.assign(v, d.def || {})); return { v, e: {} }; };
 const sample = () => ({ v: { ...SAMPLE.v }, e: Object.fromEntries(Object.entries(SAMPLE.e).map(([k, x]) => [k, { t: x[0] }])) });
-let S = { ...sample(), sample: true, lang: 'en', tab: 'form', step: 0, mode: 'eq', experts: [], judge: [0, 0, 0, 0, 0, 0], plan: [], saved: [] };
+let S = { ...sample(), sample: true, lang: 'en', tab: 'form', step: 0, reached: 0, done: false, started: false, mode: 'eq', experts: [], judge: [0, 0, 0, 0, 0, 0], plan: [], saved: [] };
 
 /* ---------- words ---------- */
 const X = {
@@ -18,6 +18,12 @@ const X = {
   na: ['Tidak berkenaan di ladang ini', 'Not applicable at this estate'], why: ['Sebab (wajib)', 'Reason (required)'],
   guide: ['Cara ukur dan asas ambang', 'How to measure and threshold basis'], src: ['Sumber', 'Source'],
   blank: ['Belum diisi', 'Not filled in'], pblank: ['Lengkapkan Profil atau data berkaitan', 'Complete the Profile or linked data'],
+  introT: ['Tentang borang ini', 'About this form'],
+  introP: ['Borang ini menilai amalan kelestarian ladang anda sendiri berdasarkan <b>31 petunjuk</b> dalam empat lapisan: landskap, regeneratif, kitaran dan kustodian. Ia menghasilkan <b>skor 0–100</b>, keyakinan bukti, isyarat merah dan senarai tindakan yang disusun mengikut kesan.', 'This form assesses the sustainability practice of your own estate against <b>31 indicators</b> in four tiers: landscape, regenerative, circular and custodian. It produces a <b>0–100 score</b>, evidence confidence, red flags and a ranked action list.'],
+  introSteps: ['Terdapat <b>5 fasa</b>: Profil ladang, kemudian empat lapisan petunjuk. Anda menjawab satu fasa pada satu masa, dan boleh kembali ke fasa sebelumnya pada bila-bila masa.', 'There are <b>5 phases</b>: the estate profile, then the four indicator tiers. You answer one phase at a time, and can go back to a previous phase whenever you like.'],
+  introBlank: ['Anda <b>boleh meninggalkan ruangan kosong</b> jika tiada maklumat — borang tidak pernah mengisi apa-apa dengan andaian. Kemajuan disimpan dalam pelayar peranti ini sahaja.', 'You <b>can leave any box blank</b> if you have no information — the form never fills anything in by guessing. Progress is saved in this device\'s browser only.'],
+  introStart: ['Mula', 'Start'], introContinue: ['Sambung semula', 'Continue'],
+  introLocked: ['Selesaikan kelima-lima fasa dahulu untuk membuka bahagian ini.', 'Complete all five phases first to open this section.'],
   e_over: ['Bahagian melebihi jumlah. Semak angka.', 'The part is larger than the total. Check the figures.'], e_range: ['Angka di luar julat munasabah.', 'The figure is outside a sensible range.'], e_days: ['Perlu sekurang-kurangnya 90 hari data.', 'At least 90 days of data are needed.'], e_log: ['Log perlu sekurang-kurangnya 6 bulan.', 'The log must cover at least 6 months.'], e_num: ['Guna angka sahaja, contoh 1250.5', 'Use numbers only, for example 1250.5'], e_reason: ['Nyatakan sebab tidak berkenaan.', 'Give a reason for not applicable.'],
   idx: ['Indeks kelestarian', 'Sustainability index'], wait: ['Isi sekurang-kurangnya separuh petunjuk dalam setiap lapisan untuk mendapat indeks.', 'Fill in at least half the indicators in every tier to get an index.'],
   bands: [['Permulaan', 'Starting'], ['Berkembang', 'Developing'], ['Mantap', 'Established']], held: ['Ditahan daripada tahap Mantap oleh isyarat merah', 'Held below Established by a red flag'],
@@ -54,7 +60,7 @@ function tidy(o) {
     IND.forEach(d => { const x = r?.e?.[d.id]; if (x && typeof x === 'object') { const c = {}; ['t', 'ref', 'date', 'why'].forEach(k => { if (typeof x[k] === 'string') c[k] = x[k].slice(0, 300); }); if (x.na && d.naQ) c.na = true; e[d.id] = c; } }); return { v, e }; };
   if (!o || typeof o !== 'object' || !o.v) return null;
   const j = a => Array.isArray(a) && a.length === 6 && a.every(n => Number.isInteger(n) && n >= -8 && n <= 8);
-  return { ...one(o), sample: !!o.sample, lang: o.lang === 'ms' ? 'ms' : 'en', tab: ['form', 'res', 'wts', 'how'].includes(o.tab) ? o.tab : 'form', step: [0, 1, 2, 3, 4].includes(o.step) ? o.step : 0, mode: o.mode === 'ahp' ? 'ahp' : 'eq', experts: (Array.isArray(o.experts) ? o.experts : []).filter(j).slice(0, 100), judge: j(o.judge) ? o.judge : [0, 0, 0, 0, 0, 0], plan: (Array.isArray(o.plan) ? o.plan : []).filter(p => IND.some(d => d.id === p)), saved: (Array.isArray(o.saved) ? o.saved : []).slice(0, 200).map(one) };
+  return { ...one(o), sample: !!o.sample, started: !!o.started, done: !!o.done, reached: Number.isInteger(o.reached) ? Math.max(0, Math.min(4, o.reached)) : 0, lang: o.lang === 'ms' ? 'ms' : 'en', tab: ['form', 'res', 'wts', 'how'].includes(o.tab) ? o.tab : 'form', step: [0, 1, 2, 3, 4].includes(o.step) ? o.step : 0, mode: o.mode === 'ahp' ? 'ahp' : 'eq', experts: (Array.isArray(o.experts) ? o.experts : []).filter(j).slice(0, 100), judge: j(o.judge) ? o.judge : [0, 0, 0, 0, 0, 0], plan: (Array.isArray(o.plan) ? o.plan : []).filter(p => IND.some(d => d.id === p)), saved: (Array.isArray(o.saved) ? o.saved : []).slice(0, 200).map(one) };
 }
 
 /* ---------- side panel ---------- */
@@ -111,8 +117,9 @@ function form() {
   const st = [[t('prof'), PROFILE.filter(p => S.v[p.k]).length + '/' + PROFILE.length], ...TIERS.map(x => [L(x.name), R.T[x.id].ok + '/' + R.T[x.id].app])];
   const body = n === 0 ? `<h2>${t('prof')}</h2><p class="sub">${t('profS')}</p><div class="grid">${PROFILE.filter(p => !p.mill || S.v.mill === 'y').map(p => p.t === 'select' ? `<div class="f">${lab(p.k, 'f_' + p.k, p.l)}<select id="f_${p.k}" data-k="${p.k}">${p.o.map(o => `<option value="${o[0]}" ${S.v[p.k] === o[0] ? 'selected' : ''}>${L(o[1])}</option>`).join('')}</select></div>` : p.t === 'text' ? `<div class="f">${lab(p.k, 'f_' + p.k, p.l)}<input id="f_${p.k}" data-k="${p.k}" value="${esc(S.v[p.k])}"></div>` : field(p.k, p.u, p.l)).join('')}</div>`
     : `<h2>${L(TIERS[n - 1].name)}</h2><p class="sub">${L(TIERS[n - 1].sub)}</p><div style="margin-top:14px">${IND.filter(d => d.tier === TIERS[n - 1].id).map(card).join('')}</div>`;
-  $('view').innerHTML = `<div class="steps">${st.map((s, i) => `<button id="s_${i}" data-step="${i}" ${i === n ? 'aria-current="step"' : ''}>${s[0]}<small id="c_${i}">${s[1]}</small></button>`).join('')}</div><p class="hint"><span class="i" aria-hidden="true">i</span>${t('hint')}</p>${body}
-  <div class="acts">${n ? `<button data-step="${n - 1}">${t('back')}</button>` : ''}${n < 4 ? `<button class="go" data-step="${n + 1}">${t('next')}</button>` : `<button class="go" data-tab="res">${t('see')}</button>`}</div>`;
+  const maxStep = Math.max(n, S.reached);
+  $('view').innerHTML = `<div class="steps">${st.map((s, i) => `<button id="s_${i}" data-step="${i}" ${i === n ? 'aria-current="step"' : ''} ${i > maxStep ? 'disabled' : ''} title="${i > maxStep ? t('introLocked') : ''}">${s[0]}<small id="c_${i}">${s[1]}</small></button>`).join('')}</div><p class="hint"><span class="i" aria-hidden="true">i</span>${t('hint')}</p>${body}
+  <div class="acts">${n ? `<button data-step="${n - 1}">${t('back')}</button>` : ''}${n < 4 ? `<button class="go" data-step="${n + 1}">${t('next')}</button>` : `<button class="go" data-tab="res" data-done="1">${t('see')}</button>`}</div>`;
   marks();
 }
 const marks = () => document.querySelectorAll('[data-k]').forEach(i => { if (!TEXT.has(i.dataset.k)) i.setAttribute('aria-invalid', Number.isNaN(num(S.v[i.dataset.k]))); });
@@ -256,14 +263,27 @@ function blank() {
 }
 
 /* ---------- wiring ---------- */
+function intro() {
+  const has = !S.sample && !!(S.v.name || S.v.year || Object.keys(S.e || {}).length);
+  $('view').innerHTML = `<div class="sec"><h2>${t('introT')}</h2><p style="max-width:70ch">${t('introP')}</p>
+  <p style="max-width:70ch">${t('introSteps')}</p>
+  <p style="max-width:70ch">${t('introBlank')}</p>
+  <div class="acts" style="margin-top:22px"><button class="go" data-start="1">${has ? t('introContinue') : t('introStart')}</button></div></div>`;
+}
 function draw(top) {
   document.documentElement.lang = S.lang; $('h1').textContent = t('h1'); $('tag').textContent = t('tag'); $('lms').setAttribute('aria-pressed', S.lang === 'ms'); $('len').setAttribute('aria-pressed', S.lang === 'en');
-  $('fnav').innerHTML = ['form', 'res', 'wts', 'how'].map(k => `<button role="tab" id="n_${k}" data-tab="${k}" aria-selected="${S.tab === k}">${t(k)}</button>`).join('');
-  $('sample').hidden = !S.sample; $('sampleT').textContent = t('smp'); $('start').textContent = t('start');
+  const locked = !S.started || !S.done;
+  $('fnav').innerHTML = ['form', 'res', 'wts', 'how'].map(k => {
+    const dis = (k === 'res' || k === 'wts') && locked;
+    return `<button role="tab" id="n_${k}" data-tab="${k}" aria-selected="${S.tab === k}" ${dis ? 'disabled' : ''} title="${dis ? t('introLocked') : ''}">${t(k)}</button>`;
+  }).join('');
+  $('sample').hidden = !S.sample || !S.started; $('sampleT').textContent = t('smp'); $('start').textContent = t('start');
+  if (!S.started) { $('view').innerHTML = ''; intro(); if ($('side')) $('side').hidden = true; store(); if (top) scrollTo(0, 0); return; }
+  if ($('side')) $('side').hidden = false;
   ({ form, res: results, wts: weights, how: method })[S.tab](); side(); store(); if (top) scrollTo(0, 0);
 }
 const setLang = l => { S.lang = l; draw(); }; $('lms').onclick = () => setLang('ms'); $('len').onclick = () => setLang('en');
-$('start').onclick = () => { S = { ...S, ...fresh(), sample: false, tab: 'form', step: 0, plan: [] }; draw(true); $('f_name').focus(); };
+$('start').onclick = () => { S = { ...S, ...fresh(), sample: false, started: true, done: false, reached: 0, tab: 'form', step: 0, plan: [] }; draw(true); $('f_name').focus(); };
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeInfo(true); });
 document.addEventListener('input', ev => { const d = ev.target.dataset;
   if (d.k && ev.target.tagName !== 'SELECT') { S.v[d.k] = ev.target.value; live(); store(); }
@@ -275,8 +295,10 @@ document.addEventListener('change', ev => { const d = ev.target.dataset, id = ev
   else if (d.plan) { S.plan = ev.target.checked ? [...S.plan, d.plan] : S.plan.filter(x => x !== d.plan); $('proj').textContent = fmt(projected(evaluate(S, W()))); store(); } });
 document.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.info) return openInfo(b); if (d.shut) return closeInfo(true);
-  if (d.step) { S.step = +d.step; S.tab = 'form'; draw(true); }
-  else if (d.tab) { S.tab = d.tab; draw(true); }
+  if (d.start) { S.started = true; S.tab = 'form'; draw(true); }
+  else if (d.done) { S.done = true; S.tab = 'res'; draw(true); }
+  else if (d.step) { S.step = +d.step; S.reached = Math.max(S.reached, +d.step); S.tab = 'form'; draw(true); }
+  else if (d.tab) { if ((d.tab === 'res' || d.tab === 'wts') && (!S.started || !S.done)) return; S.tab = d.tab; draw(true); }
   else if (d.mode) { if (d.mode === 'ahp' && !S.experts.length) return tell('needE'); S.mode = d.mode; draw(); }
   else if (d.open) { const r = structuredClone(S.saved[+d.open]), old = structuredClone({ v: S.v, e: S.e, sample: S.sample }); Object.assign(S, r, { sample: false, tab: 'form', step: 0, plan: [] }); draw(true); tell(`${r.v.name} ${r.v.year}`, () => { Object.assign(S, old); draw(); }); }
   else if (d.del) { const i = +d.del, r = S.saved[i]; S.saved.splice(i, 1); draw(); tell(`${r.v.name} ${r.v.year}`, () => { S.saved.splice(i, 0, r); draw(); }); }
