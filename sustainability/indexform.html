@@ -19,6 +19,13 @@
 .formapp[data-theme=dark]{color-scheme:dark}
 .formapp *{box-sizing:border-box;min-width:0}
 .formapp h1,.formapp h2,.formapp h3,.formapp p{margin:0}
+/* Warna teks ditetapkan secara eksplisit: gaya global tapak (p, h1-h6, li, td)
+   menetapkan warna gelap dan akan mengalahkan nilai warisan .formapp,
+   menyebabkan teks tidak kelihatan pada latar gelap borang. */
+.formapp h1,.formapp h2,.formapp h3,.formapp h4,.formapp h5,.formapp h6{color:var(--ink);font-family:inherit;letter-spacing:normal}
+.formapp p,.formapp li,.formapp td,.formapp th,.formapp dt,.formapp dd,.formapp label,.formapp summary,.formapp small{color:var(--ink);font-family:inherit}
+.formapp p,.formapp li,.formapp td,.formapp th,.formapp dd{font-size:inherit}
+.formapp small{font-size:.85em}
 .formapp h1{font-size:clamp(24px,3vw,32px);line-height:1.1}
 .formapp h2{font-size:clamp(24px,3vw,30px);line-height:1.12}
 .formapp h3{font-size:18px;line-height:1.25}
@@ -28,16 +35,16 @@
 .formapp button{cursor:pointer;font-weight:500}
 .formapp button.go{background:var(--link);border-color:var(--link);color:light-dark(#fff,#08251b)}
 .formapp :focus-visible{outline:3px solid var(--fruit);outline-offset:2px}
-.formapp header{background:var(--palm);color:#fff}
+.formapp header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 .formapp .w{max-width:1240px;margin:auto;padding-inline:16px}
 .formapp .top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:16px 8px;flex-wrap:wrap}
-.formapp .top p{color:#cfe0d7;font-size:15px}
-.formapp .seg{display:flex;border:1px solid #ffffff55;border-radius:8px;overflow:hidden}
-.formapp .seg button{border:0;border-radius:0;background:none;color:#fff}
-.formapp .seg button[aria-pressed=true]{background:#fff;color:#0f3d2e}
+.formapp .top p{color:var(--mute);font-size:15px}
+.formapp .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.formapp .seg button{border:0;border-radius:0;background:none;color:var(--ink)}
+.formapp .seg button[aria-pressed=true]{background:var(--link);color:light-dark(#fff,#08251b)}
 .formapp nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.formapp nav button{flex:none;background:none;border:0;color:#d6e6de;border-radius:8px 8px 0 0}
-.formapp nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+.formapp nav button{flex:none;background:none;border:0;color:var(--mute);border-radius:8px 8px 0 0}
+.formapp nav button[aria-selected=true]{background:var(--link);color:light-dark(#fff,#08251b);font-weight:600}
 .formapp .lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;padding-block:24px 64px}
 .formapp .side{position:sticky;top:16px;background:var(--palm);color:#fff;border-radius:14px;padding:20px;display:grid;gap:14px}
 .formapp .big{font-size:60px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
